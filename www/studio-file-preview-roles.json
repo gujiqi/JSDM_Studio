@@ -1,0 +1,76 @@
+{
+  "Hmsc": {
+    "hmsc_Y_file": ["Y.csv", "Response matrix"],
+    "hmsc_X_file": ["XData.csv", "Model predictors"],
+    "hmsc_newdata_file": ["newdata.csv", "Prediction covariates"],
+    "hmsc_Tr_file": ["TrData.csv", "Species traits"],
+    "hmsc_study_file": ["studyDesign.csv", "Training design for random effects"],
+    "hmsc_newstudy_file": ["prediction_studyDesign.csv", "Prediction design for random effects"],
+    "hmsc_coord_file": ["coordinates.csv", "Spatial coordinates"],
+    "hmsc_newcoords_file": ["newcoords.csv", "Coordinates for prediction"],
+    "hmsc_phylo_file": ["", "Phylogenetic tree or taxonomy"]
+  },
+  "Hmsc-HPC": {
+    "hmschpc_Y_file": ["Y.csv", "Response matrix"],
+    "hmschpc_X_file": ["XData.csv", "Model predictors"],
+    "hmschpc_traits_file": ["traits.csv", "Species traits"],
+    "hmschpc_study_file": ["studyDesign.csv", "Training design for random effects"],
+    "hmschpc_coord_file": ["coordinates.csv", "Spatial coordinates"],
+    "hmschpc_taxonomy_file": ["taxonomy.csv", "Taxonomic rank table"],
+    "hmschpc_phylo_tree_file": ["phylo_tree.nwk", "Newick phylogenetic tree"],
+    "hmschpc_newdata_file": ["newdata.csv", "Prediction covariates"]
+  },
+  "jSDM": {
+    "jsdm_Y_file": ["Y.csv", "Response matrix"],
+    "jsdm_X_file": ["XData.csv", "Site-level covariates"],
+    "jsdm_trait_file": ["trait_data.csv", "Species traits"],
+    "jsdm_long_file": ["long_format.csv", "Long-format observations"],
+    "jsdm_trials_file": ["trials.csv", "Number of binomial trials"],
+    "jsdm_newdata_file": ["newdata.csv", "Prediction covariates"],
+    "jsdm_prediction_ids_file": ["prediction_ids.csv", "Prediction site and species identifiers"]
+  },
+  "GJAM": {
+    "gjam_Y_file": ["Y.csv", "Response matrix"],
+    "gjam_X_file": ["XData.csv", "Model predictors"],
+    "gjam_type_file": ["typeNames.csv", "Response types"],
+    "gjam_censor_file": ["censor.csv", "Censoring intervals"],
+    "gjam_effort_file": ["effort.csv", "Sampling effort"],
+    "gjam_newdata_file": ["newdata.csv", "Prediction covariates"],
+    "gjam_trait_spec_file": ["specByTrait.csv", "Species-by-trait table"],
+    "gjam_trait_types_file": ["traitTypes.csv", "Trait types"],
+    "gjam_holdout_file": ["holdoutIndex.csv", "Held-out row indices"],
+    "gjam_prior_file": ["priorTemplate.csv", "Coefficient prior template"]
+  },
+  "spOccupancy": {
+    "spocc_y_file": ["y.csv", "Detection and non-detection records"],
+    "spocc_occ_file": ["occ.covs.csv", "Occupancy covariates"],
+    "spocc_det_file": ["det.covs.csv", "Detection covariates"],
+    "spocc_coords_file": ["coords.csv", "Spatial coordinates"],
+    "spocc_species_file": ["species.csv", "Species metadata"],
+    "spocc_integrated_file": ["integrated_sources.csv", "Metadata for integrated data sources"],
+    "spocc_newdata_file": ["newdata.csv", "Occupancy covariates for prediction"],
+    "spocc_newcoords_file": ["newcoords.csv", "Coordinates for prediction"]
+  },
+  "sjSDM": {
+    "sjsdm_Y_file": ["Y.csv", "Response matrix"],
+    "sjsdm_env_file": ["env.csv", "Environmental predictors"],
+    "sjsdm_spatial_file": ["spatial.csv", "Spatial predictors"],
+    "sjsdm_traits_file": ["traits.csv", "Species traits"],
+    "sjsdm_newdata_file": ["newdata.csv", "Prediction covariates"],
+    "sjsdm_group_file": ["species_groups.csv", "Species groups and colors"],
+    "sjsdm_spatial_new_file": ["new_spatial.csv", "Spatial predictors for prediction"],
+    "sjsdm_weights_file": ["weights.rds", "Pretrained model weights"],
+    "sjsdm_cv_file": ["folds.csv", "External validation fold assignments"]
+  },
+  "boral": {
+    "boral_Y_file": ["Y.csv", "Response matrix"],
+    "boral_X_file": ["XData.csv", "Covariates"],
+    "boral_traits_file": ["traits.csv", "Species traits"],
+    "boral_rowids_file": ["row.ids.csv", "Row-effect grouping identifiers"],
+    "boral_ranefids_file": ["ranef.ids.csv", "Grouping identifiers for response-specific random intercepts"],
+    "boral_distmat_file": ["distmat.csv", "Distance matrix"],
+    "boral_offset_file": ["offset.csv", "Offset matrix"],
+    "boral_newdata_file": ["newdata.csv", "Prediction covariates"],
+    "boral_trials_file": ["trial.size.csv", "Number of binomial trials"]
+  }
+}

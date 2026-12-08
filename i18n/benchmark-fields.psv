@@ -1,0 +1,24 @@
+Species|物种|Laji|Espèce|종|種|Especie|Espécie|Art|Вид|النوع|प्रजाति|প্রজাতি|Spesies|Loài
+Species 1|物种 1|Laji 1|Espèce 1|종 1|種 1|Especie 1|Espécie 1|Art 1|Вид 1|النوع 1|प्रजाति 1|প্রজাতি ১|Spesies 1|Loài 1
+Species 2|物种 2|Laji 2|Espèce 2|종 2|種 2|Especie 2|Espécie 2|Art 2|Вид 2|النوع 2|प्रजाति 2|প্রজাতি ২|Spesies 2|Loài 2
+Predictor|预测变量|Selittäjä|Prédicteur|예측변수|予測変数|Predictor|Preditor|Prädiktor|Предиктор|المتغير التنبؤي|पूर्वानुमान चर|পূর্বাভাস চলক|Prediktor|Biến dự báo
+Estimate|估计值|Estimaatti|Estimation|추정값|推定値|Estimación|Estimativa|Schätzwert|Оценка|القيمة المقدّرة|अनुमान|অনুমান|Estimasi|Ước lượng
+Lower bound|下限|Alaraja|Borne inférieure|하한|下限|Límite inferior|Limite inferior|Untergrenze|Нижняя граница|الحد الأدنى|निचली सीमा|নিম্ন সীমা|Batas bawah|Cận dưới
+Upper bound|上限|Yläraja|Borne supérieure|상한|上限|Límite superior|Limite superior|Obergrenze|Верхняя граница|الحد الأعلى|ऊपरी सीमा|ঊর্ধ্ব সীমা|Batas atas|Cận trên
+Note|备注|Huomautus|Remarque|참고|注記|Nota|Observação|Hinweis|Примечание|ملاحظة|टिप्पणी|টীকা|Catatan|Ghi chú
+Rule|规则|Sääntö|Règle|규칙|規則|Regla|Regra|Regel|Правило|القاعدة|नियम|নিয়ম|Aturan|Quy tắc
+Comparable|可比较|Vertailukelpoinen|Comparable|비교 가능|比較可能|Comparable|Comparável|Vergleichbar|Сопоставимо|قابل للمقارنة|तुलनीय|তুলনীয়|Dapat dibandingkan|Có thể so sánh
+Comparison|比较|Vertailu|Comparaison|비교|比較|Comparación|Comparação|Vergleich|Сравнение|المقارنة|तुलना|তুলনা|Perbandingan|So sánh
+Prediction scale|预测尺度|Ennusteen asteikko|Échelle de prédiction|예측 척도|予測の尺度|Escala de predicción|Escala de predição|Vorhersageskala|Шкала прогноза|مقياس التنبؤ|पूर्वानुमान का पैमाना|পূর্বাভাসের স্কেল|Skala prediksi|Thang đo dự báo
+Scale|尺度|Asteikko|Échelle|척도|尺度|Escala|Escala|Skala|Шкала|المقياس|पैमाना|স্কেল|Skala|Thang đo
+Effect type|效应类型|Vaikutuksen tyyppi|Type d’effet|효과 유형|効果の種類|Tipo de efecto|Tipo de efeito|Effekttyp|Тип эффекта|نوع التأثير|प्रभाव का प्रकार|প্রভাবের ধরন|Jenis efek|Loại hiệu ứng
+Association type|关联类型|Yhteyden tyyppi|Type d’association|연관성 유형|関連の種類|Tipo de asociación|Tipo de associação|Art des Zusammenhangs|Тип ассоциации|نوع الارتباط|संबंध का प्रकार|সম্পর্কের ধরন|Jenis asosiasi|Loại mối liên hệ
+Observed|观测值|Havaittu arvo|Valeur observée|관측값|観測値|Valor observado|Valor observado|Beobachteter Wert|Наблюдаемое значение|القيمة المرصودة|प्रेक्षित मान|পর্যবেক্ষিত মান|Nilai pengamatan|Giá trị quan sát
+Predicted|预测值|Ennustettu arvo|Valeur prédite|예측값|予測値|Valor predicho|Valor predito|Vorhergesagter Wert|Прогнозное значение|القيمة المتنبأ بها|पूर्वानुमानित मान|পূর্বাভাসের মান|Nilai prediksi|Giá trị dự báo
+Residual|残差|Jäännös|Résidu|잔차|残差|Residuo|Resíduo|Residuum|Остаток|الباقي|अवशेष|অবশিষ্ট|Residual|Phần dư
+Runtime (seconds)|运行时间（秒）|Ajoaika (s)|Durée d’exécution (s)|실행 시간 (초)|実行時間（秒）|Tiempo de ejecución (s)|Tempo de execução (s)|Laufzeit (s)|Время работы (с)|زمن التشغيل (ثانية)|रन का समय (सेकंड)|চালানোর সময় (সেকেন্ড)|Waktu eksekusi (detik)|Thời gian chạy (giây)
+File count|文件数|Tiedostojen määrä|Nombre de fichiers|파일 수|ファイル数|Número de archivos|Número de arquivos|Dateianzahl|Число файлов|عدد الملفات|फ़ाइलों की संख्या|ফাইলের সংখ্যা|Jumlah berkas|Số tệp
+Component|组件|Komponentti|Composant|구성 요소|コンポーネント|Componente|Componente|Komponente|Компонент|المكوّن|घटक|উপাদান|Komponen|Thành phần
+Version|版本|Versio|Version|버전|バージョン|Versión|Versão|Version|Версия|الإصدار|संस्करण|সংস্করণ|Versi|Phiên bản
+Available|可用|Saatavilla|Disponible|사용 가능|利用可能|Disponible|Disponível|Verfügbar|Доступно|متاح|उपलब्ध|উপলভ্য|Tersedia|Có sẵn
+Type|类型|Tyyppi|Type|유형|種類|Tipo|Tipo|Typ|Тип|النوع|प्रकार|ধরন|Jenis|Loại

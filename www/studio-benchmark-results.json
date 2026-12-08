@@ -1,0 +1,182 @@
+{
+  "headers": {
+    "alignment": "Template alignment",
+    "association_entries": "Number of association estimates",
+    "association_type": "Association type",
+    "calibration_intercept": "Calibration intercept",
+    "calibration_slope": "Calibration slope",
+    "comparison": "Comparison",
+    "comparison_rule": "Comparison rule",
+    "comparable": "Comparable",
+    "diagnostics": "Diagnostics",
+    "effects": "Number of effect estimates",
+    "engine": "Engine",
+    "evaluated_site_species": "Evaluated site–species pairs",
+    "effect_direction_agreement": "Agreement in effect direction",
+    "effect_type": "Effect type",
+    "file_count": "File count",
+    "generating_structure": "Generating structure",
+    "held_out_Brier": "Held-out Brier score",
+    "in_sample_probability_rmse": "Prediction RMSE against simulated truth",
+    "master_zip": "ZIP archive",
+    "mean_species_AUC": "Mean species AUC",
+    "native_package_simulation": "Package-native simulation",
+    "new_site_predictions": "Number of new-site predictions",
+    "n_predictions": "Evaluated predictions",
+    "n_training_site_predictions": "Evaluated predictions",
+    "note": "Note",
+    "observed_detection": "Observed detection at the site",
+    "output": "Output",
+    "output_folder": "Output folder",
+    "pearson_correlation": "Pearson correlation coefficient",
+    "prediction_note": "Prediction note",
+    "prediction_context": "Prediction context",
+    "prediction_scale": "Prediction scale",
+    "reason": "Diagnostics",
+    "rmse_to_truth_probability": "Prediction RMSE against simulated truth",
+    "runtime_seconds": "Runtime (seconds)",
+    "scale": "Scale",
+    "sha256": "SHA-256 checksum",
+    "spearman_rank_correlation": "Spearman rank correlation",
+    "species_with_AUC": "Species with an AUC estimate",
+    "status": "Status",
+    "training_predictions": "Number of training-site predictions",
+    "zip": "ZIP archive",
+    "zip_size_kb": "File size (KiB)"
+  },
+  "categoricalFilters": ["effect_type", "prediction_context", "prediction_scale"],
+  "lookupUnmapped": ["note", "prediction_note"],
+  "prefixLabels": {
+    "prediction_note": {
+      "GJAM did not export new-site predictions: ": {
+        "label": "GJAM did not export new-site predictions. Original diagnostic: {detail}",
+        "argument": "detail"
+      }
+    },
+    "association_type": {
+      "derived_association_from_lambda:": {
+        "label": "Association derived from Lambda ({level})",
+        "argument": "level"
+      }
+    },
+    "note": {
+      "GJAM did not export new-site predictions: ": {
+        "label": "GJAM did not export new-site predictions. Original diagnostic: {detail}",
+        "argument": "detail"
+      },
+      "Mapped from standard/effects_long.csv; status=": {
+        "label": "Source: standard/effects_long.csv. Run status: {status}.",
+        "argument": "status"
+      },
+      "No fitted effect table exported; status=": {
+        "label": "No fitted effects table was exported. Run status: {status}.",
+        "argument": "status"
+      },
+      "Associations are not numerically interchangeable across engines; status=": {
+        "label": "Association estimates are not numerically interchangeable across engines. Run status: {status}.",
+        "argument": "status"
+      },
+      "Derived species-by-species association summary from Hmsc-HPC random-level loadings, not raw Lambda; associations are not numerically interchangeable across engines; status=": {
+        "label": "Hmsc-HPC associations are derived from random-level loadings, not raw Lambda. Values are not numerically interchangeable across engines. Run status: {status}.",
+        "argument": "status"
+      },
+      "No fitted association table exported; status=": {
+        "label": "No fitted association table was exported. Run status: {status}.",
+        "argument": "status"
+      }
+    }
+  },
+  "values": {
+    "evaluation_scope": {
+      "one-seed in-sample technical check; not a model ranking": "Single-seed in-sample check; not an engine ranking."
+    },
+    "comparison": {
+      "status": "Status",
+      "output_contract": "Output completeness",
+      "runtime": "Runtime",
+      "prediction_rmse_to_truth": "Prediction RMSE against simulated truth",
+      "effect_direction_agreement": "Agreement in effect direction",
+      "raw_association_parameter": "Raw species-association parameters"
+    },
+    "output": {
+      "Environmental effects": "Environmental effects",
+      "Predictions": "Predictions",
+      "Occupancy": "Occupancy",
+      "Associations": "Associations",
+      "Runtime": "Runtime"
+    },
+    "generating_structure": {
+      "probit_latent": "Latent probit structure",
+      "logit_occupancy_detection": "Logit occupancy with repeated detection surveys",
+      "unknown": "Not recorded"
+    },
+    "alignment": {
+      "link_aligned_template": "Partial match by link function",
+      "observation_process_aligned_template": "Partial match by observation process",
+      "cross_structure_or_unknown": "Different or unknown generating structure"
+    },
+    "status": {
+      "not_applicable": "Not applicable"
+    },
+    "reason": {
+      "No observed visits.csv was supplied. Detection histories were not generated.": "No observed visits.csv was supplied. Detection histories were not generated."
+    },
+    "prediction_note": {
+      "Complete": "New-site prediction completed",
+      "newdata.csv not supplied": "No newdata.csv supplied.",
+      "No fitted model": "No fitted model is available for prediction."
+    },
+    "note": {
+      "Detection-process coefficient; not an occurrence environmental effect.": "Coefficient for the detection process, not an effect on occupancy.",
+      "Occupancy probability is not the observed detection target.": "Occupancy probability is not the observed detection target.",
+      "No independent test responses supplied.": "No independent test responses supplied.",
+      "No fitted model": "No fitted model is available for prediction.",
+      "newdata.csv not supplied": "No newdata.csv supplied."
+    },
+    "effect_type": {
+      "environment": "Environmental effects",
+      "occurrence": "Occupancy-process effects",
+      "detection": "Detection-process effects"
+    },
+    "prediction_context": {
+      "training": "Predictions at training sites",
+      "held_out": "Predictions at held-out sites",
+      "projection": "New-site predictions without observations"
+    },
+    "prediction_scale": {
+      "occurrence_probability": "Occurrence probability",
+      "occupancy_probability": "Latent occupancy probability",
+      "latent_occupancy_probability": "Latent occupancy probability",
+      "PA_observation_probability": "Probability of observed presence",
+      "observed_binary_response_probability": "Probability of an observed response of 1",
+      "count_mean": "Expected count",
+      "normal_mean": "Expected continuous response",
+      "response": "Response scale",
+      "unverified_engine_scale": "Unverified prediction scale"
+    },
+    "association_type": {
+      "boral_residual_correlation": "Residual correlation",
+      "residual_cor": "Residual correlation",
+      "covariance": "Covariance",
+      "not_exported": "Not exported"
+    },
+    "scale": {
+      "engine_link": "Engine-specific link scale",
+      "binomial_logit_link": "Binomial logit link scale",
+      "latent_GJAM": "GJAM latent scale",
+      "observation_or_latent_GJAM": "GJAM observation or latent scale",
+      "occupancy_link": "Occupancy link scale",
+      "occupancy_logit_link": "Occupancy logit link scale",
+      "detection_logit_link": "Detection logit link scale",
+      "probit_link": "Probit link scale",
+      "probit_model": "sjSDM probit model scale",
+      "boral_association_scale": "Engine-specific association scale",
+      "GJAM_association_scale": "Engine-specific association scale",
+      "Hmsc_association_scale": "Engine-specific association scale",
+      "jSDM_association_scale": "Engine-specific association scale",
+      "sjSDM_association_scale": "Engine-specific association scale",
+      "Hmsc-HPC_derived_species_association_scale": "Derived association scale",
+      "not_fitted_or_not_exported": "Not fitted or not exported"
+    }
+  }
+}

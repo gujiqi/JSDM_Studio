@@ -1,6 +1,58 @@
 # Real boral adapter for JSDM Studio.
 # boral itself requires the external JAGS system library through rjags/R2jags.
 
+boral_read_csv <- function(path, trial_response_names = NULL) {
+  if (is.null(path) || !file.exists(path)) return(NULL)
+  dat <- tryCatch(read.csv(path, check.names = FALSE, stringsAsFactors = FALSE), error = function(e) NULL)
+  if (is.null(dat)) return(NULL)
+  if (ncol(dat) > 1) {
+    first <- dat[[1]]
+    first_name <- names(dat)[1] %||% ""
+    first_chr <- as.character(first)
+    first_num <- suppressWarnings(as.numeric(first_chr))
+    sequence_index <- all(!is.na(first_num)) && identical(as.integer(first_num), seq_len(length(first_num)))
+    row_id_name <- first_name %in% c("", "X", "X.1", "...1", "row.names", "rowname", "row_id", "id", "site_id", "sample_id")
+    row_id_text <- !all(!is.na(first_num))
+    # A trial count of one is data, not an implicit row index.
+    is_row_id <- if (is.null(trial_response_names)) row_id_name || sequence_index || row_id_text else
+      row_id_name && !first_name %in% trial_response_names
+    if (!anyDuplicated(first_chr) && is_row_id) {
+      dat <- dat[-1]
+      rownames(dat) <- make.unique(first_chr)
+    }
+  }
+  dat
+}
+
+boral_numeric_matrix <- function(df, label) {
+  if (is.null(df)) stop(label, " is missing.", call. = FALSE)
+  raw <- as.matrix(df)
+  vals <- suppressWarnings(as.numeric(raw))
+  mat <- matrix(vals, nrow = nrow(raw), ncol = ncol(raw), dimnames = dimnames(raw))
+  raw_chr <- trimws(as.character(raw))
+  bad <- !is.na(raw_chr) & nzchar(raw_chr) & is.na(vals)
+  if (any(bad)) stop(label, " contains non-numeric values.", call. = FALSE)
+  mat
+}
+
+boral_parse_trial_size <- function(trials, scalar, S) {
+  if (is.null(trials)) {
+    val <- suppressWarnings(as.numeric(scalar %||% 1))
+    if (!is.finite(val) || val < 1) stop("trial.size must be positive.", call. = FALSE)
+    return(val)
+  }
+  mat <- boral_numeric_matrix(trials, "trial.size.csv")
+  vals <- as.numeric(mat)
+  vals <- vals[is.finite(vals)]
+  if (length(vals) == 1) return(vals)
+  if (length(vals) == S) return(vals)
+  if (ncol(mat) == S) {
+    per_col <- apply(mat, 2, function(z) unique(z[is.finite(z)]))
+    if (all(vapply(per_col, length, integer(1)) == 1)) return(as.numeric(per_col))
+  }
+  stop("trial.size.csv must contain one value or one value per response/species.", call. = FALSE)
+}
+
 write_boral_result_workflow_map <- function(outdir) {
   dir.create(file.path(outdir, "tables"), recursive = TRUE, showWarnings = FALSE)
   boral_files <- data.frame(
@@ -52,7 +104,7 @@ write_boral_result_workflow_map <- function(outdir) {
   invisible(boral_files)
 }
 
-write_boral_reproducible_script <- function(outdir) {
+write_boral_reproducible_script <- function(outdir, plot_labels = list()) {
   dir.create(file.path(outdir, "reproducible_script"), recursive = TRUE, showWarnings = FALSE)
   dir.create(file.path(outdir, "workflow_scripts"), recursive = TRUE, showWarnings = FALSE)
   write_boral_result_workflow_map(outdir)
@@ -99,25 +151,7 @@ add_status_error <- function(value) {
 
 write_lines <- function(x, path) writeLines(as.character(x), path, useBytes = TRUE)
 
-safe_csv <- function(path) {
-  if (!file.exists(path)) return(NULL)
-  dat <- tryCatch(read.csv(path, check.names = FALSE, stringsAsFactors = FALSE), error = function(e) NULL)
-  if (is.null(dat)) return(NULL)
-  if (ncol(dat) > 1) {
-    first <- dat[[1]]
-    first_name <- names(dat)[1] %||% ""
-    first_chr <- as.character(first)
-    first_num <- suppressWarnings(as.numeric(first_chr))
-    sequence_index <- all(!is.na(first_num)) && identical(as.integer(first_num), seq_len(length(first_num)))
-    row_id_name <- first_name %in% c("", "X", "X.1", "...1", "row.names", "rowname", "row_id", "id", "site_id", "sample_id")
-    row_id_text <- !all(!is.na(first_num))
-    if (!anyDuplicated(first_chr) && (row_id_name || sequence_index || row_id_text)) {
-      dat <- dat[-1]
-      rownames(dat) <- make.unique(first_chr)
-    }
-  }
-  dat
-}
+# BORAL_INPUT_HELPERS
 
 clean_predictors <- function(df) {
   if (is.null(df)) return(NULL)
@@ -136,17 +170,6 @@ clean_predictors <- function(df) {
     }
   }
   df
-}
-
-numeric_matrix <- function(df, label) {
-  if (is.null(df)) stop(label, " is missing.", call. = FALSE)
-  raw <- as.matrix(df)
-  vals <- suppressWarnings(as.numeric(raw))
-  mat <- matrix(vals, nrow = nrow(raw), ncol = ncol(raw), dimnames = dimnames(raw))
-  raw_chr <- trimws(as.character(raw))
-  bad <- !is.na(raw_chr) & nzchar(raw_chr) & is.na(vals)
-  if (any(bad)) stop(label, " contains non-numeric values.", call. = FALSE)
-  mat
 }
 
 id_matrix <- function(df) {
@@ -260,24 +283,6 @@ parse_ssvs_traitsindex <- function(text, use_ssvs, which_traits) {
   })
   if (length(out) != length(which_traits)) stop("prior.control$ssvs.traitsindex must match which.traits length.", call. = FALSE)
   out
-}
-
-parse_trial_size <- function(trials, scalar, S) {
-  if (is.null(trials)) {
-    val <- suppressWarnings(as.numeric(scalar %||% 1))
-    if (!is.finite(val) || val < 1) stop("trial.size must be positive.", call. = FALSE)
-    return(val)
-  }
-  mat <- numeric_matrix(trials, "trial.size.csv")
-  vals <- as.numeric(mat)
-  vals <- vals[is.finite(vals)]
-  if (length(vals) == 1) return(vals)
-  if (length(vals) == S) return(vals)
-  if (ncol(mat) == S) {
-    per_col <- apply(mat, 2, function(z) unique(z[is.finite(z)]))
-    if (all(vapply(per_col, length, integer(1)) == 1)) return(as.numeric(per_col))
-  }
-  stop("trial.size.csv must contain one value or one value per response/species.", call. = FALSE)
 }
 
 flatten_matrix <- function(x, value_name = "value") {
@@ -487,7 +492,9 @@ ranefids_raw <- safe_csv(file.path("data", "ranef.ids.csv")) %||% safe_csv(file.
 distmat_raw <- safe_csv(file.path("data", "distmat.csv")) %||% safe_csv(file.path("inputs", "distmat.csv"))
 offset_raw <- safe_csv(file.path("data", "offset.csv")) %||% safe_csv(file.path("inputs", "offset.csv"))
 newdata_raw <- safe_csv(file.path("data", "newdata.csv")) %||% safe_csv(file.path("inputs", "newdata.csv"))
-trials_raw <- safe_csv(file.path("data", "trial.size.csv")) %||% safe_csv(file.path("inputs", "trial.size.csv"))
+trial_response_names <- colnames(Y) %||% character()
+trials_raw <- safe_csv(file.path("data", "trial.size.csv"), trial_response_names) %||%
+  safe_csv(file.path("inputs", "trial.size.csv"), trial_response_names)
 
 model_cfg <- cfg$model %||% list()
 trait_cfg <- cfg$traits_random_ssvs %||% list()
@@ -793,16 +800,19 @@ fit_or_fail <- tryCatch({
   safe_step("plots", {
     if (isTRUE(out_cfg$save_plots %||% TRUE)) {
       if (isTRUE(diag_cfg$residual_plot %||% TRUE)) {
-        grDevices::pdf(file.path("plots", "residual_diagnostics.pdf")); try(plot(fit), silent = TRUE); grDevices::dev.off()
+        safe_step("residual diagnostics plot", studio_boral_residual_pdf(file.path("plots", "residual_diagnostics.pdf"), fit,
+          studio_replay_plot_labels))
       }
       if (isTRUE(diag_cfg$lvsplot %||% TRUE) && num_lv > 0) {
         grDevices::pdf(file.path("ordination", "lvsplot.pdf")); try(boral::lvsplot(fit), silent = TRUE); grDevices::dev.off()
       }
       if (isTRUE(diag_cfg$coefsplot %||% TRUE)) {
-        grDevices::pdf(file.path("plots", "coefsplot.pdf")); try(boral::coefsplot(fit), silent = TRUE); grDevices::dev.off()
+        safe_step("coefficient plot", studio_boral_coefficient_pdf(file.path("plots", "coefsplot.pdf"), fit))
       }
       if (isTRUE(diag_cfg$ranefsplot %||% FALSE) && !is.null(ranefids)) {
-        grDevices::pdf(file.path("plots", "ranefsplot.pdf")); try(boral::ranefsplot(fit), silent = TRUE); grDevices::dev.off()
+        safe_step("random intercept plot", studio_write_pdf(file.path("plots", "ranefsplot.pdf"),
+          function() boral::ranefsplot(object = fit),
+          unicode = studio_plot_has_unicode(colnames(fit$y), dimnames(fit$ranef.ids), fit$ranef.ids)))
       }
     }
   })
@@ -843,7 +853,22 @@ write_empty_readmes()
 
 if (!fit_or_fail) quit(status = 1)
 }"
-  writeLines(strsplit(script, "\n", fixed = TRUE)[[1]],
+  # Keep the exported script standalone while using the same parser in the UI.
+  input_helpers <- list(boral_read_csv = boral_read_csv,
+                        boral_numeric_matrix = boral_numeric_matrix,
+                        boral_parse_trial_size = boral_parse_trial_size)
+  declarations <- unlist(lapply(names(input_helpers), function(name) {
+    definition <- deparse(input_helpers[[name]])
+    c(paste0(name, " <- ", definition[1L]), definition[-1L])
+  }), use.names = FALSE)
+  script_lines <- strsplit(script, "\n", fixed = TRUE)[[1]]
+  insert_at <- match("# BORAL_INPUT_HELPERS", script_lines)
+  plot_helpers <- studio_plot_source(list(studio_boral_residual_pdf = studio_boral_residual_pdf,
+    studio_boral_coefficient_pdf = studio_boral_coefficient_pdf), plot_labels)
+  script_lines <- append(script_lines[-insert_at], c(declarations, plot_helpers,
+    "safe_csv <- boral_read_csv", "numeric_matrix <- boral_numeric_matrix",
+    "parse_trial_size <- boral_parse_trial_size"), after = insert_at - 1L)
+  writeLines(script_lines,
              file.path(outdir, "reproducible_script", "run_this_boral_analysis.R"), useBytes = TRUE)
   writeLines(c(
     "# Workflow wrapper for boral",

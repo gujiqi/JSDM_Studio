@@ -1,0 +1,1933 @@
+{
+  "schemaVersion": 1,
+  "exportPolicy": {
+    "language": "en",
+    "languageSelectorInExports": false,
+    "scope": "New result files, captions, reports and readmes use English independently of the app interface language. Existing archives and native diagnostics are unchanged. Earlier multilingual export checks are historical evidence, not current acceptance criteria."
+  },
+  "baseline": {
+    "date": "2026-12-01",
+    "evidenceDirectory": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA",
+    "renderedAudit": "rendered-audit.json",
+    "renderedAuditSha256": "c9800abe34ef85ca5ce754d760ade02953312c2df5e233f9420ea80fe29ca269",
+    "reviewQueue": "review-queue.json",
+    "reviewQueueSha256": "49a040804761551162ec3c4307e41871bff76bcbe70f2875207f084de3d5541f",
+    "longEnglishCandidates": 504,
+    "shortEnglishCandidates": 702,
+    "reviewedDisplayChecks": 840,
+    "pageLocaleViewportChecks": 420
+  },
+  "localeAcceptance": {
+    "en": "pending",
+    "zh-CN": "pending",
+    "fi": "pending",
+    "fr": "pending",
+    "ko": "pending",
+    "ja": "pending",
+    "es": "pending",
+    "pt-BR": "pending",
+    "de": "pending",
+    "ru": "pending",
+    "ar": "pending",
+    "hi": "pending",
+    "bn": "pending",
+    "id": "pending",
+    "vi": "pending"
+  },
+  "tasks": {
+    "baseline": "verified",
+    "termbase": "in-progress",
+    "sharedPages": "in-progress",
+    "hmsc": "in-progress",
+    "hmschpc": "pending",
+    "jsdm": "pending",
+    "gjam": "pending",
+    "spocc": "pending",
+    "sjsdm": "pending",
+    "boral": "pending",
+    "benchmark": "in-progress",
+    "dynamicAndErrors": "in-progress",
+    "chartsAndExports": "pending",
+    "nativeAndInstallers": "pending",
+    "allLocaleAcceptance": "pending",
+    "rebuildAllPlatforms": "pending",
+    "verifyInstallations": "pending",
+    "deliver": "pending"
+  },
+  "currentBatch": {
+    "id": "priority-dynamic-and-parameter-prose-08",
+    "scope": "Review remaining current-source dynamic prompts and parameter explanations in all 14 non-English locales. Keep technical identifiers and model choices unchanged, and verify visible controls and state transitions.",
+    "sourceNotes": [
+      "The jSDM 0.2.7 single-axis constrained fit and independent replay now pass in the verified batch. Other model types, language states, and platforms remain unaccepted.",
+      "Use review-queue-refresh-11.json for rendered English candidates (81 long, 540 short) before the latest GJAM response-type warning translation; use dynamic-source-coverage-current-04.json for 257 R server/project message literals (69-147 missing keys per non-English locale, including output-only English text). Classify source usage before translating.",
+      "tests/localization_reviewed_batch.cjs provides a generic 15-locale live PSV verifier for one page and optional stable input IDs. Its jSDM prior-means smoke passed; it does not replace branch, semantics, layout or installer acceptance.",
+      "Boral model-settings pass covered three descriptions and all 26 displayed entries in four menus, with examined selections preserving raw codes. Other boral advanced settings and fit execution with these alternate code combinations remain pending.",
+      "The jSDM diagnostic, scalar initializer, and prediction/output preference batches are separately accepted. For jSDM, do not generalize the successful in-sample mean/quantile/posterior tests to independent new-site predictions, long-format inputs or all model families. Starting variances and other advanced controls remain unaccepted.",
+      "GJAM now rejects both tested reserved grouping names before fitting and shows live progress in all 15 locales. Switching language during the same in-progress run was not tested. Remaining GJAM validator branches, categorical and ordinal traits, other untested model combinations and native dialogs still require acceptance. Existing scientific results and raw type codes must not be translated."
+    ],
+    "status": "pending"
+  },
+  "inventories": [
+    {
+      "scope": "Latest live expanded audit before the GJAM response-type warning addition: 15 locales, 14 pages and seven empty-input checks. No page errors or reviewed-string failures; 81 distinct long and 540 short unchanged-English candidates remain for classification, including technical identifiers.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/rendered-audit-refresh-11.json",
+      "evidenceSha256": "8ffa2dc76aa8302e74bfc832a92c53bc67ca303aded25e26e026ccc863bebb8b"
+    },
+    {
+      "scope": "Ranked unchanged-English review queue from refresh-11; candidates are not confirmed defects.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/review-queue-refresh-11.json",
+      "evidenceSha256": "4393c55dbfaf03454908e40171ebaaca3b218f599166723416b93cf01464ea84"
+    },
+    {
+      "scope": "Refreshed exact-key coverage of 257 R server/project literals after three Project capability-boundary translations. Missing keys range from 69 to 147 per non-English locale, three fewer in every locale than prior report. This is not a full runtime-state audit.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/dynamic-source-coverage-current-04.json",
+      "evidenceSha256": "a836711fd71944442df76c2b1fec7bee637d1e50a31a947db51c76cb507cb109"
+    },
+    {
+      "scope": "Refreshed exact-key coverage of 257 R server/project literals after three more Project zero-response guidance translations. Missing keys range from 72 to 150 per non-English locale, three fewer in every locale than prior report. Source usage still requires classification.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/dynamic-source-coverage-current-03.json",
+      "evidenceSha256": "24e712536b6dd38f42ca079d0374f3d903abd0aa0e15b33b8e4d26cde071e1c4"
+    },
+    {
+      "scope": "Refreshed exact-key coverage of 257 R server/project literals after four Project warning translations. Missing keys now range from 75 to 153 per non-English locale, four fewer in every locale than the prior report. Output-only English text and conditional branches remain to classify.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/dynamic-source-coverage-current-02.json",
+      "evidenceSha256": "a689c66df9df26a188ffb3e9a093cdd9aed55625543bb819d6c50dd15fdbd299"
+    },
+    {
+      "scope": "R server/project source inventory of 257 static message literals. This is supplementary source coverage, not a live branch test.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/dynamic-source-current.json",
+      "evidenceSha256": "a4d003adc529634dca90e9b70acff2d99959aabf8faa6cdd2facac8c627f779a"
+    },
+    {
+      "scope": "Exact-key coverage against 14 locale packs for 257 R server/project message literals. Missing counts range from 79 to 157 per locale, with 35 keys absent in every pack. Some are English-only exports by policy; classify each source before remediation. The check is reproducible with tests/localization_dynamic_source_coverage.cjs (SHA-256 9dc7fe97cad039626745df8171ee03b47d12085b9755d6bcdbb4b2e3e20d79d9).",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/dynamic-source-coverage-current.json",
+      "evidenceSha256": "62963ec8502710897c91d4a48af7c5bd844bcfeb6fdaaa2b9897715c8f90c8a0"
+    },
+    {
+      "scope": "Current live terminology regression after adding boral fixed/random/X token protection and updating the stale Chinese FPC assertion. Passed 2550 labels/options across 15 languages with original choice codes unchanged. Screenshot is visual evidence; automated pass was observed in the test output.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/terminology-current-02.png",
+      "evidenceSha256": "7a5939186375379ae96685d09c5b1138efccc54dd15cd88626a77f5d0673e2cd",
+      "builderSha256": "0175bd0b76694892f573a077a37287b26cae5e558b3e1d3dcb838232a887c183",
+      "testSha256": "a5c12b5666124779c896e0e31193e7da0cbf81406d6f2d0d6d4e67b3bb84e114"
+    },
+    {
+      "scope": "Current-version live regression of eight existing GJAM observation, censor-value, censor-interval, and prediction guidance strings in 15 locales. This display check does not rerun model fits or cover all GJAM branches.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/gjam-censor-existing-current.json",
+      "evidenceSha256": "efff2f3fbe8529bf940f711026490314f85c24efa6b2718428fa901a24d5bbed"
+    },
+    {
+      "scope": "Current live expanded audit of 15 locales, 14 pages, and seven empty-input validations after the benchmark empirical guidance batch. No page errors or previously reviewed text failures; remaining candidates require review, and conditional or completed-run states are not certified by this scan.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/rendered-audit-refresh-10.json",
+      "evidenceSha256": "5d57fbd0a8c56c118933e23f9086dfb0e0f78afa5128e44ee13fa4362f5a47d9"
+    },
+    {
+      "scope": "Ranked latest rendered queue: 87 long and 525 short unchanged English candidates, including intentional identifiers and cognates, not confirmed translation errors.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/review-queue-refresh-10.json",
+      "evidenceSha256": "4cff130011a9117f17b57be96cf0fc6473040dfefab3f21d301ab93403264b77"
+    },
+    {
+      "scope": "Reusable 15-locale reviewed-PSV browser harness smoke on three jSDM prior-mean descriptions and unchanged numeric inputs. Harness SHA-256: 71d8a2a20bef1515f867dfaaa6dd92bf45e40775147adf95b5f69e8b4cf942c0.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/reviewed-batch-harness-smoke.json",
+      "evidenceSha256": "a31a0e8958279a6ee3adce7d8d7e098880a4d3903ae47b1e6a87026ce2fca324"
+    },
+    {
+      "scope": "Full live rendered audit on 15 locales, 14 pages and seven empty-input validations before the later boral and jSDM prose batches. Candidate strings are not automatically translation defects.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/rendered-audit-refresh-09.json",
+      "evidenceSha256": "72ac858007212bcf4c8d2fd75d098f7eb8f1bb6acde16ae1937b2dfb1cc12d6f"
+    },
+    {
+      "scope": "Ranked refresh-09 rendered queue: 105 long and 525 short unchanged English candidates before later fixes; includes protected terms and cognates.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/review-queue-refresh-09.json",
+      "evidenceSha256": "c5c60ddf1536fa3fc1e40b27f65417635fdd027a503a55b2120e1adcfc949e67"
+    },
+    {
+      "scope": "Current expanded 15-locale, 14-page and seven empty-input scan after the latest Hmsc, jSDM, sjSDM and boral prose batches. Candidate counts are not confirmed errors; the per-locale seven-word count fell by eight for every non-English locale compared with refresh-07.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/rendered-audit-refresh-08.json",
+      "evidenceSha256": "2aa02d54ccdfaadbe7e9dab4930145840e9a471a71aaa7a371e1a5aa8b5116a7"
+    },
+    {
+      "scope": "Current ranked rendered queue: 105 long and 556 short unchanged English candidates, including protected terms.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/review-queue-refresh-08.json",
+      "evidenceSha256": "59b4ddee12001b3b95019d3b2aed71497af2095b5b393e4f45c523204a178071"
+    },
+    {
+      "scope": "Windows current-source expanded render: 15 locales, 14 pages and seven empty-input checks. 113 long and 554 short unchanged English candidates include protected terms; no full semantic acceptance is claimed. A separate 420-combination desktop/mobile navigation and layout audit passed.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/rendered-audit-refresh-07.json",
+      "evidenceSha256": "0be5b95182db4fe775b4e47578c4ccd52adeb94b388bed10a9d6de7f8673b1a7"
+    },
+    {
+      "scope": "Current ranked rendered queue; candidate counts, not confirmed translation errors.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/review-queue-refresh-07.json",
+      "evidenceSha256": "163ca13acdff1848f9010b41380539bbd2c9655d1b8ce403c03fdfe5d3f86670"
+    },
+    {
+      "scope": "Windows browser inventory after the Hmsc-HPC output changes: 15 locales, 14 pages, expanded sections, seven empty-input checks, and 9212 reviewed display checks. Not full semantic, branch, or platform acceptance.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/rendered-audit-refresh-06.json",
+      "evidenceSha256": "0d760751dd4778412e8039a56401b20385a1e1804fbb890a6a4de15155bda08e"
+    },
+    {
+      "scope": "Current ranked rendered queue: 128 long and 541 short unchanged English candidates, including protected identifiers. Candidates are not counts of confirmed defects.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/review-queue-refresh-06.json",
+      "evidenceSha256": "6cb216caab347c7137f3a36ddaae8ef765120f824feb16b5272af21cec1c8c6a"
+    },
+    {
+      "scope": "Regression after integrated WAIC changes: 15-locale spOccupancy assessment and two real PGOcc fits with optional products enabled/disabled. Single-source native metric names and values still match the standardized report.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/spocc-assessment-after-integrated-01.json",
+      "evidenceSha256": "464797ce57541979285614acedec1e7d127cb1bcacb28d849c79d389eae646e8"
+    },
+    {
+      "scope": "Windows browser inventory of 15 locales and 14 pages with all accordion sections open, seven empty-input checks, and 8890 reviewed display checks. Waits for spOccupancy Shiny-rendered messages before sampling. Not full branch or platform acceptance.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/rendered-audit-refresh-05.json",
+      "evidenceSha256": "8f69f7f552fc4a73ca11a2bfb0bb0934e325859581e991677fe7ac744a5fd932"
+    },
+    {
+      "scope": "Ranked rendered queue: 144 long and 561 short unchanged English candidates, including intentional package names, filenames and other protected text.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/review-queue-refresh-05.json",
+      "evidenceSha256": "44b86f34a215b9cad56f6da56e84f50e17928e49f4b377359dbb67c4fd18d79e"
+    },
+    {
+      "scope": "Windows browser inventory of 15 locales and 14 pages after the workflow readiness changes, with all accordion sections open, seven empty-input checks and 8358 reviewed display checks. Not full branch or platform acceptance.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/rendered-audit-refresh-04.json",
+      "evidenceSha256": "774982573096c716e04376c0e5c61bbaedc6306a2c4f2140188dde4a05835c8f"
+    },
+    {
+      "scope": "Ranked rendered queue after the readiness changes: 166 long and 554 short unchanged English candidates, not confirmed defects.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/review-queue-refresh-04.json",
+      "evidenceSha256": "b7e7139f75b7e96b986bd8254efc82b4dee97986eb3b98413cd109a16ab07eb9"
+    },
+    {
+      "scope": "Windows browser audit of 14 pages in all 15 locales, with folded sections opened, DataTables language checked, seven real empty-input validations and 8330 reviewed display checks. Does not certify unseen condition branches, semantics or installers.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/rendered-audit-refresh-03.json",
+      "evidenceSha256": "db580dd3af6c053b9c4d159ff7927b68d317d6e641d78d998ae525eabbec116b"
+    },
+    {
+      "scope": "Ranked queue after the latest review batches: 172 long and 572 short unchanged English candidates, not confirmed defects.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/review-queue-refresh-03.json",
+      "evidenceSha256": "905f1cfc6b2b7dc49f50f1cb25526b057fd5d862904283cf2c09cf0318fe1be1"
+    },
+    {
+      "scope": "After the composition-vector validation fix, repeated all 15 locale checks and real FC, CC and PA prior fits successfully.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/gjam-composition-after-validation-02.json",
+      "evidenceSha256": "24e05e3f54a8d49cf4dc71a2a13877ba775c9587e9cab23eb27054593b03cb8e"
+    },
+    {
+      "scope": "After both priority fixes, all 15 languages and 14 pages rendered again with folded sections and seven real empty-input checks; passed. This is not full conditional-branch or platform acceptance.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/rendered-audit-refresh-02.json",
+      "evidenceSha256": "ba5ab6fda320e0b9b31bbf8073d3fbb8f545dd832c5e962d87c47f52f0495433"
+    },
+    {
+      "scope": "Updated ranked queue: 269 long and 574 short unchanged English candidates. Verified both repeated replay strings absent and no new unchanged candidate for the reviewed boral statements.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/review-queue-refresh-02.json",
+      "evidenceSha256": "d07a8a5a333a75c6d414b73c0b12e3a9416b264f579d1d4a9ed1c1aaf1ce8b4a"
+    },
+    {
+      "scope": "Broad pre-fix Playwright refresh of 14 pages in all 15 locales, with folded sections opened, and seven real empty-input checks. Executed against staged build at 22427.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/rendered-audit-refresh-01.json",
+      "evidenceSha256": "b9298f34cb76b51941800126e623871d05c8a8cea3490aa31f1b0b652e4531bf"
+    },
+    {
+      "scope": "Ranked pre-fix source text candidates from rendered-audit-refresh-01. The 274 long and 589 short candidates are not a count of confirmed defects.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/review-queue-refresh-01.json",
+      "evidenceSha256": "eb3de4a99abe0ece6a62475267890ab375bbe5700b6026ef126db28d68ac5273"
+    },
+    {
+      "scope": "Stronger live run-results regression across 15 languages. Explicitly matched idle and empty-file-table displays, model-defined, fitted, fit-failed and check-failed status text during real flows. Running-state timing was not visually verified.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/boral-run-results-02.json",
+      "evidenceSha256": "0a0920442b1da4a6b5c967a7e4387df9259aa88c603173c4cffe854da0ddaf82"
+    },
+    {
+      "scope": "Rechecked on-demand packaging and preflight diagnostic archives after removing the pre-run placeholder. Original JAGS, standard copy and English HTML report persisted with unchanged contract.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/boral-output-regression-02.json",
+      "evidenceSha256": "4d81f5d55ef58feeb678a033b5cc4b83cb9a18a0b6044a22ae622e6a718262ca"
+    },
+    {
+      "scope": "Repeated the live 15-locale sampler and fit checks with explicit viewport visibility before capturing mobile screenshots. Visually confirmed the Arabic RTL and Vietnamese prior-control screenshots.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/boral-sampler-layout-02.json",
+      "evidenceSha256": "3fa655d6ebd71da061d37ae16f24335a1409e00e190db14983f7d7d9720685c0"
+    },
+    {
+      "scope": "Live Arabic interface ran a two-structure benchmark. All 15 interface languages showed their own download button label and returned identical English-only HTML bytes. The downloaded file opened offline without a language selector.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/english-export-policy-live-01.json",
+      "evidenceSha256": "96db07a1a3323bafe2b504db5699f1453c2647332f651fc5ab37f7e0a2448c47"
+    },
+    {
+      "scope": "Emitted simulation comparison HTML, simulation master HTML and empirical README, plus their supporting CSV schemas. Captured 22 prose occurrences without a complete exact catalog match and seven preformatted display tables. The archived CSVs and identifiers are evidence and must not be translated in place.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-export-report-inventory-01.json",
+      "evidenceSha256": "86932ff91e6b7dc75621d802fe8e74255d78a77865d13ef0d386737dbb77511e"
+    },
+    {
+      "scope": "Started a real synthetic benchmark in the live Arabic interface. Hmsc, boral and sjSDM fitted. The downloaded ZIP hash matched the original, including after switching the app to English. Full per-language PDF rendering is recorded separately.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-plot-captions-live-03.json",
+      "evidenceSha256": "8d8c24e0d72eb097f029b338bf07080968f412f79748cc100f6f722fee423f83"
+    },
+    {
+      "scope": "Latest offline methods report generation from real fits in both structures. The canonical Markdown and switchable HTML are in the test ZIP; extracted HTML matches the writer output. The 350 probit and 142 logit archived input/engine/config/replay files tested were byte-identical.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-methods-report-generation-03.json",
+      "evidenceSha256": "96469de7fd3759ad22f312ed7c4d1e05b37b165675f8ec9b6ee64a218fc72a06"
+    },
+    {
+      "scope": "Direct plot regression: prior fitted objects recreated Hmsc unavailable/paired comparisons, boral coefficients and residuals, and sjSDM importance including a one-by-one edge case. All six PDF files had expected pages and text. Prior fitted objects were unchanged. Not yet the fresh-run ZIP or plot-caption localization acceptance.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-plot-direct-01.json",
+      "evidenceSha256": "bb9b29e2e356b2dd542237b5e7031f338f5ab8a5ab5a562d3141b5cc137c8499"
+    },
+    {
+      "scope": "Structured-message regression for the five already reviewed observed-data validation errors. The same real error scenarios and three corrected inputs passed in all 15 locales after replacing string matching. Evidence is byte-identical to the earlier behavior check.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-upload-checks-typed-regression-01.json",
+      "evidenceSha256": "451dddaa3e7cc709d61a6ec7968b94bac4f1ce72e1c8be6ce5b456ea46e33324"
+    },
+    {
+      "scope": "Read-only plot failure reproduction from actual fitted objects. Hmsc had training metrics but no paired cross-validation metrics; boral::coefsplot(fit) omitted the required object argument, documented covariate-by-covariate calls succeeded, and plot.boral failed on NULL data; sjSDM getImportance returned a list not accepted by generic plot. No fix or localization acceptance.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-plot-failure-inventory-01.json",
+      "evidenceSha256": "f14ac3e1e848bda01b6a07b68253fbace9d6caee56dcec5f464f2aabeb6e0fed"
+    },
+    {
+      "scope": "Rendered HTML and extracted plot-text inventory from one genuine seven-engine fit: 9 HTML, 2 Markdown, 24 PDF and 7 PNG files. Five PDFs were empty (Hmsc model fit and its copy, boral coefficient and residual diagnostics, sjSDM importance). Repair and verify the relevant chart output branches as well as the translations; this is not export acceptance.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-export-inventory-01.json",
+      "evidenceSha256": "9c1796ea01cd39aeb3f20648fd3621ecca9fa8365dd7ca69aabffcd05f67dc5b"
+    },
+    {
+      "scope": "The corrected canonical English methods report was regenerated from two genuine fitted benchmark runs. For each structure, 142 copied input, engine, config and replay files remained byte-identical. The localized report and export experience are not accepted by this evidence.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-methods-report-source-01.json",
+      "evidenceSha256": "11712af7f3d340e7ee51682d1dec6205f08e7080ea77d56e744bce566c1b28d9"
+    },
+    {
+      "scope": "Seven actual isolated benchmark fits verified all 27 persisted sampler settings and the jSDM and spOccupancy runtime counts. This verifies the settings contract, not locale rendering or scientific adequacy.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-sampler-runtime-01.json",
+      "evidenceSha256": "8001da7131118d1e9c11fffd509a5a48370777721fe556aac934bdfe4ab68653"
+    },
+    {
+      "scope": "Fixed-seed simulation checks verified the size cap, zero-association branch, residual standard deviation versus correlation, and which response files are affected by continuous observation noise. No copy or locale rendering acceptance is claimed.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-signal-invariants-01.json",
+      "evidenceSha256": "53b3cfddfaea694ca271aa00efd266a96bfaf2877e5eb766ac4ce919e43ce5e8"
+    },
+    {
+      "scope": "Settings reproduction before UI revision: the runner was called with all three profile codes and the explicit slider values sent by Shiny. Six generated input/truth files had identical SHA-256 hashes; each simulation config retained its own profile label. No settings copy or UI acceptance is claimed by this inventory.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-explicit-profile-values-01.json",
+      "evidenceSha256": "0440fe579b048b5422dcfc0c2d334d8826e148947586906aa8cf04f9d9168b1a"
+    },
+    {
+      "scope": "Live reproduction against the previous build: a selected prediction scale was dropped when switching to zh-CN or Arabic. The English dropdown in the same 390 CSS px check did not overflow. This baseline is not acceptance.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-filter-state-baseline-01.json",
+      "evidenceSha256": "b495e267c512a17808532cd56f857cd24d60168a9032587191e94fef33c8fa91"
+    },
+    {
+      "scope": "Exact-code inventory from prior actual observed (all seven engines) and simulated (Hmsc/jSDM) artifacts, including pending level, link, association and row-note codes. It is not rendered or semantic acceptance.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-result-descriptor-inventory-01.json",
+      "evidenceSha256": "e9b6f2d006702f780030e486f6bd459b21a30c69b1477366f72e3e9af30db0f6"
+    },
+    {
+      "scope": "Source-only packaging overlay check: the prior audited Windows base lacked the new R benchmark contract. Tested 14 byte-identical Windows overlay files and temporary Linux/macOS overlay fixtures, not actual platform installers.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/packaging-source-overlay-01.json",
+      "evidenceSha256": "b64ac44a4c33077851ab2afe67b9a0f879eb64a78b378214c6b8dd4a69ad549f"
+    },
+    {
+      "scope": "Live simulation-branch evidence for the metric-header checkpoint, including numeric equality across locale changes and presence of the eligibility notice on actual simulation results.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-metric-headers-simulation-01.json",
+      "evidenceSha256": "d2c13917b6c26f6211dc4b2e397372c489b26cecd89b8cb0597e51be99225f1b"
+    },
+    {
+      "scope": "Live observed-branch evidence for the metric-header checkpoint, including numeric equality across locale changes and absence of the simulation-only notice.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-metric-headers-observed-01.json",
+      "evidenceSha256": "11f48f1a9670966751e939cd600c990c66baeb29b90af0208ea7edd3ccdbfbca"
+    },
+    {
+      "scope": "Baseline for the 28 required-file role descriptions: 22 exact keys missing in each non-English locale except zh-CN, which has 21 missing. The upcoming role review can reuse matching glossary labels; an exact-key inventory is not rendered or semantic acceptance.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-required-files-role-inventory.json",
+      "evidenceSha256": "a03d7ffa11bde8dade4440bdca007c2a21719f62567dd1ca2bdac90702788b2f"
+    },
+    {
+      "scope": "Universal Benchmark input contract audited against QA 22374: the runner continues to require the same 28 inputs; its other 59 top-level expressions and all 231 packaged example files are unchanged. The valid bundled example loads under the current contract; seven incompatible historical examples are unchanged.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-input-contract-01.json",
+      "evidenceSha256": "781c4e8b97cbbe13c50a7a4b5e3c2895c31c2028ceedb5e8c458e55d68a3139d"
+    },
+    {
+      "scope": "QA 22375 regression for all five observed benchmark upload errors after structured summary rendering: messages still match between summary and popup in all 15 locales and corrected inputs are accepted. The report matches the previous verified upload-branch evidence.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-upload-checks-summary-regression.json",
+      "evidenceSha256": "451dddaa3e7cc709d61a6ec7968b94bac4f1ce72e1c8be6ce5b456ea46e33324"
+    },
+    {
+      "scope": "Universal Benchmark rendered baseline, four actual states in 15 locales. Not an acceptance test. Built-in case loading and ZIP import are not covered.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-runtime-summary-baseline.json",
+      "evidenceSha256": "3fe0223cc2e33be3e4287ff99448923de9117201d19dd63d790a601b6ef4c964"
+    },
+    {
+      "scope": "Old Hmsc ID-only CSV path reproduced a loss of leading zeroes and changed the distinct IDs 001 and 1 to 1 and 1.1.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-numeric-looking-id-baseline.json",
+      "evidenceSha256": "60ee4ff1d596206dbd40b5dc5ead475dd14d86ec5d9adb95f3115a4998903045"
+    },
+    {
+      "scope": "Hmsc Spatial Full and ~ 1 regression for raw IDs 001 and 1, plus reversed coordinates. Both application plot routines and the generated plotting helper aligned coordinates to the output IDs; fitting and fresh standalone replay reproduced the prediction CSV with the original IDs and columns.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-numeric-looking-id-replay.json",
+      "evidenceSha256": "99ce8b5340b5a4ada376fae6432f80c26cd2f2f9b142a4a960130cf424db2886"
+    },
+    {
+      "scope": "QA 22374 Hmsc short-chain regression with ~ moisture and spatial_unit, plot and year levels. The standalone replay regenerated the removed CSV, preserving its new sites, response columns and prediction values. Report matches the previous verified QA 22373 run.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-numeric-id-multilevel-regression.json",
+      "evidenceSha256": "a70e8fde091a38858991009934017d9ca66227c623fffee0a72c87f98ae3ab41"
+    },
+    {
+      "scope": "Hmsc 3.3.7 Spatial Full with ~ 1: original CSVs read via Studio, missing newdata/required predictors/new coordinates checked, reversed coordinate rows matched by site ID, short-chain fit produced probabilities and the standalone script regenerated equal predictions with original site and species IDs.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-upload-prediction-contract.json",
+      "evidenceSha256": "d3684983784c67cd18b8b48ddc079d4949bc85685e7e0b1ae3b7cfd7f8ce6d69"
+    },
+    {
+      "scope": "Hmsc coordinate-only baseline from deployed app: spatial_full with ~ 1 ignores newcoords.csv without newdata.csv. Site IDs in newdata.csv pass precheck and predictor preparation with zero predictor columns; no fit or completed prediction was tested.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-coordinate-notice-baseline.json",
+      "evidenceSha256": "158c63360f8c11601a1a866bc50b44a80a06f0d87af78e053f643acd17a481c6"
+    },
+    {
+      "scope": "boral 2.0.3 Windows replay: reproduced both old trial-size errors, verified the accepted file formats and mixed-family precheck, preserved response headers and denominators [1, 5] in a fitted standalone replay, and confirmed 58 other top-level script expressions unchanged.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/boral-trial-contract.json",
+      "evidenceSha256": "c43707e462045a02319e806f1dd7b43a6f80558addb308e865fc2df2a37c9743"
+    },
+    {
+      "scope": "QA ports 22367 to 22369: six help texts changed in app.R, with empirical benchmark, spOccupancy and boral adapters and both localization runtimes byte-identical.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-upload-source-contract.json",
+      "evidenceSha256": "5bf993ee25c743e624685854b065ee4d8c48abd90df9fbfacd6c210e3c675b11"
+    },
+    {
+      "scope": "QA port 22367: all 66 upload titles matched their live Guides rows in 15 locales; original file names and accepted extensions preserved, parameter-reference CSV unchanged in en, zh-CN and ar.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/spocc-sjsdm-upload-label-regression.json",
+      "evidenceSha256": "af4bfb86b0666b130c837ae4e12f1aac5adf8167977f4cd8b8b16bb95cf0f3e3"
+    },
+    {
+      "scope": "QA ports 22364 to 22367: 17 help texts, six upload qualifiers (one shares a help-text line), and one sjSDM validation alias. spOccupancy adapter, parameter extraction, and localization runtime were byte-identical.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/spocc-sjsdm-upload-source-contract.json",
+      "evidenceSha256": "0004bd9355d2c17690849feca1de222452776e10d4733405d5e1455e5bfc36e5"
+    },
+    {
+      "scope": "Revision contract, QA 22363 to 22364: only 19 help_text lines changed in app.R, with both modelling adapters, parameter extraction and localization runtime byte-identical.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/jsdm-gjam-upload-source-contract.json",
+      "evidenceSha256": "6183607f09733424d6eaf7b8eb2a54439dbd491c157b0704e5c3eab016b80479"
+    },
+    {
+      "scope": "QA port 22363 regression: 15 locales, seven nondefault engine settings, original formula and option values, 114 registered and legacy statistical option labels per locale.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/workflow-upload-model-values-regression.json",
+      "evidenceSha256": "58c83b56efad781a1747b7c032543096c22910fc6df336b4afeeeb45c6821e92"
+    },
+    {
+      "scope": "Sixty registered preview inputs and 43 distinct role labels; all 43 lacked an exact entry in each non-English pack before role review",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/file-preview-role-inventory.json",
+      "evidenceSha256": "a55d82add9b0bf09eb29202a6fe25084cf31090a72f5e07a3abf161d0f6aa8b4"
+    },
+    {
+      "scope": "Post-review coverage: 39 canonical role descriptors for 60 file inputs, with no exact catalog gaps in the 14 non-English locales",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/file-preview-role-inventory-after.json",
+      "evidenceSha256": "a0c34202cc3d7fd792bfbee80054e6978e14b7a814502818bbce931d843ab542"
+    },
+    {
+      "scope": "Preview-state regression after integrating the role registry: seven workflows, 15 locales and eight states per workflow on QA port 22360",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/file-preview-role-branch-regression.json",
+      "evidenceSha256": "40d7a195b38ef3e1c38bf0a7f6989fb09b31caec71db40da2ea0a6e1327f15a7"
+    },
+    {
+      "scope": "Live upload-form baseline: 66 controls and descriptions per locale, 169 unchanged label instances (38 distinct English sources) and 673 unchanged description instances (57 distinct English sources). Candidates include invariant terms; changed strings also require semantic review.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/workflow-upload-form-inventory.json",
+      "evidenceSha256": "40764c8f20130a6e0a1ce369396c7f5a8b082123e4af0fbbf38192e48feaf654"
+    },
+    {
+      "scope": "Upload and file table regression on the preview QA stage: 15 locales, seven engines, upload finalization and controlled network/server failures",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/file-preview-upload-regression-01.json",
+      "evidenceSha256": "7ac504c8e8b71ca855a5d956673b874d902fdf34eda97d010a5d34d28f80ae0e"
+    },
+    {
+      "scope": "Direct adjacent Shiny prose before the Hmsc fix",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/adjacent-text-before.json",
+      "evidenceSha256": "a6e8627e9e4f05f49efd7421e746b03da09150df4418d79fc57d0f6f08986857"
+    },
+    {
+      "scope": "Direct adjacent Shiny prose after the Hmsc fix; no candidates in the 15 scanned R sources",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/adjacent-text-inventory.json",
+      "evidenceSha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+    },
+    {
+      "scope": "Static Shiny conditional and output registrations; dynamic registrations still require inventory and execution",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/dynamic-surfaces.json",
+      "evidenceSha256": "983542943bd8eab9c385645130f51a5620e615a2c494a855585dced186eea57b"
+    },
+    {
+      "scope": "Hmsc 3.3.7 prior and updater contract; non-UI app source unchanged from the preceding QA stage",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-priors-contract-01.json",
+      "evidenceSha256": "f114b9081eff7e0196767f3d671b0fab181be3d6c69963143c476db727e511f8"
+    },
+    {
+      "scope": "Non-UI app source unchanged between the accepted Hmsc priors and first results stages; Hmsc prior contract still passes",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-results-source-contract-01.json",
+      "evidenceSha256": "f114b9081eff7e0196767f3d671b0fab181be3d6c69963143c476db727e511f8"
+    },
+    {
+      "scope": "Hmsc 3.3.7 posterior support verified against 200 built-in example draws; deterministic gradient fixture; non-UI app source unchanged",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-support-contract-02.json",
+      "evidenceSha256": "a07207e6847e64ecc434708d48f463e50dcd4a0b7f1f20d9f7aca1e7588bb92f"
+    },
+    {
+      "scope": "Non-UI app source unchanged between Hmsc posterior support and convergence stages; posterior-support and gradient tests still pass",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-results-source-contract-03.json",
+      "evidenceSha256": "a07207e6847e64ecc434708d48f463e50dcd4a0b7f1f20d9f7aca1e7588bb92f"
+    },
+    {
+      "scope": "Non-UI app source unchanged between Hmsc convergence and plot-option stages; posterior-support and gradient tests still pass",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-results-source-contract-04.json",
+      "evidenceSha256": "a07207e6847e64ecc434708d48f463e50dcd4a0b7f1f20d9f7aca1e7588bb92f"
+    },
+    {
+      "scope": "Non-UI app source unchanged between Hmsc plot options and export stages; posterior-support and gradient tests still pass",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-export-source-contract-01.json",
+      "evidenceSha256": "a07207e6847e64ecc434708d48f463e50dcd4a0b7f1f20d9f7aca1e7588bb92f"
+    }
+  ],
+  "verifiedBatches": [
+    {
+      "id": "priority-dynamic-and-parameter-prose-07",
+      "scope": "jSDM sampler-log verbosity and boral response-family and latent-variable correlation explanations",
+      "catalog": "i18n/reviewed-priority-dynamic-parameter-prose-07.psv",
+      "catalogSha256": "256b7de4aed11ee95951865cdd380869c952d278533a619ef5b0ff0fdc394ba9",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/priority-dynamic-parameter-prose-07.json",
+      "evidenceSha256": "b563a6a04a794235daa5c193e441a44d5bcd594986b4abd957e4c6cc83af82cc",
+      "references": ["https://search.r-project.org/CRAN/refmans/boral/html/boral.html", "https://search.r-project.org/CRAN/refmans/boral/html/about.lvs.html"],
+      "verification": "Three visible controls matched reviewed text across all 15 locales. The numeric verbosity setting and raw family and latent-type codes survived repeated page navigation and language changes. No whole-engine or full-language acceptance is claimed."
+    },
+    {
+      "id": "priority-shared-parameter-prose-06",
+      "scope": "Hmsc minimal binary-response example and two boral formula.X/num.lv explanations",
+      "catalog": "i18n/reviewed-priority-model-explanations-06.psv",
+      "catalogSha256": "f556643dd8d594e693e7f907f5cdce67767add6318839cb7e7281f4a6955c897",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/priority-model-explanations-06.json",
+      "evidenceSha256": "b584d985ed800be2105c5a7f41dbab7064bd590e6aa24e5009f8651a3d3c3bce",
+      "references": ["https://search.r-project.org/CRAN/refmans/boral/html/boral.html"],
+      "verification": "Three explanations matched visible Hmsc and boral controls across all 15 live locales. The boral formula, latent-variable count and distribution-family code were unchanged by switching; this does not establish full engine or language acceptance."
+    },
+    {
+      "id": "priority-spatial-prose-05",
+      "scope": "Two sjSDM spatial-eigenvector and no-intercept formula explanations",
+      "catalog": "i18n/reviewed-priority-spatial-prose-05.psv",
+      "catalogSha256": "053596f304a7a3f787a9e79998337d8eeabec9cefa9fdb765f3f9b22af5cb571",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/priority-spatial-prose-05.json",
+      "evidenceSha256": "0e36936896404b0540ad6aa59b5afa6d5bea495b9fc071f7fa94b4e93c263456",
+      "references": ["https://rdrr.io/cran/sjSDM/src/R/sjSDM.R", "https://rdrr.io/cran/sjSDM/man/generateSpatialEV.html"],
+      "verification": "Both explanations visibly rendered after expanding sjSDM spatial settings in all 15 locales. The raw spatial formula stayed unchanged, and spatial.csv, generateSpatialEV and ~ 0 + . stayed literal. This does not certify other sjSDM settings or fit branches."
+    },
+    {
+      "id": "priority-untranslated-prose-04",
+      "scope": "jSDM trait_data, gamma and beta explanation in its expanded workflow settings",
+      "catalog": "i18n/reviewed-priority-untranslated-prose-04.psv",
+      "catalogSha256": "b79d86170c93ee4e328f707add3573484a39aceef8c711f47fb9e8d47bf651fb",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/priority-untranslated-prose-04.json",
+      "evidenceSha256": "f8ad18cef5abad17c881d40d315144b037cf890d356b15dc85bfbfdb95c0be25",
+      "verification": "Visible jSDM advanced help matched one reviewed explanation across all 15 live locales after expanding the workflow; trait_data, jSDM, gamma and beta remained literal identifiers. This is one message, not whole-engine or whole-language acceptance."
+    },
+    {
+      "id": "priority-jsdm-single-axis-constrained-01",
+      "scope": "jSDM 0.2.7 constrained probit with one latent axis; local dimension-preserving function copy and standalone replay",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/jsdm-single-axis-constrained-01.json",
+      "evidenceSha256": "e2bdd7efb0d51f2dcbce3ea556db1f948332d838c892879cd73546a31a6ef2f7",
+      "verification": "Unmodified package reproduced subscript out of bounds. The same 24-site, 3-species data fitted two chains with the local fix, and the generated independent replay completed with English report and no errors. Other model families, locales and installers remain unaccepted."
+    },
+    {
+      "id": "priority-workflow-reference-prose-03",
+      "scope": "jSDM constrained model and intercept, sjSDM environmental formula, benchmark prediction comparisons, and live constrained-input diagnostics.",
+      "catalog": "i18n/reviewed-priority-workflow-prose-03.psv",
+      "catalogSha256": "4811c88b229365d0f14011fb48f9b5071a8b9e657ac9d59cb791c2e8fcd6939c",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/priority-workflow-prose-03.json",
+      "evidenceSha256": "ac90b2a1c6f627e41c872e755acee3f449138a6f08e3f70ec31d2cc141258272",
+      "references": ["https://ecology.ghislainv.fr/jSDM/articles/jSDM_binomial_probit_sp_constrained.html", "https://rdrr.io/cran/jSDM/src/R/jSDM_binomial_probit.R", "https://search.r-project.org/CRAN/refmans/sjSDM/html/linear.html"],
+      "verification": "Five messages across 15 live locales, including three Guides entries and the active data check. Preflight recognizes the constrained toggle and rejects insufficient species and missing intercept without changing saved formula or model. Four species and two latent axes fitted, and the English script-generated HTML retained the effective model type without stale scaffold status. The single-axis vendor failure is still open; this is not a convergence, sampler, or full benchmark acceptance."
+    },
+    {
+      "id": "priority-workflow-reference-prose-02",
+      "scope": "spOccupancy model selection; sjSDM environmental design, standard errors and protected API signature; boral ordination and binomial trial-count guidance.",
+      "catalog": "i18n/reviewed-priority-workflow-prose-02.psv",
+      "catalogSha256": "ea6f7b8bd5f77b7eb588bf7737f84139aa8a753495f145720f61dbd65299dbd9",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/priority-workflow-prose-02.json",
+      "evidenceSha256": "5ef8abae2e3dc4a2c7600d4badeac8f23bf983edeb16d24dbbbe46f90ad5076f",
+      "references": ["https://search.r-project.org/CRAN/refmans/sjSDM/html/sjSDM.html", "https://cran.r-project.org/web/packages/spOccupancy/refman/spOccupancy.html", "https://cran.stat.auckland.ac.nz/web/packages/boral/index.html"],
+      "verification": "Six messages across 15 live locale views, including unfolded workflow notes and two matching Guides rows. Verified the sjSDM call was unmodified and env and se settings survived locale switches. A Japanese-interface linear sjSDM fit produced standard_errors.csv, an NA-only p-value placeholder, and the corrected English workflow map. This is not a new fit for every occupancy/ordination model, an intercept-only fit, or a visual mobile acceptance."
+    },
+    {
+      "id": "priority-hmschpc-model-inputs-and-phylogeny-01",
+      "scope": "Hmsc-HPC distribution, predictor and trait formulas, phylogeny source guidance, and malformed Newick preflight.",
+      "catalog": "i18n/reviewed-hmschpc-input-phylogeny-01.psv",
+      "catalogSha256": "b5ea05a326ad3fc7d7b2a908035163d62d87f4386184a707e084583b875e13d8",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmschpc-input-phylogeny-01.json",
+      "evidenceSha256": "af7a96bf95fcb3b6473a1362ca61a4570d0af499518ba27c5ad3206d0ca4ef8f",
+      "references": ["https://patsy.readthedocs.io/en/stable/formulas.html"],
+      "verification": "Five messages in 15 live locales, including invalid Newick preflight. Gaussian/newick selection, trait formula and toggle stayed intact across switches. The English diagnostic stated why the invalid run stopped. Valid Newick and taxonomy each compiled a model, preserving formulas and species labels, without posterior sampling. Taxonomy numeric CSV fields matched the pre-fix failed compilation exactly after restoring dimnames. This does not verify all inputs, successful sampling, or the scientific suitability of either correlation matrix."
+    },
+    {
+      "id": "priority-hmschpc-outputs-and-diagnostics-01",
+      "scope": "Hmsc-HPC optional output explanations and localized workflow activity with a separate, untranslated native diagnostic view.",
+      "catalog": "i18n/reviewed-hmschpc-outputs-01.psv",
+      "catalogSha256": "c8a61718072c961b014bdc7d420a0c31ad0fa300ef1fcbb566e0fb22420feaf8",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmschpc-outputs-01.json",
+      "evidenceSha256": "6d1d102c0fc35cc48d5426a4278f5bfad8b95e9320c17eaa90d42c15bcc36e1c",
+      "references": ["https://python.arviz.org/en/stable/api/generated/arviz.rhat.html", "https://python.arviz.org/en/v0.12.1/api/generated/arviz.ess.html"],
+      "verification": "Five messages in 15 live locales; language switches preserved the formula, ZIP setting, and original sampler log text apart from display line endings. Two CPU fits covered enabled and disabled output combinations. The enabled fit exported training and new-site predictions, Beta diagnostics and both PNGs; with outputs disabled the fit retained its status and sampler log. On-demand ZIP downloaded with automatic ZIP off. These are output-contract checks, not convergence, independent predictive validation, live mid-run localization, or exhaustive model-branch acceptance."
+    },
+    {
+      "id": "priority-hmschpc-seed-and-reproducibility-01",
+      "scope": "Hmsc-HPC seed and replay disclosures; English fitted result README and HTML; independent replay creates its own posterior output directory.",
+      "catalog": "i18n/reviewed-hmschpc-seed-replay-01.psv",
+      "catalogSha256": "3360270021eb95447c37c9a2fc76674cd80b36d185cfd69d7c57bfa93cbd0c6e",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmschpc-seed-replay-01.json",
+      "evidenceSha256": "73c51ed00f5635a696d75ba6fc8fb22c3c9643e5c99f5e74ed32e8accc528e8a",
+      "references": ["https://github.com/hmsc-r/hmsc-hpc/blob/main/hmsc/run_gibbs_sampler.py"],
+      "verification": "Both revised explanations passed in 15 locales and seed 91023 survived all switches. A Japanese-interface CPU fit and independent exported R/Python replay in a new path with spaces both used the same saved configuration and --rngseed, produced six draws and English disclosure. The original posterior SHA-256 was unchanged. Bundled-source AST confirms rng_seed is not read inside run_gibbs_sampler; newer upstream code differs. A fresh replay now creates samples/ before native export. This verifies same-environment replay, not identical posterior draws, porting to another environment, or every model branch."
+    },
+    {
+      "id": "priority-hmschpc-advanced-sampler-controls-01",
+      "scope": "Hmsc-HPC advanced sampler backend, HMC settings, joint Beta/Eta updates, Eta override, eager execution and profiling.",
+      "catalog": "i18n/reviewed-hmschpc-advanced-01.psv",
+      "catalogSha256": "060e52ab673b8be8b24249e69391e91f88b9229eacb416b8c091c102e9203d98",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmschpc-advanced-01.json",
+      "evidenceSha256": "2ae912d7af3de444033c08d98b8121ef5ba46b63bebad927cc6c93b69b2ea061",
+      "references": ["https://github.com/hmsc-r/hmsc-hpc/blob/main/hmsc/run_gibbs_sampler.py"],
+      "verification": "Seven help messages and the actual Eta override notice passed in 15 locales. German-interface iid probit fits passed with both tf and scipy arguments, eager/profile/joint update enabled, and HMC interval zero. CLI flags and English diagnostics were checked; both HDF5 files included random_levels/0/Eta, and both produced a nonempty TensorFlow trace. The staged sampler AST confirms its truncated_normal_library parameter is not read. Independent fits are not deterministic evidence of backend equivalence; the bundled chain loop does not forward rng_seed. Positive HMC intervals and tfd execution were not tested."
+    },
+    {
+      "id": "priority-hmschpc-sampler-controls-01",
+      "scope": "Hmsc-HPC sampler settings for retained draws, burn-in, thinning, chain selection, progress interval, precision and invalid chain IDs.",
+      "catalog": "i18n/reviewed-hmschpc-sampler-01.psv",
+      "catalogSha256": "ebc323c3bd132ee0101a30e1e9e23989a7894de326bf7b994533f83025f8f867",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmschpc-sampler-01.json",
+      "evidenceSha256": "d71cd7bea1288e734f2aa5edcc5bbf18a8ee97043cf3d358b32cfeb1a5233d88",
+      "references": ["https://github.com/hmsc-r/hmsc-hpc/blob/main/examples/basic_example/example.Rmd"],
+      "verification": "Four new help messages, three reused MCMC explanations, one dynamic diagnostic and protected parameters passed in all 15 locales. Validation rejected 9, 0,typo, 1.5 and a trailing comma when two chains were initialized, and stopped showing an error for a valid selection; the parser no longer silently drops invalid tokens. Two real Brazilian Portuguese-interface CPU runs used burn-in 12, thinning two and six retained draws per chain. The selected run fitted only chain 1 at fp32 and the blank selection fitted chains 0 and 1 at fp64. Native logs and HDF5 Beta dimensions and stored dtypes agreed. No change to the sampler algorithm."
+    },
+    {
+      "id": "priority-hmschpc-overview-and-runtime-01",
+      "scope": "Hmsc-HPC Python executable and source directory, minimal software-test data, random-intercept choices, and random-slope preparation versus sampling.",
+      "catalog": "i18n/reviewed-hmschpc-overview-runtime-01.psv",
+      "catalogSha256": "a7d6f942f1656035b8d37ee4d653fa38adfd9d323a9992ee293d0bd6e227b557",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmschpc-overview-runtime-01.json",
+      "evidenceSha256": "72994552f7f65986d4a2ec02882733df788ce21ba4a352068d790d106bf7ceda",
+      "references": ["https://github.com/hmsc-r/hmsc-hpc/blob/main/examples/basic_example/example.Rmd", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11398642/"],
+      "verification": "Six new messages and the blank-Python validation checked in all 15 locales; source and formula persisted through switches. The real guard rejected sampling for random_slope_iid. The Finnish-interface preparation-only run produced init.json and validate-init logs without posterior.h5. The second Finnish-interface CPU probit run without random levels fitted and produced posterior.h5; h5py independently read Beta shape (1,8,2,3). Advanced sampler options, random-slope sampling, live guard-message localization and non-Windows installations are not accepted by this test."
+    },
+    {
+      "id": "priority-spoccupancy-integrated-validation-01",
+      "scope": "spOccupancy integrated-source upload guidance and actual missing-file validation, and identity of each source in exported WAIC metrics.",
+      "catalog": "i18n/reviewed-spocc-integrated-01.psv",
+      "catalogSha256": "49bfc4b7d7cc775cf8d4a1dc6d72ae267bb74bbe8dae83bb2be5b417317a88b0",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/spocc-integrated-01.json",
+      "evidenceSha256": "87be46cac2d119f0b29d2f6d5e07c011cf5fcfe9cb864757c51e6cdead3e1df6",
+      "references": ["https://doserlab.com/files/spoccupancy-web/reference/intpgocc", "https://doserlab.com/files/spoccupancy-web/reference/waicocc"],
+      "verification": "All 15 locales displayed per-source WAIC guidance and the real missing-metadata notice, preserved intPGOcc and displayed both reviewed upload explanations. The Finnish-interface intercept-only fit joined two survey sources over 24 aligned sites and exported named elpd, pD and WAIC for each, with identical values between the native-format and standardized tables. Adapter passes unchanged scalar prior constants per source and lets intPGOcc expand them, omits empty intercept-only detection lists, and preserves source names separately from visit-column prefixes. This does not certify other multispecies/integrated inputs, non-intercept detection, source-name encodings beyond the tested fixture, or packages."
+    },
+    {
+      "id": "priority-spoccupancy-run-outputs-and-errors-01",
+      "scope": "spOccupancy localized workflow activity, report/ZIP guidance and failure summary, original diagnostics separated from interface text, and corrected English output map.",
+      "catalog": "i18n/reviewed-spocc-run-output-01.psv",
+      "catalogSha256": "d146f5ad9f4ef47488ba6e24ba3162ce8ca65597b409345cf37809b1a6b2f3a6",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/spocc-run-output-01.json",
+      "evidenceSha256": "5536d65609cd4e8f67087c3ed96f995b9c354111bab35bfb8588476dbc49a842",
+      "verification": "Six revised workflow messages and shared failure messages checked in 15 locales. Real runs covered missing-input validation, a fitted run with report and proactive ZIP disabled, a fitted run with report enabled, and a native svcPGOcc fit failure with NNGP disabled. Report off wrote no HTML but kept diagnostic JSON and allowed an on-demand ZIP. Report on wrote English HTML, and both failure states kept distinct English diagnostic artifacts. The expanded native log matched the file through locale switches. In-flight language switching and all possible failure branches were not covered."
+    },
+    {
+      "id": "priority-spoccupancy-assessment-and-exports-01",
+      "scope": "spOccupancy posterior predictive check, new-site occupancy prediction, saved samples and model export labels/help, and names of vector-valued WAIC outputs.",
+      "catalog": "i18n/reviewed-spocc-assessment-01.psv",
+      "catalogSha256": "d84fbe24a6f5b59e3185fa1d2c2fbd04712c56a6f2ee904efa3be35fa6ef04a4",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/spocc-assessment-01.json",
+      "evidenceSha256": "e92f8dbf3e27867c290a51076a7644ddb5d8b42cb58524ddc0e1d1f12460c258",
+      "references": ["https://doserlab.com/files/spoccupancy-web/reference/ppcocc", "https://doserlab.com/files/spoccupancy-web/reference/waicocc", "https://doserlab.com/files/spoccupancy-web/reference/predict.pgocc"],
+      "verification": "Seven catalog messages and WAIC help checked in all 15 locales; checkbox state and formula survived switching. Two Spanish-interface PGOcc fits verified enabled and disabled artifacts and English reports. With enabled settings, PPC contained 40 observed and 40 replicate discrepancy draws, occupancy prediction had 40 probability draws for each of two new sites with no detection predictions, and native WAIC names and values matched the standard CSV (elpd, pD, WAIC). With settings disabled, no optional products were written; both runs had identical alpha and beta summary CSV hashes. Integrated-model WAIC data frames retain their prior formatting and are not covered."
+    },
+    {
+      "id": "priority-spoccupancy-covariance-and-svc-controls-01",
+      "scope": "Covariance, nearest-neighbor search, NNGP caveat, spatially varying coefficient selection and adaptive acceptance-rate guidance.",
+      "catalog": "i18n/reviewed-spocc-covariance-svc-01.psv",
+      "catalogSha256": "9361116604c7091bb3b1cb7b7f8a6ef5bbdf1f85ecac6c7a8ca6bf039db92c42",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/spocc-covariance-svc-01.json",
+      "evidenceSha256": "cdc01ffb917e4d37bc4b5c2817a977177a70c8dcb6e2a28e93a1528c2844664e",
+      "references": ["https://doserlab.com/files/spoccupancy-web/reference/svcpgocc", "https://doserlab.com/files/spoccupancy-web/reference/sppgocc"],
+      "verification": "All 15 locales checked for four new help texts, the existing acceptance help and six choice captions, with raw values unchanged. The original svcPGOcc intercept-only call failed in native data ordering because det.covs was an empty list. The adapter now omits only that empty member, letting the package construct the original intercept-only design without changing formulas or sampling. Two French-interface native fits mapped elev and 2 to column two, both with spherical covariance, brute search, NNGP, five neighbors and target 0.4. English outputs reported 40 retained samples; coefficient summary CSV hashes matched for both runs. Other covariance families and native NNGP-off failure were not executed."
+    },
+    {
+      "id": "priority-spoccupancy-spatial-and-sampler-controls-01",
+      "scope": "Four reviewed spOccupancy descriptions for latent factors, progress updates, neighbors and NNGP, plus five reused MCMC descriptions and protected R parameter labels.",
+      "catalog": "i18n/reviewed-spocc-spatial-sampler-01.psv",
+      "catalogSha256": "6d1baf4409cb9fb5086ae4c87b6c1ac5df738dfff16b589ee4bfe89d5680e64a",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/spocc-spatial-sampler-02.json",
+      "evidenceSha256": "1ad122417897e9e1d69ccbd61bf9689100767fa0844c915e010bc0ca9e8edb81",
+      "references": ["https://doserlab.com/files/spoccupancy-web/reference/sppgocc", "https://doserlab.com/files/spoccupancy-web/reference/lfmspgocc"],
+      "verification": "Nine help descriptions and eight raw slider parameter names checked in 15 locales; changed numeric controls and NNGP selection survived switching. Actual Studio lfMsPGOcc validation required coordinates and cleared that diagnostic on upload; this is a Studio restriction, not a spatial term. German-interface PGOcc and spPGOcc fits exported English progress in iterations and batches respectively, with 120 iterations per chain, 40 burn-in, thinning four, two chains and 40 retained draws total. No change to native sampling or validation. This does not verify NNGP-enabled performance, a fitted lfMsPGOcc, or remaining spatial settings."
+    },
+    {
+      "id": "priority-spoccupancy-model-choice-copy-01",
+      "scope": "The spOccupancy model control and seven display choices, plus occupancy and conditional detection formula guidance. The R control and browser share the same model-choice registry.",
+      "catalog": "i18n/reviewed-spocc-model-choice-01.psv",
+      "catalogSha256": "a8fa9a7cd7e9a32fb12fb5f8440ca87547e27f497e271a1979bc4801d90f3a3d",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/spocc-model-choice-01.json",
+      "evidenceSha256": "09b8735b73482c5cf7804e52bc15f534826cc7eb54c9a0c21db89e8ace3a28a2",
+      "references": ["https://doserlab.com/files/spoccupancy-web/reference/spoccupancy-package", "https://doserlab.com/files/spoccupancy-web/reference/pgocc"],
+      "verification": "All seven displayed choices and original function codes, three help texts and Guides were checked in all 15 locales. The nondefault spPGOcc selection and two formulas survived every locale switch. A real validation with no coordinates failed the coordinate check; adding coordinates cleared that diagnostic. A Japanese-interface export-only run saved model_defined, an English scaffold and exact spPGOcc, occ.formula and det.formula values in used_config.yml. This does not certify actual fits for all model choices, other validation branches or the lfMsPGOcc coordinate requirement."
+    },
+    {
+      "id": "priority-shared-workflow-readiness-copy-01",
+      "scope": "Shared fit/export-only label and guidance for jSDM, GJAM and spOccupancy, plus Hmsc-HPC compilation status and sjSDM diagnostic guidance.",
+      "catalog": "i18n/reviewed-workflow-readiness-01.psv",
+      "catalogSha256": "9414722b94f9c26be361a6353710638491361a10014ed197af323169bae5d16a",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/workflow-readiness-01.json",
+      "evidenceSha256": "8c803d8a6d21980968e9a55efea0610d5975f7cda6146904a07e0e043f8cce68",
+      "verification": "120 live checks across five workflow pages and 15 locales. The three fit preferences retained their unchecked state through locale changes. All three Finnish-interface export-only runs created ZIPs and the expected scripts with English model_defined status and no fitted marker. R parsed all three replay scripts. This verifies the export-only behavior and syntax, not independent replay or fitting on another platform."
+    },
+    {
+      "id": "priority-sjsdm-prediction-and-exports-01",
+      "scope": "sjSDM prediction control and function identifier, training fitted values versus new-site prediction, and separate adjustment records for environmental and spatial prediction inputs.",
+      "catalog": "i18n/reviewed-sjsdm-prediction-01.psv",
+      "catalogSha256": "4be282494e494f6432b0e36d3441ee6fbe3dac3de8f8e9a8be1f711d7ce01def",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/sjsdm-prediction-01.json",
+      "evidenceSha256": "f164e1544f5028d6358a3c6183ff1b272769aeb280bd99dcdefe057e2b897ba7",
+      "references": ["https://cran.r-project.org/web/packages/sjSDM/refman/sjSDM.html"],
+      "verification": "Live workflow and Guides matched in all 15 locales; predict.sjSDM was protected and the checkbox value stayed unchanged. Two real French-interface CPU fits with linear spatial terms exported identical English 72-row training predictions. Without new_spatial.csv, the manifest recorded a fallback and there was no new-site prediction file. With the matching file, all six new site/species rows were saved and the environmental median-imputation record was retained alongside the separate spatial adjustment file. The report remained English. This does not certify auto-generated eigenvector projections, non-binomial families, or all missing-input combinations."
+    },
+    {
+      "id": "priority-sjsdm-metacommunity-controls-02",
+      "scope": "Four sjSDM internal structure and assembly-effect settings, including all three captions for shared fractions.",
+      "catalog": "i18n/reviewed-sjsdm-metacommunity-01.psv",
+      "catalogSha256": "8df1b05412d5e8cd69a5dea384f58e7c6a8854c69f3a9b3a3c9e1247a1dd43af",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/sjsdm-metacommunity-01.json",
+      "evidenceSha256": "5a7acbc7d774a8855d6d2030739d34ac1c0862c3e00c459ecfec11e999f4d15b",
+      "references": ["https://cran.r-project.org/web/packages/sjSDM/refman/sjSDM.html"],
+      "verification": "Live workflow and Guides checked in all 15 locales with raw values unchanged. Two real French-interface CPU runs using equal fractions exported internal structure. A valid environment predictor produced a visually inspected one-page English PDF; an unknown predictor left no PDF and produced an English skipped record and diagnostic. Covariance, environmental coefficients and ANOVA summary CSVs had identical SHA-256 hashes between the runs. Native plotting exceptions now propagate to the existing diagnostic handler, but this test exercised an invalid predictor, not an injected graphics-device error. Other fractions were checked as menu labels, not as alternate fits."
+    },
+    {
+      "id": "priority-sjsdm-spatial-anova-controls-01",
+      "scope": "Five sjSDM settings for spatial eigenvector generation, retention, threshold, recorded spatial fraction preference and ANOVA sampling.",
+      "catalog": "i18n/reviewed-sjsdm-spatial-anova-01.psv",
+      "catalogSha256": "595ff129e507094719660310d1c4af1bb0a4e29eeafdcd9b2181071274f830ff",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/sjsdm-spatial-anova-01.json",
+      "evidenceSha256": "82f357a7e91a9affedcf2dd8b4423bb0714e86d238e9ed8e6ea04f495cfb0c19",
+      "references": ["https://cran.r-project.org/web/packages/sjSDM/refman/sjSDM.html"],
+      "verification": "All five live controls and Guides matched in 15 locales with unchanged input values. A real sjSDM CPU fit accepted raw spatial data with two coordinates and an extra column, with the generation switch enabled, threshold 0.2 and cap three. Fitted coefficients used SE_1 through SE_3; ANOVA exported a Spatial fraction despite the recorded include-space preference being false, and the native explanatory note was present. The configuration kept 600 fitting and 100 ANOVA samples distinct, with an English report. Internal structure, assembly and spatial prediction are not accepted by this batch."
+    },
+    {
+      "id": "priority-sjsdm-optimizer-and-precision-controls-03",
+      "scope": "Six reviewed sjSDM controls for epochs, Monte Carlo integration, batch size, floating-point precision, optimizers and weight decay; includes one previously reviewed shared message.",
+      "catalog": "i18n/reviewed-sjsdm-training-precision-01.psv",
+      "catalogSha256": "020f732c38475c7a9552cd779ce44c8a5742c46476671f394dfc31ff5488b040",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/sjsdm-training-precision-01.json",
+      "evidenceSha256": "8225a191163272aa9024d3cf3a1bee31e93840b35d09ddb3858582fc1d5c21e9",
+      "references": ["https://github.com/pytorch/pytorch/blob/v2.5.1/torch/utils/data/dataloader.py"],
+      "verification": "Verified all six controls against the real Guides in 15 locales and kept original option and input values. A real bundled sjSDM CPU fit succeeded using RMSprop and float64, with matching YAML and English report. The bundled Python model independently returned float64 tensors in exactly two full batches of 11 for 24 rows. Other optimizer runs, GPU, alternative batch settings and prediction loaders are not accepted by this batch."
+    },
+    {
+      "id": "priority-sjsdm-optimizer-and-device-controls-02",
+      "scope": "Five sjSDM help entries for scheduler patience, learning-rate multiplier, early stopping, compute device and CUDA mixed precision.",
+      "catalog": "i18n/reviewed-sjsdm-scheduler-device-01.psv",
+      "catalogSha256": "0c9aeab24a8a5e9937fb82e43fcd47b457dbb6abe4aae4485b101bc56c877e1c",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/sjsdm-scheduler-device-01.json",
+      "evidenceSha256": "93447b52de09491b27c0a991c08448f607cb7f76dd1b331ebc1b4cae619bf1a6",
+      "references": ["https://github.com/pytorch/pytorch/blob/v2.5.1/torch/optim/lr_scheduler.py"],
+      "verification": "Opened actual workflow controls and Guides in all 15 locales without changing the stored GPU selection, mixed setting or numeric inputs. A real CPU SGD fit confirmed the forwarded scheduler settings and triggered the native early-stop message; report and diagnostics remained English. Scheduler individual rate reductions, GPU execution, alternate optimizers and dtype variants are not established by this batch."
+    },
+    {
+      "id": "priority-sjsdm-dnn-and-optimizer-controls-01",
+      "scope": "Four DNN architecture descriptions: hidden layer widths, shared activation, dropout and additive bias; optimizer and device controls are separately pending.",
+      "catalog": "i18n/reviewed-sjsdm-dnn-architecture-01.psv",
+      "catalogSha256": "6a7dfb3e9771067dc567850c31b5a44c6d1500a01f12dd2dddff171db8d5d68c",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/sjsdm-dnn-architecture-01.json",
+      "evidenceSha256": "fc4969370e524897fdd9368c8353546e3667c08a1ed41b3cacc01cfd05803904",
+      "references": ["https://cran.r-project.org/web/packages/sjSDM/refman/sjSDM.html"],
+      "verification": "Opened the DNN controls and Guides in all 15 locales. All five activation codes, the selected tanh, width, dropout and bias values remained unchanged. A real Windows CPU dual-DNN fit confirmed in its English configuration and both RDS weight files that one entered width of four yields two hidden layers of width four for environmental and spatial modules. No fitting logic changed. GPU, other activations at runtime, and optimizer variants are not accepted by this batch."
+    },
+    {
+      "id": "priority-sjsdm-penalty-and-tuning-controls-02",
+      "scope": "Six sjSDM descriptions for component penalty strengths, tuning, candidate counts and cross-validation folds.",
+      "catalog": "i18n/reviewed-sjsdm-penalty-tuning-01.psv",
+      "catalogSha256": "acfeab82b5659a7698baf6669d5a86d23cec68a43ca8b04ae8ba8969624506ac",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/sjsdm-penalty-tuning-01.json",
+      "evidenceSha256": "112bb19f9065666c88258b17b9b1360bb82e6aba9b640dd146c967314957e589",
+      "references": ["https://cran.r-project.org/web/packages/sjSDM/refman/sjSDM.html"],
+      "verification": "Opened the actual accordion and Guides in all 15 locales and confirmed unchanged inputs. Two real bundled-engine CPU fits retained identical main coefficient and covariance CSVs despite toggling tuning and changing the spatial penalty without a spatial module. The enabled two-fold five-candidate run exported a separate CV RDS and CSV; the disabled run did not. Fitted reports stayed English. Spatial/DNN fits and all alternative CV settings are not accepted here."
+    },
+    {
+      "id": "priority-sjsdm-regularization-and-model-controls-01",
+      "scope": "Four sjSDM species-association controls: df, on_diag, reg_on_Cov and inverse.",
+      "catalog": "i18n/reviewed-sjsdm-association-controls-01.psv",
+      "catalogSha256": "abf3063c4afe741dbcbec2ab8c593d31725a21e7de984fb50148ae93fc46eabb",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/sjsdm-association-controls-01.json",
+      "evidenceSha256": "9d76937039b504e1bad643c265f4d6689bdcd3172786e41a85912cf1d30c5300",
+      "references": ["https://cran.r-project.org/web/packages/sjSDM/refman/sjSDM.html"],
+      "verification": "Verified all 15 locales in the real sjSDM accordion and Guides, preserving raw parameter labels, input values and controls. Three CPU fits with the bundled 1.0.7 and PyTorch verified the same covariance CSV hash with factor regularization regardless of the inverse/on_diag flags, and a different fitted covariance hash when precision regularization with diagonal entries was enabled. Reports remained English. Other lambda/alpha choices, CV tuning, engine builds and spatial/DNN variants are not accepted by this batch."
+    },
+    {
+      "id": "priority-gjam-grouping-and-controls-02",
+      "scope": "Localized GJAM random-effect grouping-name diagnostic and two visible workflow progress states.",
+      "catalog": "i18n/reviewed-gjam-grouping-progress-01.psv",
+      "catalogSha256": "66ad9576ee37d0c14bec099dc257b34dfee9191841aa8f4a7f9b8c8b0ad7c2bd",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/gjam-grouping-progress-01.json",
+      "evidenceSha256": "c4eb408b734b2342519f5f9278bbc7fd83f629e65ea739be77c92eec2b4f1421",
+      "verification": "The bundled engine rejected group_id and group-id in direct probes and fitted with grp. Two live checks now rejected those names before fitting, showed the exact locale diagnostic with unchanged input values in all 15 locales, and left English diagnostic ZIPs unchanged. Fifteen actual PA fits and fifteen model-definition runs showed the appropriate visible progress message in each locale before completing, and fitted reports stayed English. Mid-run locale switching and other reserved-name contexts were not tested."
+    },
+    {
+      "id": "priority-gjam-optional-analysis-recovery-01",
+      "scope": "Recover conditional parameters and GJAM indirect effects for the original unstandardized count fixture.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/gjam-optional-recovery-01.json",
+      "evidenceSha256": "b7be064afc05cc00c576ce1f83ea20f27f0abc83811e6f8a4c258344a55dfcf7",
+      "references": ["https://cran.r-project.org/web/packages/gjam/refman/gjam.html"],
+      "verification": "The original DA fixture with effort fitted again with exactly identical model parameter and chain objects. Conditional analysis reused the existing chain in a temporary object only after verifying that the standardized and original designs had identical names, dimensions and numeric values and that the full coefficient chain was present. Indirect effects used the fitted design including the intercept. Both native outputs reproduced exactly on same-seed replay. Six translated control descriptions and absence of false error notices were verified in all 15 locales. This batch does not certify every model family or random/categorical design."
+    },
+    {
+      "id": "priority-gjam-covariance-and-traits-01",
+      "scope": "Five localized GJAM covariance and trait descriptions and a fix for exporting unnamed native trait type codes.",
+      "catalog": "i18n/reviewed-gjam-covariance-traits-01.psv",
+      "catalogSha256": "cdc5108d4affe12ee24ea610e76a49d7cb5131961f5102995c414dc12ade03ee",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/gjam-covariance-traits-01.json",
+      "evidenceSha256": "dc7e0fea30d621e5bacb409bcc4cc938a92e82e3fc29d1f453fc02c1c7956603",
+      "references": ["https://cran.r-project.org/web/packages/gjam/refman/gjam.html", "https://cran.r-project.org/web/packages/gjam/vignettes/gjamVignette.html"],
+      "verification": "All 15 locales matched the workflow and Guides with unchanged input values. A real DA fit requested N=8 and r=5 and used N=5, r=4; ematAlpha 0.73 was forwarded. The numeric traits matched standalone native output and independently computed weighted means. Fitted parameters, chains and the trait object were identical before and after fixing the CSV export, which previously threw on a nameless type vector. The corrected type CSV uses the actual output column names. Other trait types and reductions are not accepted by this batch."
+    },
+    {
+      "id": "priority-gjam-sampling-controls-01",
+      "scope": "Five GJAM sampling descriptions and preserved parameter labels: ng, burnin, holdoutN, random and FULL.",
+      "catalog": "i18n/reviewed-gjam-sampling-01.psv",
+      "catalogSha256": "49611fba5df52a56c6197466651fd1606f32d46d114ee123427435426a144801",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/gjam-sampling-01.json",
+      "evidenceSha256": "2c9dd20fd85af1e59e4d7d190aa2a42c49cd60defadc51cc2828a69d0f9c2f27",
+      "references": ["https://cran.r-project.org/web/packages/gjam/refman/gjam.html"],
+      "verification": "Live workflow controls and Guides matched in all 15 locales with unchanged input values. Two real bundled-engine PA fits with a replicated categorical random effect verified iteration counts, random holdout of three rows without a file, override by explicit rows 2 and 5, and small-matrix predictive Gibbs draws retained with FULL off or on. Reports were English. Large-matrix FULL behaviour was read in bundled source but not fitted; covariance reduction and the reserved-name compatibility issue are not accepted by this batch."
+    },
+    {
+      "id": "priority-gjam-conditional-validation-and-controls-02",
+      "scope": "Six reviewed messages for predictor formulas, FC/CC grouping, FC bounds and trait tables, plus a reused holdout-index diagnostic and a validator crash fix.",
+      "catalog": "i18n/reviewed-gjam-input-validation-02.psv",
+      "catalogSha256": "32e7411889736190707d4907ea5a98c4c4733360c392ea84bbaf3417130d7053",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/gjam-input-validation-02.json",
+      "evidenceSha256": "56f4066bba4160e8b068395f8b5498ad5a05d39e959e38037dc8e32bea89bc09",
+      "verification": "Two actual check_failed runs verified missing and mismatched trait files, missing formula predictor, FC value greater than 1, missing/non-numeric composition-group values and invalid holdout index in all 15 locales. Input identifiers, original English diagnostic CSV bytes, and both ZIP hashes remained unchanged. Separate regression evidence verified valid FC, CC and PA fits after the validator fix. Other response families, solver warnings and actual trait analysis are not accepted by this batch."
+    },
+    {
+      "id": "priority-gjam-input-validation-and-controls-01",
+      "scope": "Seven live GJAM validation lines, including five new text entries and two reused translations.",
+      "catalog": "i18n/reviewed-gjam-input-validation-01.psv",
+      "catalogSha256": "933442aec38e9d0ffd60737161f57202f52b5292feb2d924bb2cbbe33622ba74",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/gjam-input-validation-01.json",
+      "evidenceSha256": "dfa4bbf6d971f9387679cd025e38786adaf2f88cae9388d342bcc3c8b8a5030a",
+      "verification": "One actual check_failed run in the staged Shiny app produced all seven validator lines. Revalidated in 15 live locales with row counts 24 and 23, intact raw family codes, and exact Unicode grouping and predictor names. Input values, original English diagnostic CSV bytes, and the diagnostic ZIP SHA-256 stayed fixed through all switches. Statistical checks and sampling controls were not modified. This does not accept all validator branches."
+    },
+    {
+      "id": "priority-gjam-fit-status-and-controls-01",
+      "scope": "Four reviewed GJAM status strings, one reused fit-failure explanation, and raw diagnostics in the GJAM run panel.",
+      "catalog": "i18n/reviewed-gjam-fit-status-01.psv",
+      "catalogSha256": "e4c1f933c87144defea350645a44d59a23b7e6dff3d3bfccbf2a317ddf796860",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/gjam-fit-status-01.json",
+      "evidenceSha256": "738df67f7cff87bfb801e1cf62a801eee3eecd0b025306d7598165463974b7db",
+      "verification": "A fresh Shiny session verified waiting, actual missing-input check failure, scaffold only, actual fitted PA, and an actual nonpositive-matrix fit failure in all 15 locales. The failed fit showed the exact engine JSON errors plus unchanged native stdout/stderr, which by itself did not contain the principal error. Archive SHA-256 values stayed unchanged through every language switch and the fitted HTML stayed English. This does not verify live Running, all validation messages, or complete GJAM control coverage."
+    },
+    {
+      "id": "priority-gjam-composition-and-priors-01",
+      "scope": "Six localized GJAM composition and prior strings, including four menu choices, a reference preference label and the trimming threshold explanation.",
+      "catalog": "i18n/reviewed-gjam-composition-priors-01.psv",
+      "catalogSha256": "85a2bb9cfeccf9a098069ce19790fc7e2443a8c8f6a366dddbdac1e88c1f9790",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/gjam-composition-priors-01.json",
+      "evidenceSha256": "440506a51d468c85e94b6d2fadce145fc3dc9b736d53587936911fe587ceb3c7",
+      "references": ["https://cran.r-project.org/web/packages/gjam/refman/gjam.html"],
+      "verification": "All 15 live locale views matched the reviewed labels and help, with unchanged selection codes and matching Guides entries. Three fitted runs verified FC groups with an archived but not injected prior file, CC grouping and aggregation strictly below the nonzero threshold, and injection of zero lower bounds for PA predictor coefficients only in sign-constrained mode. The composition preference remained a configuration value, not an engine argument. Reports remained English. CAT constraints, multi-group compositions, and native fit failure presentation are not accepted by this batch."
+    },
+    {
+      "id": "priority-gjam-covariate-and-sensitivity-01",
+      "scope": "Six GJAM control descriptions and one reusable localized optional-analysis failure message.",
+      "catalog": "i18n/reviewed-gjam-covariate-sensitivity-01.psv",
+      "catalogSha256": "2daa93f10be953b0a69c119f4cd8d16fd7b13a8fcf5266816ecba08b06a99bdf",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/gjam-covariate-sensitivity-01.json",
+      "evidenceSha256": "9b57e6ca0066e7e6b5788563e7ed84816323fac1f12316c29426f62f888348db",
+      "references": ["https://cran.r-project.org/web/packages/gjam/refman/gjam.html"],
+      "verification": "All 15 locales showed the six matching workflow and Guides descriptions with stable identifiers and values. A real DA fit forwarded the effort vector and notStandard unchanged and exported sensitivity and PCA results in English. The raw conditional-parameter and indirect-effect errors were preserved exactly under separate localized failure summaries in all 15 locales, including when ZIP creation was disabled. Their computation remains unchanged, and success of those two analytics is not claimed."
+    },
+    {
+      "id": "priority-gjam-output-and-observation-01",
+      "scope": "Fourteen GJAM controls for response type, composition group IDs, trimming, censoring, forward and inverse prediction, and recorded-only preferences; eight new localized explanations.",
+      "catalog": "i18n/reviewed-gjam-observation-prediction-01.psv",
+      "catalogSha256": "37de2b8f2f140408e8728d37d8cd9b3356fccb1602068edfa6eb29deafde25b8",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/gjam-observation-prediction-01.json",
+      "evidenceSha256": "b95e00d37f85d43e0a0eefdb3d7be601748681630d6c36566016cba10f342b2f",
+      "references": [
+        "https://cran.r-project.org/web/packages/gjam/refman/gjam.html"
+      ],
+      "verification": "In all 15 locales, opened the GJAM settings and compared 14 live control explanations with the Guides table, including fixed parameter labels and unchanged typed values. Three native GJAM fits verified training and new-site forward prediction, an inverse mean export controlled by PREDICTX rather than the recorded-only checkbox, and the censoring object for mixed PA/CON responses against gjamCensorY with two ordered intervals. The reports stayed English. This does not verify actual FC/CC fits or other optional analyses."
+    },
+    {
+      "id": "priority-jsdm-output-and-prediction-01",
+      "scope": "Six new jSDM prediction/output interface messages and eleven placements of the recorded-only output help; corrected a jSDM 0.2.7 single-column prediction input issue without refitting or rescaling inside the prediction path.",
+      "catalog": "i18n/reviewed-jsdm-prediction-output-01.psv",
+      "catalogSha256": "84e25b13a4d6196732370167f50fda7e4bdff15e7df225ff805a4a7a19b3d7fe",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/jsdm-prediction-output-01.json",
+      "evidenceSha256": "4cc47182253c39ffbdd7a38eebcd3f0f4520985f86c4c1709d9340980ee0e961",
+      "references": ["https://cran.r-project.org/web/packages/jSDM/refman/jSDM.html#predict.jSDM"],
+      "verification": "Verified live form and Guides descriptions, three raw prediction enums, probability string and preferences in 15 locales. Real single-predictor fits without newdata yielded numeric mean results, quantile tables with the requested probabilities, and MCMC draws. With prediction off, fitted values remained and optional prediction files were absent. Both table and HTML preferences were false; English results remained. General diagnostic PDF was suppressed while the separately enabled residual PDF remained. Before-versus-after matched fitted CSV SHA-256 9a0c3883c201990d3454d90884ff57f3b038441ab54fd8e374041885b32e068d, and matched beta summary and used_config.yml. No claim of independent new-site or platform acceptance."
+    },
+    {
+      "id": "priority-jsdm-initialization-and-diagnostics-01",
+      "scope": "Ten reviewed jSDM messages for five scalar starts, residual-correlation eligibility and nine recorded-only diagnostic preferences.",
+      "catalog": "i18n/reviewed-jsdm-initialization-diagnostics-01.psv",
+      "catalogSha256": "5442cb1d3b89a363dc1d37d8fb0a56ea632054cc4af059860c28d5167f6e4dc2",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/jsdm-initialization-diagnostics-01.json",
+      "evidenceSha256": "e532ebd693f28bb4d3c49ddbef6dc49b834230a2f753aa5cd22be5620b9d0cc0",
+      "verification": "In all 15 locale views at two widths, verified 15 control descriptions and codes against Guides; numeric starts and one edited preference remained unchanged. Real Vietnamese, Arabic and Japanese fits used one latent factor with summaries on, two with summaries on, and two with summaries off. Only the eligible fit exported a nonempty residual-correlation PDF. Fitted model specifications confirmed beta and W scalar expansion and diagonal lambda identification despite lambda_start=0. Traits and site-effects start-value branches were reviewed by source, not fitted in this batch. No runner, model logic, or English artifact changes."
+    },
+    {
+      "id": "priority-three-workflows-01",
+      "scope": "Six interface messages in jSDM, sjSDM and GJAM, including the jSDM residual-summary guard, one shared sjSDM alpha explanation and the actual effect of the GJAM composition-reference setting.",
+      "catalog": "i18n/reviewed-priority-three-workflows-01.psv",
+      "catalogSha256": "d6ba7a7f1f9504b9edba537b85818620a0e8654862bf03c574f669bd401ca4a8",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/priority-three-workflows-01.json",
+      "evidenceSha256": "b637e316a2e2dd4875ce9d4508a3548624051866d552c9854ad7dee26f5c492b",
+      "references": ["https://cran.r-project.org/web/packages/jSDM/refman/jSDM.html", "https://cran.r-project.org/web/packages/sjSDM/refman/sjSDM.html", "https://cran.r-project.org/web/packages/gjam/refman/gjam.html"],
+      "verification": "Checked eight visible placements in 15 actual locale views across all three workflows and matching Guides descriptions for five controls. Confirmed the three alpha numeric values stayed at 0, 0.25 and 1 in the form, sliders and Shiny, and a GJAM selection retained the exact raw code. The jSDM threshold and GJAM recorded-only behavior were read from the actual adapter source. This batch changed descriptions only, not the fitted or exported results."
+    },
+    {
+      "id": "shared-replay-controls-01",
+      "scope": "Two repeat-occurring descriptions of when replay inputs and settings are retained, across jSDM, GJAM, spOccupancy and sjSDM.",
+      "catalog": "i18n/reviewed-shared-replay-controls-01.psv",
+      "catalogSha256": "cf87d8c4de6fd2350c9aec3fe994400a1697d3d567de812c5a5db3f65d5fc2cf",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/shared-replay-controls-01.json",
+      "evidenceSha256": "3f5457a54ddb890afe5fc1a83b06c19c28f6071a1d4d6dabea53547f55f6abdc",
+      "verification": "Compared the actual control-adjacent descriptions at seven locations in four workflows in all 15 locales. The text matches the fitted versus export-only behavior documented by source. No archive or engine behavior changed."
+    },
+    {
+      "id": "boral-model-settings-01",
+      "scope": "Three reviewed descriptions of run label, distribution code override and binary inclusion mask, plus dropdown labels and raw values for 26 boral options.",
+      "catalog": "i18n/reviewed-boral-model-settings-01.psv",
+      "catalogSha256": "ef4bf5a25e4b5d70cb8f8e8bd4d4d951b79c7520648bd317a1e33eac9f5623fd",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/boral-model-settings-01.json",
+      "evidenceSha256": "9a867e9ba2211994954d684f39697ce0adf2fbf61ff6c9da045cec06df7c4825",
+      "references": ["https://cran.r-project.org/web/packages/boral/refman/boral.html#boral"],
+      "verification": "Compared actual form descriptions, all choice labels, exact identifiers and unchanged selected Shiny values in 15 locales. Confirmed an asymmetric comma-separated mask string was not changed by locale selection. These are live interface checks and do not certify all alternate models or advanced settings."
+    },
+    {
+      "id": "boral-run-results-ui-01",
+      "scope": "Fourteen reviewed run/results messages, application activity in the selected language, separate original diagnostic text, and archive readiness without a pre-run placeholder.",
+      "catalog": "i18n/reviewed-boral-run-results-01.psv",
+      "catalogSha256": "a98ae5a8499c3cbe7e9a01d6e97030f3a6fa8f2faef65a9d5d5c10be98ed0836",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/boral-run-results-01.json",
+      "evidenceSha256": "47314d0822138cd7af8e3b28881d6d78cf02a6cbec5aa3762a3afa0eca621b64",
+      "verification": "Verified the 14 messages in all 15 locales, including disabled/no-href archive control before any run at two widths. Real browser actions generated model-defined, fitted, fit-failed and check-failed outputs. The localized fit-failure summary kept the runner's original English error unchanged; the separate data-check failure was not mislabeled as fitting failure. Diagnostic ZIP bytes and saved archive matched in English, Arabic and Vietnamese. Running-state timing is not accepted by this evidence."
+    },
+    {
+      "id": "boral-output-settings-01",
+      "scope": "Fifteen reviewed output-settings interface messages, including recorded-only preferences, original JAGS source versus standard copy, PDF scope, and automatic versus on-demand ZIP.",
+      "catalog": "i18n/reviewed-boral-output-01.psv",
+      "catalogSha256": "06a10166f1f5f611e9c00e96092bc2320c1ca834770b939d48813dfbf2fcd953",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/boral-output-01.json",
+      "evidenceSha256": "ff4cd5e52ee4963ba6e7f36ff75c176163c496817c9536a089d18c3f268a4d51",
+      "verification": "Live checks in 15 languages at 390 and 1180 CSS px confirmed exact output settings and Guides, with control values retained. A Vietnamese model-only run kept original JAGS, English tables/report and replay inputs, omitted unrequested objects/copies, and did not build an archive until download. Download bytes matched the archive. A Japanese model-only run gave a byte-identical standard copy of the original JAGS source. An Arabic failed data check produced a diagnostic archive despite automatic ZIP being off. These tests do not accept all run-result controls or every failure state."
+    },
+    {
+      "id": "boral-diagnostics-ordination-prediction-02",
+      "scope": "Five reviewed interface messages for response-specific intercept plots, covariate coefficients, environmental and residual correlations and variance partitioning. Corrected the random-intercept PDF call to pass the fitted object by name.",
+      "catalog": "i18n/reviewed-boral-diagnostics-02.psv",
+      "catalogSha256": "d59854b8492d5747db975ca46ddca38c18ee6529c5943b47f3f777593521ce20",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/boral-diagnostics-02.json",
+      "evidenceSha256": "05edd547887d41fe1710ed5f86fed150070b84377ecb302cec1ed80b1f40d804",
+      "references": ["https://cran.r-project.org/web/packages/boral/refman/boral.html#ranefsplot", "https://cran.r-project.org/web/packages/boral/refman/boral.html#calc.varpart"],
+      "verification": "Verified workflow and Guides in all 15 languages at 390 and 1180 CSS px with original function labels. A real Arabic fit with all five enabled produced a three-page random-intercept PDF with original species/group labels, a coefficient plot, both correlation files and all expected variance components. A real Vietnamese fit without latent variables retained random intercept estimates, omitted disabled plots and tables, and reported residual-correlation unavailability. Both reports were English. Plot export wiring changed; fitting logic did not."
+    },
+    {
+      "id": "boral-diagnostics-ordination-prediction-01",
+      "scope": "Nine reviewed interface messages across the panel title and seven controls for summary, residual plots, ordination, the stored ind.spp setting, predicted and fitted values, and tidyboral.",
+      "catalog": "i18n/reviewed-boral-diagnostics-01.psv",
+      "catalogSha256": "739e957f31c4fa941ec56feb4856fb0c642fc5fd7d0f2ea2bcaf680c49250bdd",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/boral-diagnostics-01.json",
+      "evidenceSha256": "6adace3a905ad913cc55de96799c038cbf44b947e05693063f1d0ecfe649b4f7",
+      "references": ["https://cran.r-project.org/web/packages/boral/refman/boral.html#lvsplot", "https://cran.r-project.org/web/packages/boral/refman/boral.html#predict.boral"],
+      "verification": "Verified actual form, preserved function labels and Guides in 15 languages at 390 and 1180 CSS px. A Vietnamese fit without newdata produced conditional and fitted-value files and nonempty English residual and ordination PDFs, and verified ind.spp was saved without changing the replay call. An Arabic fit with newdata and latent variables emitted the correct no-prediction manifest. A Japanese fit without latent variables exported new-site predictions and HPD while text summary and plots were disabled. All three reports were English. Warning handling and precision/inference remain distinct from these export checks."
+    },
+    {
+      "id": "boral-validation-and-optional-diagnostics-01",
+      "scope": "Six reviewed live messages for remaining posterior iterations, default trait and SSVS selection, and a failed optional tidyboral summary after a completed fit.",
+      "catalog": "i18n/reviewed-boral-run-notes-01.psv",
+      "catalogSha256": "83b196f9c10c3b87af354893d4b919a8d0f8c378425e1f4f02ff4b8ac0ae738b",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/boral-run-notes-01.json",
+      "evidenceSha256": "4335f9de7be040626ee2917e9279e9aea34d6fc7a91125f442c295e1714dfe29",
+      "references": ["https://cran.r-project.org/web/packages/boral/refman/boral.html"],
+      "verification": "Live preflight in 15 locales exercised insufficient posterior iterations and distinct trait and covariate defaults. The genuine Vietnamese trait-SSVS fit retained fitted status and exposed a localized summary warning with the exact native diagnostic path. The warning did not appear on the subsequent clean Arabic fit or on a failed data check in any locale. Confirmed the original English diagnostic and that the browser download matched the original ZIP byte for byte. Did not modify or certify the optional upstream tidyboral computation."
+    },
+    {
+      "id": "boral-traits-random-ssvs-02",
+      "scope": "Nine reviewed user-interface messages for the panel title, trait effects, no-intercept confirmation, response-specific random intercepts and the SSVS toggle.",
+      "catalog": "i18n/reviewed-boral-trait-controls-01.psv",
+      "catalogSha256": "ad93858de9b4d428b03dc257cbc01cb3c69c876c0d5d705036d164a5fad010a7",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/boral-trait-controls-01.json",
+      "evidenceSha256": "f4c2967a73907d3dea657154a31ce86475903ba9eaf0788f66c2d867d88a6cbf",
+      "references": ["https://cran.r-project.org/web/packages/boral/refman/boral.html#about.traits", "https://cran.r-project.org/web/packages/boral/refman/boral.html#about.ranefs"],
+      "verification": "Opened the actual panel at 390 and 1180 CSS px in all 15 locales, verified exact labels and help against Guides, and verified checkbox state. A genuine Vietnamese trait-SSVS fit and Arabic random-intercept fit produced the expected model-object fields, exact copies of uploaded input and English reports. The trait fit emitted an optional tidyboral warning, which is tracked separately; short-chain fits establish operation, not inferential adequacy."
+    },
+    {
+      "id": "boral-selection-codes-01",
+      "scope": "Five reviewed explanatory messages for the boral trait and SSVS indices, spike-to-slab variance ratio and JAGS retention toggle.",
+      "catalog": "i18n/reviewed-boral-selection-01.psv",
+      "catalogSha256": "051abc1ca79a03ff2143d3ceabc8add4c27f4af00828604142bd711e51f56b09",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/boral-selection-01.json",
+      "evidenceSha256": "53379fa21652ca3748724389bdcc9adeb0840ca838dbe0ef29dab94914a2d478",
+      "references": ["https://cran.r-project.org/web/packages/boral/refman/boral.html#about.ssvs"],
+      "verification": "Opened the actual workflow in all 15 locales at 390 and 1180 CSS px. Compared the five form descriptions with Guides, checked exact code identifiers and unchanged sample input values in Shiny, and exercised explicit grouping, single-group expansion and empty defaults in the generated R script. Checked interpretation of trait SSVS code 0 against bundled boral 2.0.3 implementation. This batch does not include a fitted trait SSVS model or the separate grouping controls."
+    },
+    {
+      "id": "boral-sampler-priors-01",
+      "scope": "Thirteen reviewed interface messages for boral sampling, prior distributions and selected result controls.",
+      "catalog": "i18n/reviewed-boral-sampler-01.psv",
+      "catalogSha256": "a5daca8806e5f6b582c7c7961ce66ca36226d76c0c987afffe4a4e18d9713cb2",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/boral-sampler-01.json",
+      "evidenceSha256": "ef50cd341b20d24dcf6d79234a5b9f248c89096e1b9fef0fada68e04c53d943d",
+      "references": ["https://cran.r-project.org/web/packages/boral/refman/boral.html"],
+      "verification": "Opened the sampler panel and compared all messages and nine parameter reference rows in all 15 locales. The six exact code labels and edited values remained unchanged at 390 and 1180 CSS px. Submitted a real binomial fit in Vietnamese, matched the emitted MCMC/prior configuration to the form, found posterior samples and HPD output but no disabled DIC export, and verified the English HTML report and original ZIP hash. This is not an inference convergence assessment and does not exercise the DIC-on or non-binomial branches."
+    },
+    {
+      "id": "workflow-seed-identifiers-01",
+      "scope": "Random-number seed labels, help and accessible names in seven workflows plus the simulation benchmark",
+      "catalog": "i18n/reviewed-workflow-seeds-01.psv",
+      "catalogSha256": "bc63dfb3c1d27a0d494f6e7bd5572a75d0bd3ee6cb0b189a37af8e2cf1981ce2",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/workflow-seeds-01.json",
+      "evidenceSha256": "165b68a5c9d045dc2956ca7144c494eb98ea4f15153293d31f6c75258a64380c",
+      "references": ["https://stat.ethz.ch/R-manual/R-devel/library/base/html/Random.html", "https://github.com/hmsc-r/hmsc-hpc/blob/main/examples/basic_example/example.Rmd", "https://cran.r-project.org/web/packages/boral/refman/boral.html", "https://cran.r-project.org/web/packages/sjSDM/refman/sjSDM.html"],
+      "verification": "Checked the new five phrases and existing Hmsc and simulation help in the live app. Across 15 locales and 390/1180 CSS px, all eight editable seeds stayed unchanged in number boxes, sliders and Shiny bindings, including the supported zero for Hmsc-HPC. Code labels and translated accessible names were exact; the parameter reference showed matching help. The parameter-reference CSV from en, vi and ar had identical bytes and English explanations. Sampled vi/ar screens visually. This batch did not rerun all samplers or certify numerical reproducibility across hardware or software versions."
+    },
+    {
+      "id": "english-export-policy-01",
+      "scope": "English-only benchmark exports independent of the application language, including the new design-matrix report and Markdown",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/english-export-policy-01.json",
+      "evidenceSha256": "64325ae7cfc9569c473ddf42ad632d1b30f783c2f64022727e96f8cf433b8e83",
+      "verification": "The live Arabic matrix used both data structures and two fitted engines. The production ZIPs and the matrix HTML contained only English presentation, no selector, and the expected Markdown. A real observed fit of all seven engines ignored the obsolete zh-CN export flag; extracted reports, README and Hmsc/boral/sjSDM PDF captions were English. Checked raw archive and report checksums, no export locale in replay scripts, and an unchanged previous report. Interface translation remains available. This batch is not a platform installer, native chart, or general interface acceptance."
+    },
+    {
+      "id": "benchmark-observed-result-tables-01",
+      "scope": "Observed benchmark result tables, language-specific README, four count headers and six prediction diagnostic messages",
+      "catalog": "i18n/reviewed-benchmark-observed-results-01.psv",
+      "catalogSha256": "45fbb1297d00a959ec0f598e78ac970ffbd475f1475bb057605fada4e4b97ce1",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-observed-results-02.json",
+      "evidenceSha256": "bdca91ebfd4659deae1e4a7ad348d31f4087d96d0f650fa95cc721550b2bfb35",
+      "references": ["https://cran.r-project.org/web/packages/spOccupancy/refman/spOccupancy.html"],
+      "verification": "All seven engines fitted both observed test cases (projection and independent holdout); Hmsc reported a finite held-out Brier score only for the latter. A third real run without visits or newdata fitted Hmsc and returned not_applicable for spOccupancy. After correcting ambiguous count headings, re-rendered in isolated copies of those real ZIPs and verified 613, 614 and 135 other files respectively byte-for-byte. Checked 4,590 cells in 15 locales with 390/1180 CSS px layouts, plus 15 README outputs and real ar/zh-CN/fr archived README files. Explicit fixtures exercised six software diagnostic strings, missing numeric values, an empty table and a preserved GJAM diagnostic suffix. Visually checked Chinese and Arabic layouts. Other native diagnostics and OS-level reports remain pending."
+    },
+    {
+      "id": "benchmark-simulation-reports-01",
+      "scope": "Both simulation HTML exports and their live result-table glossary, offline language switching and layout in Chinese, Arabic and the other supported locales",
+      "catalog": "i18n/reviewed-benchmark-simulation-reports-01.psv",
+      "catalogSha256": "6a35442c3881ecf7d57c153a3bd8328f842147862261c15c8f3cfce98f89f023",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-simulation-reports-03.json",
+      "evidenceSha256": "cc63243af464d3fa818adc3eb52f41c95b73da57f0abb9b2cf569d0341a30c20",
+      "references": ["https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html", "https://cran.r-project.org/web/packages/spOccupancy/refman/spOccupancy.html"],
+      "verification": "Hmsc, GJAM and spOccupancy fitted both generating structures and the production ZIPs contained the new report tables. After the visual mobile-column fix, re-rendered the final style in isolated copies of both actual ZIPs without refitting (431 non-HTML files retained exact hashes per archive). The extracted reports and explicit failure/empty fixture passed 15 locale checks at 390 and 1180 CSS px: 5,520 checked cells, including metric values, preserved identifiers and paths, missing values distinct from zero, all nine new labels, and no network requests. Visually checked Chinese and Arabic layouts. This does not accept the existing Markdown or other engine reports."
+    },
+    {
+      "id": "benchmark-observed-report-01",
+      "scope": "Offline observed-data benchmark overview prose and technical identifiers in 15 locales",
+      "catalog": "i18n/reviewed-benchmark-observed-report-01.psv",
+      "catalogSha256": "b71f66abc2d361e40e5a46629f11d0a2543591d860f9db194fdc28de14bbd8bc",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-observed-report-02.json",
+      "evidenceSha256": "1536a60aa75d4da78199ef6a7727a70cc275a911b87fdd78d7d766d87013f705",
+      "references": ["https://cran.r-project.org/web/packages/spOccupancy/refman/spOccupancy.html"],
+      "verification": "Hmsc and spOccupancy fitted two real observed QA cases: projection only and genuinely held-out observations. Hmsc reported a finite held-out Brier score only for the latter. Both archives contained their production HTML and byte-identical inputs. Offline browser checks selected all 15 locales, verified all seven phrases and the shared latent-occupancy term, 390/1180 CSS px layout, raw LTR identifiers, and no network requests. Inspected Chinese and Arabic screenshots. Regenerating the previously accepted simulated methods reports reproduced their exact hashes. The canonical English README and numerical presentation of observed results remain pending."
+    },
+    {
+      "id": "benchmark-plot-captions-01",
+      "scope": "Windows export of Hmsc fit comparison, boral residual diagnostics and sjSDM importance with 15 reviewed caption keys and portable replay labels",
+      "catalog": "i18n/reviewed-benchmark-plot-captions-01.psv",
+      "catalogSha256": "511fb98c4422fc9b5b1d4fe6e6d93cd6da40185a3525dd5cd951f4cb4cbb487a",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-plot-captions-rendered-02.json",
+      "evidenceSha256": "5479637073acd531e1b65a0987c3ff437e47958b85d834e13d0fad0b899714e8",
+      "references": [
+        "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html",
+        "https://cran.r-project.org/web/packages/boral/refman/boral.html",
+        "https://cran.r-project.org/web/packages/sjSDM/refman/sjSDM.html",
+        "https://ragg.r-lib.org/reference/agg_png.html",
+        "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/qqnorm.html"
+      ],
+      "verification": "All 15 locale catalogs were checked against the 15 caption keys; 90 PDF variants (210 pages) passed missing-glyph, page count and pixel-edge checks. Sampled the Arabic, Chinese, Bengali, Hindi and Japanese page renderings visually. Real three-engine binary benchmark started in Arabic through Shiny, and a real ordinal boral fit fed the per-locale checks. Paired Hmsc metrics and sjSDM spatial-importance panels used display fixtures. Confirmed frozen locale in replay, identical CSV and fit files and matching archive download hash after language switch. The legacy English PDF vector regression passed. Mixed-family boral fitting, other plot families and non-Windows fonts are not accepted by this batch."
+    },
+    {
+      "id": "benchmark-methods-report-01",
+      "scope": "Offline simulation methods report in all 15 locales, with independent language selection, preserved file/model identifiers and canonical Markdown retained",
+      "catalog": "i18n/reviewed-benchmark-methods-report-01.psv",
+      "catalogSha256": "12dab1f9cd2ab48e9dc1f54f31cb8f81fe511df162d36b000a9e86ec48374133",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-methods-report-01.json",
+      "evidenceSha256": "c84914d8331d63e1d477a7387b3ee431ed870440799582649b9a617d5f63d39f",
+      "verification": "Opened both actual extracted reports offline, switched every locale, checked the reviewed passages, structure code and unmodified LTR identifiers at 1180 and 390 CSS px. Inspected Chinese and Arabic screenshots after correcting stylesheet export and bidi file-name order. No errors or network requests. Other reports and plots are not covered."
+    },
+    {
+      "id": "benchmark-plot-archive-01",
+      "scope": "Repair of five zero-page Hmsc, boral and sjSDM PDFs in benchmark exports",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-plot-archive-01.json",
+      "evidenceSha256": "259f743451541bf2b5f9283bd3d96c02562bbaaba991eeb4ef08aecf32602be6",
+      "verification": "Fresh actual fits for all three affected engines. Extracted every targeted PDF from the newly made ZIP and verified pages, readable text, original file name and byte agreement with the run output. The generated Hmsc S5 replay independently produced a valid explanation page. The plotted values and saved fits were unchanged by the plotting helpers. Plot-caption translation and other chart branches are not accepted by this evidence."
+    },
+    {
+      "id": "benchmark-input-diagnostics-01",
+      "scope": "Fourteen observed-input diagnostics for required/unreadable files, schema, IDs, binary values, alignment, missing/constant predictors, factor levels, collinearity, new-site overlap, staging and unexpected errors",
+      "catalog": "i18n/reviewed-benchmark-input-diagnostics-01.psv",
+      "catalogSha256": "dc9a3058dd289ce35ceef77e4f213c6069bd057b2ee9d0f6cb6c5347dfd61221",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-input-diagnostics-01.json",
+      "evidenceSha256": "652c566ed8955d926a150420cd4e89ce33158d5ce9118a5b3f649f2712b1944a",
+      "verification": "Fourteen actual validation branches in 15 locales, including en/zh-CN/ar switching of the already visible popup and summary. The Home predictor, site_id and CSV identifiers were unchanged. Confirmed successful validation after corrections with repeat surveys and correct new-site input; no JS errors. Five previously accepted observed-validation branches independently passed a regression run."
+    },
+    {
+      "id": "benchmark-notifications-01",
+      "scope": "Five reviewed benchmark notices, plus four structured-message regressions for missing ZIP, corrupt ZIP, incomplete ZIP and unloaded inputs",
+      "catalog": "i18n/reviewed-benchmark-notifications-01.psv",
+      "catalogSha256": "cacff1b28cc31bb3db46cc95960f1f1c4cc4174f9ceded396aa3b4eb8fcd8b5f",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-notifications-01.json",
+      "evidenceSha256": "be40514a564981308f36fe3897f87ec9f11d8888ca3b6f3448df2121aaaa5ed6",
+      "verification": "Nine real branches exercised in 15 locales. Each open toast was also switched en/zh-CN/ar without retriggering. Verified raw ZIP decoder output, exact file identifiers, archive rejection, missing staged data and real observed fit with comparison already saved. No JS errors."
+    },
+    {
+      "id": "benchmark-activity-01",
+      "scope": "Fifteen benchmark activity, command and progress messages; localized event history separated from raw CLI diagnostics",
+      "catalog": "i18n/reviewed-benchmark-activity-01.psv",
+      "catalogSha256": "4c705ed20aebda198bb5b4137061e87bd3b232f5cc73882267675f0b6aac25f2",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-activity-01.json",
+      "evidenceSha256": "4193757cd7ac9a0e658921e398fbc3eb39ab2622ed6d39a91064a922e45284e7",
+      "verification": "Live Shiny verified idle and command labels, actual generation and comparison progress in 15 locales, one actual fitted simulation, two-structure and observed-data execution, invalid generator exit, invalid ZIP, successful ZIP, and reopening historic events in each locale at 1180/390 CSS px. Raw diagnostic text was byte-identical after each language switch. No JS errors. Transient failure notifications are a separate pending batch."
+    },
+    {
+      "id": "benchmark-generating-structure-01",
+      "scope": "Two simulation structures, conditional detection versus site-level occurrence, sampler headings and cautions, and exact generating-structure identifiers and missing provenance in summaries",
+      "catalog": "i18n/reviewed-benchmark-generating-structure-01.psv",
+      "catalogSha256": "f661bbe8ad6f65f303ff6e9b9f2b9514ebc02dc42bee37f964e8d0b926fce8ff",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-generating-structure-01.json",
+      "evidenceSha256": "e700fc2405ee6e261b23851cd4349735f1c2a4c7fe0ba03c959e4b17e19b5241",
+      "reference": "https://cran.r-project.org/web/packages/spOccupancy/refman/spOccupancy.html",
+      "verification": "Live Shiny dropdown, help and summaries in 15 languages at 1180 and 390 CSS px. Both structures were actually generated: site probabilities were consistent with their respective links to CSV rounding precision; simulated detections did not occur at unoccupied sites. Three complete ZIPs with unrecognized, absent and non-mapping metadata rendered the correct fallbacks and preserved the unrecognized code. No JS errors."
+    },
+    {
+      "id": "benchmark-simulation-size-01",
+      "scope": "Ten simulation size, repeated survey, random seed and size-limit labels and explanations, with removal of unsupported sample-size guidance",
+      "catalog": "i18n/reviewed-benchmark-simulation-size-01.psv",
+      "catalogSha256": "b4b92ed9699cea5ce76a373d1dd33f5a31e59d3f761650e5889109f4ac315746",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-simulation-size-01.json",
+      "evidenceSha256": "bd6d21aa926bd02d26de08875b8217f4704e4e4972d01c7da71039979fe9d3f8",
+      "verification": "Live checks in 15 locales at 1180 and 390 CSS px, including Guides and retention of custom values and the switched-off checkbox. Four UI preview runs verified dimensions and spOccupancy detection histories under both size branches. A changed seed changed output; restoring it reproduced all four CSVs. No JS errors."
+    },
+    {
+      "id": "benchmark-simulation-signals-01",
+      "scope": "Four simulation signal explanations and the diagnostic note; latent factor loadings, residual standard deviation versus covariance and correlation, independent Gaussian observation noise versus latent residuals",
+      "catalog": "i18n/reviewed-benchmark-simulation-signals-01.psv",
+      "catalogSha256": "8e823590fa3bef0b16b4038e4f279dec6090afd932b78cbb6325847e80a68e59",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-simulation-signals-01.json",
+      "evidenceSha256": "2e549db8670eb4052f64098220a8603abc75abfe0f0aac153f32ff60d741d7d1",
+      "verification": "All five passages checked live in all 15 locales at 1180 and 390 CSS px; four guide rows per locale agree with the controls. Raw names, defaults and custom values preserved across all four data source modes. Generator invariants independently verified."
+    },
+    {
+      "id": "benchmark-samplers-01",
+      "scope": "Benchmark sampler and optimizer parameter labels and explanations across all seven engines; same display in Guides",
+      "catalog": "i18n/reviewed-benchmark-samplers-01.psv",
+      "catalogSha256": "f37a62f84e5d152bc25f237b9a9e953d0a61002a75c0f48e905c0377b216c08f",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-samplers-01.json",
+      "evidenceSha256": "9a848bdc83e9d292f7519af9df5da8e3f493113efba17da37b09a373f5981ec8",
+      "verification": "Each of 27 settings was checked in the live advanced controls and Guides for all 15 locales. Exact identifier labels and defaults were retained; the English and Chinese parameter-reference CSVs were byte-identical. Separate actual fits verified the 27 persisted configuration values."
+    },
+    {
+      "id": "benchmark-profile-controls-01",
+      "scope": "Six simulation profile and observed-mode preset messages and conditional simulation settings across four data sources",
+      "catalog": "i18n/reviewed-benchmark-profile-controls-01.psv",
+      "catalogSha256": "e932f06722d45757265f9792962d4780a8ce0ccf0a7ccb3c37e2d5c95613172d",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-profile-controls-01.json",
+      "evidenceSha256": "54d7c80997d8c0fb41bb11f26aa7f219ac91debc6c326f33835aec8d679dc60d",
+      "verification": "Live checks in all 15 locales at 1180 and 390 CSS px. Raw select values and signal sliders survived switching. Three UI-generated previews retained their raw profile codes and produced identical hashes for six input and truth files. No JS errors in this batch."
+    },
+    {
+      "id": "baseline-shared-prose",
+      "scope": "48 reviewed shared messages across 14 target languages",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/rendered-audit.json",
+      "verification": "15 locales and 14 pages; reviewedChecks totals 840; errors and failures arrays empty. Full release strict scan failed."
+    },
+    {
+      "id": "hmsc-file-contracts-01",
+      "scope": "Seven Hmsc input, prediction and validation explanations; separate DOM nodes for the two spatial prediction sentences",
+      "catalog": "i18n/reviewed-hmsc-file-contracts-01.psv",
+      "catalogSha256": "20aada4defafd2ca52ad125a5339c83b9208efae52eead87fa84bcd58be318b3",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-file-contracts-01.json",
+      "evidenceSha256": "e99da17a0beeb4f2e82d3bce748e83d0a94f68ee194f21f47243440e01fd4fe5",
+      "reference": "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html",
+      "verification": "105 visible assertions across 15 locales on the expanded Hmsc workflow. No JS errors. Batch only; not full engine or locale acceptance."
+    },
+    {
+      "id": "hmsc-file-contracts-02",
+      "scope": "Five Hmsc environmental, trait, phylogeny and new-site file explanations",
+      "catalog": "i18n/reviewed-hmsc-file-contracts-02.psv",
+      "catalogSha256": "759fe849e0ef22108b7e518ca7ed9c42de8e659873c79d540b0dc0d29bb41977",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-file-contracts-02.json",
+      "evidenceSha256": "a31b73fba6872dd40f9b8d8d85879ea298e0fdf3af1b71e091c23bdafa2dba8e",
+      "references": [
+        "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html",
+        "https://www.cambridge.org/core/books/abs/joint-species-distribution-modelling/illustration-of-hmsc-analyses/4D5EE82FFD7D554AA542A82BFDDAF62F"
+      ],
+      "verification": "75 visible assertions across 15 locales on the expanded Hmsc workflow. No JS errors. Batch only; not full engine or locale acceptance."
+    },
+    {
+      "id": "hmsc-core-settings-01",
+      "scope": "Five Hmsc explanations for response likelihood, XData and TrData formulas, traits, and phylogeny",
+      "catalog": "i18n/reviewed-hmsc-core-settings-01.psv",
+      "catalogSha256": "e19e5ab5ed13709448c1c86baa471ab963a2cb955b9b08e6fcc068dd08fbc080",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-core-settings-01.json",
+      "evidenceSha256": "5e7839b7a05f9762b386355ae99036f5785fe658cd41eff006822ee33300003d",
+      "reference": "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html",
+      "verification": "75 visible assertions across 15 locales; distribution value, both formulas and both checked toggles remained unchanged in every locale. No JS errors. Does not check fit success or coverage of advanced conditional controls."
+    },
+    {
+      "id": "hmsc-random-levels-01",
+      "scope": "Twenty-one Hmsc random-level and spatial messages, including matrix and coordinate guidance and the NNGP/GPP branch headings",
+      "catalog": "i18n/reviewed-hmsc-random-levels-01.psv",
+      "catalogSha256": "e30bc342bc70f9cc0a8e6cabefa5d075450012579379c83dd482b7e7873cad6e",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-random-levels-01.json",
+      "evidenceSha256": "ccb1db41c5473856777cabfc2445e80a23d62fb3b1a59faf6e5f45e9c81d80c8",
+      "reference": "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html",
+      "verification": "315 distinct text/locale assertions; 75 mode/locale cases (none, sample, spatial_full, spatial_nngp, spatial_gpp) checked branch visibility and retained input values. No JS errors. No model fit or advanced grouping acceptance claimed."
+    },
+    {
+      "id": "hmsc-random-levels-02",
+      "scope": "Twenty advanced random-level and dynamically inserted grouping messages; Selectize placeholder localization",
+      "catalog": "i18n/reviewed-hmsc-random-levels-02.psv",
+      "catalogSha256": "9e1944bf76c77c499a57942cdb5aeea2fdcef57c262d25cadc55733920123f5d",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-random-levels-02.json",
+      "evidenceSha256": "6147d58f1d6ce5fc4f5bb70ec14c9e226d595894ff6a2a906d530351eff0451a",
+      "reference": "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html",
+      "verification": "300 localized text and attribute assertions across 15 locales. Tested synthetic data upload, selected raw Home column retention, localized prompt, title and ARIA name, row insertion in the target locale, and independent row removal. No JS errors. No model-fit acceptance claimed."
+    },
+    {
+      "id": "hmsc-constructor-01",
+      "scope": "Twenty Hmsc constructor, offset, phylogenetic correlation and XRRR messages; reviewed labels override generated labels in every locale",
+      "catalog": "i18n/reviewed-hmsc-constructor-01.psv",
+      "catalogSha256": "40fb5a3e3c2271adec356f6230e72187435c269aee3dc658a0193f509459fa87",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-constructor-01.json",
+      "evidenceSha256": "b9d14f3dca3b9fbef413c24e05ad62bd597f0988a2289f9a29c16ad9e0bcb9c4",
+      "reference": "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html",
+      "verification": "300 distinct text/locale assertions and 30 XRRR state/locale cases; preserved all entered fixture files, formula, offsets, rank and toggle values. No JS errors. No model fit claimed."
+    },
+    {
+      "id": "hmsc-mcmc-01",
+      "scope": "Fifteen Hmsc numerical sampling explanations, warnings, headings and preset labels; removed prescriptive iteration recommendations and retained original preset codes",
+      "catalog": "i18n/reviewed-hmsc-mcmc-01.psv",
+      "catalogSha256": "7c728f16c77c1fa97a44b2ff3227e335642257974c09d96bd4c56c4f9c9e5682",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-mcmc-01.json",
+      "evidenceSha256": "25b2b11c5246db1673383ce27d6bdabf99a0ef82f6a077ecbca13e2c1d8ca751",
+      "reference": "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html",
+      "verification": "225 localized text/option assertions across 15 locales and 60 preset/locale cases. Live preset updates still produce exact configured values; selecting Custom leaves existing values unchanged and switching language retains custom inputs. No JS errors or model fitting."
+    },
+    {
+      "id": "hmsc-priors-01",
+      "scope": "Fourteen Hmsc initialization, alignment, prior sampling, chain pooling, updater and prior-format messages",
+      "catalog": "i18n/reviewed-hmsc-priors-01.psv",
+      "catalogSha256": "419b38c81bbc2c3ece2e3ac7444d8c1504c1f8b66ca94618edd2ade7bfacb9ed",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-priors-01.json",
+      "evidenceSha256": "1abd73910b14a3cd64d501f94bc7d78e160c5a7a729a89affe372b4a49d1f0fe",
+      "reference": "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html",
+      "verification": "210 visible assertions across 15 locales and all four initialization codes per locale. Checked selected labels, unchanged control values, and repeated shared help. No JS errors. Separate R contract confirms scientific source and prior behavior; no fit acceptance claimed."
+    },
+    {
+      "id": "hmsc-results-01",
+      "scope": "Fourteen Hmsc results messages and labels: fitted predictions, model fit, cross-validation, WAIC, MCMC diagnostics, posterior summaries, variance partitioning and residual associations",
+      "catalog": "i18n/reviewed-hmsc-results-01.psv",
+      "catalogSha256": "5c7af73c10f73dd76d55b8d62a550e580704e39553ced59aee75156a51cc2e44",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-results-01.json",
+      "evidenceSha256": "e2ff5b5845832738de60f089396b412deac3037511e200afdb6ca3193d184186",
+      "reference": "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html",
+      "verification": "210 visible text assertions and 120 exact control-label checks across 15 locales after opening the workflow sections. Eight defaults and user selections preserved, including three exact function identifiers. No JS errors. R AST comparison confirmed non-UI source unchanged; model fit, diagnostics computation and generated exports are not covered by this batch."
+    },
+    {
+      "id": "hmsc-results-02",
+      "scope": "Eight gradient and posterior support messages; distinguishes community-weighted trait means, residual correlations and credible intervals",
+      "catalog": "i18n/reviewed-hmsc-results-02.psv",
+      "catalogSha256": "f1a06184ed0533655f9712ec435e79125ec11fd839ed64870d7e4ad029fc9e0a",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-results-02.json",
+      "evidenceSha256": "da0a614614209c1eba9c0fe4041d577c4d44db0fa68ab249be8c9ead9f0068b3",
+      "reference": "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html",
+      "verification": "120 visible text assertions and 60 exact checkbox labels across 15 locales. Four settings' defaults and current values preserved. No JS errors. Separate R test confirms posterior support and gradient computations and unchanged non-UI source; generated files and plots still require separate acceptance."
+    },
+    {
+      "id": "hmsc-results-03",
+      "scope": "Eleven Hmsc convergence and plot explanations, including covariance versus correlation, effective sample size, PSRF point estimate, and maxOmega crop behavior",
+      "catalog": "i18n/reviewed-hmsc-results-03.psv",
+      "catalogSha256": "6432bf39d8f3afe015e56458e65d39141b4adef28e08fe2428fd113b6a8fcfac",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-results-03.json",
+      "evidenceSha256": "0b81f35aa23fd647d09e33fb326ea963688ac8775491711d06d37de0fbec5b56",
+      "references": [
+        "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html",
+        "https://cran.r-project.org/web/packages/coda/refman/coda.html"
+      ],
+      "verification": "165 visible text assertions plus 150 exact control labels across 15 locales. Found no JS errors. Default toggles, changed selections, protected identifiers and synced maxOmega range preserved. Non-UI source compared against the preceding stage; no diagnostic-file or plot acceptance claimed."
+    },
+    {
+      "id": "hmsc-results-04",
+      "scope": "Twenty-four Hmsc plot controls, five species order descriptions, gradient selectors, grouped validation, and saved-only legacy settings",
+      "catalog": "i18n/reviewed-hmsc-results-04.psv",
+      "catalogSha256": "cf71bd00e58ca8c3baf4dc5994e3073bb9f4acb2c786703ecdedfa99693880d9",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-results-04.json",
+      "evidenceSha256": "9c4e33ccd41ee8a4cb5b816ba72b366b5de856e5b3e2f7d0bb87a525b2fd87b7",
+      "references": [
+        "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html",
+        "https://cran.r-project.org/web/packages/corrplot/refman/corrplot.html"
+      ],
+      "verification": "360 live strings across 15 locales, including all five options in the user-opened dropdown. Also verified each chosen label, raw option code, linked nfolds slider, labels and fixture inputs after language change. No JS errors. Non-UI source unchanged; no plot/export file acceptance claimed."
+    },
+    {
+      "id": "hmsc-export-01",
+      "scope": "Sixteen Hmsc run and download labels and explanations for S1-S7, input copies, scripts, standard outputs, fitting and archive interpretation",
+      "catalog": "i18n/reviewed-hmsc-export-01.psv",
+      "catalogSha256": "f03b738d693688b4d58c1bb7bf0e69bf720c161db42fe2d256257ae760752f49",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-export-01.json",
+      "evidenceSha256": "70ff92eb2e24cb2aa31330587ab2518b03f91992e5e21cd9edfddb0eb7d362f2",
+      "verification": "240 static visible text assertions across all 15 locales after expanding the Hmsc workflow. No JS errors. Dynamic run states and archive contents tested separately."
+    },
+    {
+      "id": "hmsc-export-live-states",
+      "scope": "Hmsc waiting, input-check failure, model-defined and fitted states in all 15 locales; four actual browser downloads",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-export-live-states.json",
+      "evidenceSha256": "0f1348906e8283c833000cbe760de2ad35f09e67f6492e78dd69e6a7122a94ce",
+      "verification": "60 live state-locale assertions for summary, table headers and file display; inspected ZIP central directories, JSON state and markers for all four outcomes. The fitted archive contains original fixtures, config, predictions, parameter PDF and replay script. No JS errors. Running and fit_failed states, prose in files, charts and logs are not accepted by this test."
+    },
+    {
+      "id": "file-runtime-01",
+      "scope": "Shared Shiny file finalization, upload completion and failure labels, and KiB units for file and ZIP size columns",
+      "catalog": "i18n/reviewed-file-runtime-01.psv",
+      "catalogSha256": "7a1060fef058014d8fb58e8dd1ff3ea8af699fa8808638c0cda7fa1f9c23b4ba",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/file-runtime-01.json",
+      "evidenceSha256": "7ac504c8e8b71ca855a5d956673b874d902fdf34eda97d010a5d34d28f80ae0e",
+      "references": [
+        "https://shiny.posit.co/r/reference/shiny/latest/fileinput.html",
+        "https://physics.nist.gov/cuu/Units/binary.html"
+      ],
+      "verification": "Real uploads and empty file table headers on all seven workflows in 15 locales. Held acknowledgement to observe upload finalization. Controlled oversized and generic transport failures, keeping raw error detail intact. Confirmed a literal file named Finishing upload is not translated. Numeric values and export fields unchanged; no JS errors."
+    },
+    {
+      "id": "hmsc-runtime-01",
+      "scope": "Hmsc preparation and fitting notifications, localizable stage log with original diagnostic view, model-construction failure, and final archive metadata",
+      "catalog": "i18n/reviewed-hmsc-runtime-01.psv",
+      "catalogSha256": "189685edd52c4c8d3ef2743da30e350ef164c9dddf3ce9a93e32344a3dd2aa98",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-runtime-01.json",
+      "evidenceSha256": "c6f206b52f75e9bfa12feb178bdee40f9bb8d2d3edda5b99a20e383b872e9148",
+      "reference": "https://shiny.posit.co/r/articles/build/js-events/",
+      "verification": "285 catalog message assertions in 15 locales, real preparation and fitting, localized seven steps and the XRRR construction error, exact original log after language changes, and fitted/fit_failed downloads. Both archives agree with engine pipeline state and wall time; no stale model-defined warning. Actual failure took place at S1, not during sampling. No JS errors. This test does not establish statistical convergence or cover all failure causes or exported prose."
+    },
+    {
+      "id": "hmsc-validation-01",
+      "scope": "Fourteen Hmsc response, ID alignment, row count, predictor coercion and formula diagnostic templates with protected substitutions",
+      "catalog": "i18n/reviewed-hmsc-validation-01.psv",
+      "catalogSha256": "0892f3d22f229da83d07aeadef8edf0dc6bcace8709101bb15ef2767fe0e5c35",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-validation-01.json",
+      "evidenceSha256": "e4e0fd743c6f6f062d1400af7c3d313efa10168f488f36ec963c4f796364dbd0",
+      "verification": "Three real CSV fixture cases in each of 15 locales. Compared the entire validation body in both the check panel and failed run summary, including preserved Home, Home field, IDs, expressions, counts, files and raw family values. No extra or untranslated lines for these cases and no JS errors. No changes to validators or full conditional coverage claims."
+    },
+    {
+      "id": "hmsc-validation-02",
+      "scope": "Twenty-one grouping, spatial coordinate and new-site design messages, including nested diagnostics prefixed with newcoords.csv",
+      "catalog": "i18n/reviewed-hmsc-validation-02.psv",
+      "catalogSha256": "27baffa3a0702f219982ae402e6dc8d3529c792ae4a94026db654f9779e8597f",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-validation-02.json",
+      "evidenceSha256": "74ba316e421cf51a5b8ed8ae6cbca60a7efad8a27cb48dd78e389fbec78e1345",
+      "reference": "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html#hmscrandomlevel",
+      "verification": "12 live Shiny scenarios in each of 15 locales, one accepted grouping check and eleven diagnostic runs. Exact whole panel and applicable run-summary message comparison; original column names, counts, formula and mode codes preserved. No JS errors or fitting; alternate spatial modes and prediction predictor content still need coverage."
+    },
+    {
+      "id": "hmsc-validation-03",
+      "scope": "Fourteen trait alignment, trait formula and phylogeny validation and construction messages",
+      "catalog": "i18n/reviewed-hmsc-validation-03.psv",
+      "catalogSha256": "3309e5f32d701c0410b736848ea6e9c0d1e3fbd0e05f2b965b6b81d591d89822",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-validation-03.json",
+      "evidenceSha256": "19d4835a57780fe3e84bf53eccf0c6e06c3db343868eca6ef806dffbcecc335d",
+      "reference": "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html",
+      "verification": "10 live validation scenarios in each of 15 locales: six failed trait checks, one accepted trait check, and three actual model-construction failures for missing phylogeny data/species. Exact check bodies and failure details, including raw log, species IDs, formulas, counts and switches. No JS errors or sampler completion claim."
+    },
+    {
+      "id": "hmsc-validation-04",
+      "scope": "Seven messages about new-site predictors, training schema, formulas, categorical levels, type-conversion missingness and optional design files",
+      "catalog": "i18n/reviewed-hmsc-validation-04.psv",
+      "catalogSha256": "0907b5183774ac2230a69626eb0cb931c5fbd88fc097d41c44ad5ef3623ab6a8",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-validation-04.json",
+      "evidenceSha256": "00e45d636e21c0a7d23532d8d23fd77d580dec50b0c7706df8eb25cf6229f940",
+      "reference": "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html",
+      "verification": "Seven real upload cases in each of 15 locales. Compared complete check and applicable failed-run summaries. Original variable names, factor levels, file names, formulas and family preserved, including literal Home. Empty file still fails validation without a redundant internal row-names exception. Only the precheck guard changed, not prediction or model fitting."
+    },
+    {
+      "id": "hmsc-validation-05",
+      "scope": "Nine Hmsc messages for design headers/IDs, grouping conflicts, NNGP/GPP, sampler and prior bounds, fold and chain advice, and successful precheck",
+      "catalog": "i18n/reviewed-hmsc-validation-05.psv",
+      "catalogSha256": "4d94fc719f8e8696c8e4ebf06626d3b8c1aa757ab00cb20c1f822490c7b8c0bc",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-validation-05.json",
+      "evidenceSha256": "ecc8069af679b75ebf496a578c553307e939b778a13c663ae0072ecab99e8d63",
+      "reference": "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html",
+      "verification": "Ten live validation cases across 15 locales, checking exact precheck lines, failing-run heads and summaries, preserved IDs/formulas and no browser exceptions. Invalid values outside browser bounds were sent to the defensive server checks, not to any statistical routine. Duplicate design column names are now rejected before R can silently rename them. Successful and informational prechecks do not imply a fitted result."
+    },
+    {
+      "id": "file-preview-runtime-01",
+      "scope": "Common preview chrome, app-authored table headers and diagnostic states across all seven workflows",
+      "catalog": "i18n/reviewed-file-preview-runtime-01.psv",
+      "catalogSha256": "736d55a620df26d9d80c8da54b55068dbdfd1505a940c796a503a56945ffa84d",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/file-preview-runtime-01.json",
+      "evidenceSha256": "40d7a195b38ef3e1c38bf0a7f6989fb09b31caec71db40da2ea0a6e1327f15a7",
+      "verification": "56 live cases per locale across seven workflows: no upload, CSV, TSV, text, header-only, unsupported format, read failure and disappearing QA temp file. Verified exact display messages, unchanged filenames, original CSV/TSV headings and cells, preserved menu selection and raw diagnostic. Scope excludes the 43 role labels and layout acceptance."
+    },
+    {
+      "id": "file-preview-roles-01",
+      "scope": "Previously 43 inconsistent preview roles; 39 canonical labels now describe the same 60 upload controls",
+      "catalog": "i18n/reviewed-file-preview-roles-01.psv",
+      "catalogSha256": "1f20f99e016cf4c4249972bc5ece30b0f60626f7890f164a44dde77ab26f3807",
+      "registry": "www/studio-file-preview-roles.json",
+      "registrySha256": "b44f6690fd1cf88405d89f43da5c181bd48f8a8437ac8b3d78bca0f611bd2198",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/file-preview-roles-01.json",
+      "evidenceSha256": "dbb1c13cc60d6ff6792608e18844e1138a8503d17305026943961dfe094633e9",
+      "references": [
+        "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html",
+        "https://github.com/hmsc-r/hmsc-hpc",
+        "https://cran.r-project.org/web/packages/jSDM/refman/jSDM.html",
+        "https://cran.r-project.org/web/packages/gjam/refman/gjam.html",
+        "https://cran.r-project.org/web/packages/spOccupancy/refman/spOccupancy.html",
+        "https://cran.r-project.org/web/packages/sjSDM/refman/sjSDM.html",
+        "https://cran.r-project.org/web/packages/boral/refman/boral.html"
+      ],
+      "verification": "900 live selections in seven workflows, each verified against its metadata and untouched uploaded CSV content. All 900 options reviewed at both 1180 and 390 CSS px, including RTL and long Unicode filenames. Compared source IDs, declaration order and example filenames against the baseline. Verified exact output of 35 new and four reused labels. Original upload-form headings and instructions are not covered by this batch."
+    },
+    {
+      "id": "workflow-upload-labels-01",
+      "scope": "66 upload titles in seven engines and the observed-data and imported-ZIP benchmark branches, matching corresponding parameter reference rows",
+      "catalog": "i18n/reviewed-workflow-upload-labels-01.psv",
+      "catalogSha256": "2e5a9c96733c8aa1500c1173006ca1929cd188c955ffec7ec3aad76b2bb7b8e1",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/workflow-upload-labels-01.json",
+      "evidenceSha256": "af4bfb86b0666b130c837ae4e12f1aac5adf8167977f4cd8b8b16bb95cf0f3e3",
+      "verification": "990 live upload titles and 990 matching parameter guide rows; verified raw example file names, relevant package argument spellings, and identical accepted extensions. The English source parameter-reference CSV schema and contents were invariant across en, zh-CN and ar. This batch checks titles, not all adjacent guidance."
+    },
+    {
+      "id": "hmschpc-upload-01",
+      "scope": "Hmsc-HPC guidance for response and predictor matrices, trait alignment, new-site covariates, random level design, coordinates, taxonomy and Newick",
+      "catalog": "i18n/reviewed-hmschpc-upload-01.psv",
+      "catalogSha256": "5c0232ff1daa18e540934a07b6875bae042489a70dba39e2b82438c64bf24e44",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmschpc-upload-01.json",
+      "evidenceSha256": "1916a001a1b258556256cdec8edf9a9202f4939e95bf6a72ddceb7006cb6b7cc",
+      "references": ["https://github.com/hmsc-r/hmsc-hpc", "https://patsy.readthedocs.io/en/latest/categorical-coding.html"],
+      "verification": "Eight reviewed descriptions in each of 15 languages, matched verbatim between live upload controls and Guides. Mode codes, formula/package identifiers and data requirements checked against the adapter. No estimation behavior changed or independently certified by this copy review."
+    },
+    {
+      "id": "jsdm-upload-01",
+      "scope": "Seven jSDM upload descriptions: required matrix or long-format inputs, trait row order, binomial trial counts, prediction variables and ID subsets",
+      "catalog": "i18n/reviewed-jsdm-upload-01.psv",
+      "catalogSha256": "86a79f19a9c1146e0e08a7775a07bbc72bd9efd8aafcd67003c225156a6b703f",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/jsdm-upload-01.json",
+      "evidenceSha256": "4377eb2c0528b8fa311bd28d5a9836b566009b548eb505d7c32f8c17362c5e2e",
+      "reference": "https://cran.r-project.org/web/packages/jSDM/refman/jSDM.html",
+      "verification": "Seven reviewed descriptions were checked live on the jSDM upload form and the corresponding parameter guide rows in all 15 locales. Function and argument names preserved. The separate diagnostics checkpoint tests model-branch requirements."
+    },
+    {
+      "id": "gjam-upload-01",
+      "scope": "Ten GJAM upload descriptions and two coefficient-prior setting descriptions. Uploaded prior recorded only, built-in sign constraint handled separately.",
+      "catalog": "i18n/reviewed-gjam-upload-01.psv",
+      "catalogSha256": "495f3b6d67bf68a5a6ad0636bdb0a6312fbbbc04bfb99a3571c697c1344d24ae",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/gjam-upload-01.json",
+      "evidenceSha256": "91639f763e7d11b103fd5a974be4f4139eed1f5bea95b3f62420e346c812b0e7",
+      "reference": "https://cran.r-project.org/web/packages/gjam/refman/gjam.html",
+      "verification": "Twelve reviewed descriptions were checked in the upload and prior sections and the parameter guide in all 15 locales. Response/type precedence, censor file identifiers, holdout indexing and archived prior boundaries checked against the adapter, with no changes to fitting logic. Broader model settings and run outputs remain outside this batch."
+    },
+    {
+      "id": "jsdm-gjam-upload-errors-01",
+      "scope": "Five newly reviewed jSDM and GJAM validation messages plus one reused missing-matrix message",
+      "catalog": "i18n/reviewed-jsdm-gjam-upload-errors-01.psv",
+      "catalogSha256": "cafa9cb0eaf6de75528c9f4028b1cde14183d0743c0e94e3121c79533a0ab56f",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/jsdm-gjam-upload-errors-01.json",
+      "evidenceSha256": "8ca305a126656492a28b320eb81e7fe0f52bdf5a7e35d76bafb3bc2eb3d25834",
+      "verification": "Six real upload or validation cases checked in all 15 locales, including missing long/matrix files, too few trials, duplicate response names, missing enabled effort and invalid holdout indices. Corrected fixtures removed each target error in en. Formula and selected model code did not change on locale switches. This is not a review of the full error or fitting surface."
+    },
+    {
+      "id": "spocc-upload-01",
+      "scope": "Eight spOccupancy submission descriptions: 0 versus NA, occupancy and detection covariates, projected coordinates, species labels, integrated sources and new-site predictions.",
+      "catalog": "i18n/reviewed-spocc-upload-01.psv",
+      "catalogSha256": "92f1586b0cb43908af2bf22c8424a95dd7353d449aec5e3408b891858477aa71",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/spocc-upload-01.json",
+      "evidenceSha256": "8a71f444ad4afc65bd1fd8f02fe35fba11bfd27b4aeae908e9d068eaa0ce48c4",
+      "references": [
+        "https://cran.r-project.org/web/packages/spOccupancy/refman/spOccupancy.html"
+      ],
+      "verification": "Eight descriptions displayed verbatim on the live form and matching Guides rows in each locale. Compared the file requirements with the Studio adapter, including the stricter coordinate requirement for lfMsPGOcc."
+    },
+    {
+      "id": "sjsdm-upload-01",
+      "scope": "Nine sjSDM submission descriptions: complete response, optional intercept-only input, spatial design, traits and groups, prediction, saved model weights and external folds.",
+      "catalog": "i18n/reviewed-sjsdm-upload-01.psv",
+      "catalogSha256": "cd9213796aafbf65b7fca77c97ee29720676cd95a07a9bf2a5a6d8d673f34250",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/sjsdm-upload-01.json",
+      "evidenceSha256": "f29078b9319e4fb2e2282ecdf773e6f49015a5891b6f726582eb51b7f6aab23e",
+      "references": [
+        "https://cran.r-project.org/web/packages/sjSDM/refman/sjSDM.html"
+      ],
+      "verification": "Nine descriptions displayed verbatim on the live form and matching Guides rows in each locale. The generated runner applies setWeights after fitting and archives folds.csv without passing it to sjSDM_cv."
+    },
+    {
+      "id": "spocc-sjsdm-upload-checks-01",
+      "scope": "Six newly reviewed validation messages and one reused required-environment message across spOccupancy and sjSDM.",
+      "catalog": "i18n/reviewed-spocc-sjsdm-upload-checks-01.psv",
+      "catalogSha256": "f27eb70ca53cc3829069cdf92b9e8f9feab6eb073299e8fb08bfe8df280e9329",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/spocc-sjsdm-upload-checks-01.json",
+      "evidenceSha256": "082dc81a4f84db21889bcfd9e142c80fa2cac25ba7214313ed62698de24c3ce1",
+      "references": [
+        "https://cran.r-project.org/web/packages/spOccupancy/refman/spOccupancy.html",
+        "https://cran.r-project.org/web/packages/sjSDM/refman/sjSDM.html"
+      ],
+      "verification": "Seven real browser check states in each of 15 locales, with six corrected fixture transitions. Original selected model values were preserved. The precheck now recognizes the existing intercept-only value used by the generated runner; estimation is unchanged. No model fit or full diagnostics coverage claimed."
+    },
+    {
+      "id": "benchmark-upload-01",
+      "scope": "Six Universal Benchmark upload descriptions for observed training data, visits, new sites, independent test observations and complete simulation ZIP.",
+      "catalog": "i18n/reviewed-benchmark-upload-01.psv",
+      "catalogSha256": "38a45147e24e7d47766aeab7795e035558111df914cb83367663b018aca919b9",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-upload-01.json",
+      "evidenceSha256": "1381aacb2148f4abb31c9362c616b50e660028246b4bc7f0b2de94b14de31db2",
+      "verification": "All six descriptions checked in 15 languages against the live forms and Guides, including the folded repeated-survey section and the simulated-input ZIP branch. Copy checked against local empirical_benchmark.R and the simulated input inventory. Accepted extensions and exported English parameter-reference CSV unchanged by language. Import and fit semantics are not certified by the copy check."
+    },
+    {
+      "id": "benchmark-upload-checks-01",
+      "scope": "Five observed benchmark input errors: minimum training size, duplicate site/visit pairs, insufficient visits, pooled detections inconsistent with Y.csv, and test_y.csv without newdata.csv.",
+      "catalog": "i18n/reviewed-benchmark-upload-checks-01.psv",
+      "catalogSha256": "99d45f579e2386457994ad1f3747e8311e5943a0f46d95bdbc5e69acea6a4ed9",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-upload-checks-01.json",
+      "evidenceSha256": "451dddaa3e7cc709d61a6ec7968b94bac4f1ce72e1c8be6ce5b456ea46e33324",
+      "verification": "Five real observed-data validation errors compared verbatim in the summary and popup across 15 locales. Also checked that a visible English popup changes to zh-CN in place and that three corrected inputs pass. Additional dynamic messages, import, fitting and exports are out of this checkpoint."
+    },
+    {
+      "id": "boral-upload-01",
+      "scope": "Nine boral upload descriptions: response scale, optional predictor effects, traits, shared row effects, response-specific random intercepts, spatial distance matrix, fixed offset, prediction limits and trial counts.",
+      "catalog": "i18n/reviewed-boral-upload-01.psv",
+      "catalogSha256": "2dd31f692fedb7faed0b8913c9500bc89c8bbbf75ebd0bc6beba2aae220bbc5b",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/boral-upload-01.json",
+      "evidenceSha256": "d3317595b1eb98236f0e66810464cf312fe2568870b3c8f279a2457a41f8a39b",
+      "reference": "https://cran.r-project.org/web/packages/boral/refman/boral.html",
+      "verification": "Nine translated descriptions checked on the live upload form and corresponding Guides rows in each of 15 languages. Traits and distance matrix titles now show conditional requirements. File identifiers, accepted extensions and the language-invariant parameter-reference CSV were checked. Statistical inference and other controls are outside this batch."
+    },
+    {
+      "id": "boral-trial-checks-01",
+      "scope": "Six boral data-check messages for unreadable, nonnumeric and mis-sized files, a nonintegral trial count, a response out of bounds, and accepted input.",
+      "catalog": "i18n/reviewed-boral-trial-checks-01.psv",
+      "catalogSha256": "d15e2e6cca9cbf1e23bebbdf425f082f44b0ffec849b424ed955356f851f0fdc",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/boral-trial-checks-01.json",
+      "evidenceSha256": "8a9421e5fadc0b303a7c887838d798626192f2dadf04aa97333eb64e97770cbf",
+      "reference": "https://cran.r-project.org/web/packages/boral/refman/boral.html",
+      "verification": "Real CSV uploads triggered six exact check messages in all 15 locales, preserving the response name and denominator. Verified scalar fallback, [1, 5] per response, first-column bounds after upload, and a shared uploaded value. Language changes preserved the family code and scalar setting. Separate standalone fit evidence is in the trial contract."
+    },
+    {
+      "id": "boral-trial-setting-01",
+      "scope": "The scalar trial.size help explains the uploaded file's precedence and the Bernoulli special case.",
+      "catalog": "i18n/reviewed-boral-trial-setting-01.psv",
+      "catalogSha256": "aaffb91a74b551da371a20d82c898cc46aa29b0cd0c22417c3ddbaba6497672c",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/boral-trial-setting-01.json",
+      "evidenceSha256": "1f0141bcf4a14a23c073ece4e8841779a30166b08ceef3f6774df213aca9a3f4",
+      "verification": "Exact explanation matched in the live boral setting and corresponding Guides row in 15 languages. The original trial.size parameter label was retained."
+    },
+    {
+      "id": "hmsc-upload-01",
+      "scope": "Nine reviewed Hmsc upload descriptions: binary response and missing values, predictors, traits, grouping, training coordinates, phylogeny input, new-site covariates, prediction coordinates and prediction group labels.",
+      "catalog": "i18n/reviewed-hmsc-upload-01.psv",
+      "catalogSha256": "30f15886fb9055915d4d4ce1e65d76e9aef667800afbb8d84290a82b989d6e82",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-upload-01.json",
+      "evidenceSha256": "a71e6caf0edc820957d6e3be46903788eafd8d761f3cf6ab6ce7adb1e557a9ce",
+      "reference": "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html",
+      "verification": "All nine explanations and matching labels checked on real upload fields and Guides rows in 15 locales. File names, accepted extensions and invariant English exports checked by the shared regression test. Supersedes earlier Hmsc upload copy without replacing prior evidence. The separate prediction contract tests the intercept-only CSV against fitting and replay."
+    },
+    {
+      "id": "hmsc-prediction-notice-01",
+      "scope": "Correct Hmsc new-site prerequisite notice and zero-predictor message. Reuse the existing missing-newdata diagnostic instead of introducing a duplicate translation.",
+      "catalog": "i18n/reviewed-hmsc-prediction-notice-01.psv",
+      "catalogSha256": "3539ba6c1ffd40762ef4af8d34307b9a0ea67b4f35252003f36a3b4943035e47",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-prediction-notice-01.json",
+      "evidenceSha256": "f9d9c2a3108ae15482647448203158dd1298191bb5618c37c7434fad8b66cda8",
+      "verification": "Live checks in 15 locales: spatial coordinates alone are ignored, then identifiers without predictor columns are accepted for ~ 1. Verified exact notice text at 1180 and 390 CSS px without clipping, and raw formula, model choice and uploaded filenames preserved. Supersedes the historical coordinate-only sentence in hmsc-file-contracts-01."
+    },
+    {
+      "id": "benchmark-matrix-states-01",
+      "scope": "Nine Universal Benchmark messages across live matrix progress, completion and counts, missing or invalid status table, and unavailable demonstration case.",
+      "catalog": "i18n/reviewed-benchmark-matrix-states-01.psv",
+      "catalogSha256": "c7dcab151b8234e9277335509abcf88b10344d65d70800a8d89ea7922792a40f",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-matrix-states-01.json",
+      "evidenceSha256": "0a01da90a0c405e51ede659450e451238b7f7f4322ff1d9a56424fed197c99dc",
+      "verification": "A real Hmsc/jSDM short-chain comparison across both generating structures produced four fitted combinations. Checked transient progress and final counts in all 15 locales; fixture copies tested ordinary missing and invalid status tables and the unavailable example branch, restoring original QA files. No inference, convergence or other engines were tested by this batch."
+    },
+    {
+      "id": "benchmark-runtime-summaries-01",
+      "scope": "24 reviewed Universal Benchmark summary, source-choice, archive-reference and import texts across nine live scenarios.",
+      "catalog": "i18n/reviewed-benchmark-summaries-01.psv",
+      "catalogSha256": "5e9cd7eb6708c6c3c7ae1eaab373c45594e982dd2bd1aa2ca50441fa55e89ab1",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-runtime-summaries-01.json",
+      "evidenceSha256": "d300402e367c61bb379555aa11cefd49fad432db7dd7e0630a07d037318c478e",
+      "verification": "Exact texts verified in 15 locales for idle and accepted observed data, repeated visits and held-out data availability, missing and generated simulation, compatible packaged case, shared 28-file ZIP contract, rejected incomplete archive and successful import. Checked long paths at 390 CSS px, preserved paths, codes and data, compared 27 imported files byte-for-byte and exercised optional missing metadata in a fixture. Other required-file roles, result tables and full model execution are not covered by this batch."
+    },
+    {
+      "id": "benchmark-file-roles-01",
+      "scope": "Twelve reviewed file roles and sixteen reused terms in the expanded Universal Benchmark ZIP inventory.",
+      "catalog": "i18n/reviewed-benchmark-file-roles-01.psv",
+      "catalogSha256": "4d7ff53f8c19f10e10a5ab609dafdb3154f8ca4200b109d7ccb9f8a36fb2c9d5",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-file-roles-01.json",
+      "evidenceSha256": "899bad2a4aa1c7f753d36f8af5f43dae8d8a7725abb5b06fd6b026b1cf762605",
+      "references": [
+        "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html",
+        "https://cran.r-project.org/web/packages/spOccupancy/refman/spOccupancy.html"
+      ],
+      "verification": "Expanded the real upload-mode disclosure, increased page length and checked all 28 indexed filename/role pairs in each of 15 languages. Verified filenames remained byte-for-byte equal and the table scrolled within the layout at 1180 and 390 CSS px. Source terms distinguish repeated detections, latent occurrence, occurrence probabilities and residual associations. Output tables and dependencies are not covered."
+    },
+    {
+      "id": "benchmark-summary-eligibility-01",
+      "scope": "Correct the meaning of the UI-only comparable flag in the effects and associations tables, without relabeling the separate six-rule comparability matrix.",
+      "catalog": "i18n/reviewed-benchmark-summary-eligibility-01.psv",
+      "catalogSha256": "5be58035251e6dc40ca3b52bdf2bb9ab3703c0cd24f1c70efa9f5fac1e599662",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-summary-eligibility-01.json",
+      "evidenceSha256": "91b9d750ae975a93385141938c36f2974e25dd9fbabb7fe9a37750990539984e",
+      "verification": "Live short-chain Hmsc and jSDM fits under the simulated probit structure completed. Exact notice and headings, the first 12 effect and association rows, all six rules and the narrow notice were checked across 15 languages. The three CSVs retain comparable as their machine-readable field and kept their hashes, as did the ZIP. Other value descriptions, all subsequent pages, failures and empirical results are outside this checkpoint."
+    },
+    {
+      "id": "benchmark-dependency-preflight-01",
+      "scope": "Four live preflight states, 14 reviewed messages, and all 32 dependency rows after each check.",
+      "catalog": "i18n/reviewed-benchmark-dependency-preflight-01.psv",
+      "catalogSha256": "d976e5324837690ecc8085586ca6474995b78d09ad6e18cce1130c634f78d7d1",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-dependency-preflight-01.json",
+      "evidenceSha256": "d0037d2ddd4d0bf26171c2c118e033b3bbb84e5c3547c4155f593c86da295d81",
+      "references": [
+        "https://cran.r-project.org/web/packages/boral/refman/boral.html",
+        "https://cran.r-project.org/web/packages/rjags/refman/rjags.html"
+      ],
+      "verification": "In each of 15 locales, checked the idle table and then all 32 real rows in each of three Windows QA runtimes: fully provisioned, missing rjags and Python third-party modules, and no discoverable Python. Verified English Yes/No, actual JAGS version, raw package and module names, versions and executable paths. Tables stayed in bounds at 1180 and 390 CSS px. This does not certify native Windows Setup or dependency checks on macOS and Linux."
+    },
+    {
+      "id": "benchmark-simulation-rules-01",
+      "scope": "Eleven reviewed captions and explanations in the six-row simulated benchmark comparability matrix.",
+      "catalog": "i18n/reviewed-benchmark-simulation-rules-01.psv",
+      "catalogSha256": "7a74265383edb02bb5ab81964b956262a8a093f682a197641c178797c3ceedb2",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-simulation-rules-01.json",
+      "evidenceSha256": "11799bf676efdc01af9afb766a4ad68aa2842fadf172bfc830644052a042ad6f",
+      "references": [
+        "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html#computeAssociations",
+        "https://cran.r-project.org/web/packages/gjam/refman/gjam.html",
+        "https://cran.r-project.org/web/packages/spOccupancy/refman/spOccupancy.html"
+      ],
+      "verification": "Fresh Hmsc/jSDM fits supplied the real comparison outputs. Checked all 6 table rows and 3 headers in all 15 languages, including unchanged technical identifiers, the in-sample RMSE limitation, and nonequivalence of raw associations. CSV and ZIP hashes were unchanged across language switches and the previously verified eligibility labels still pass. This does not cover the separate observed-data comparison rules or main result categories."
+    },
+    {
+      "id": "benchmark-observed-rules-01",
+      "scope": "Ten exact messages across five observed-data rules, table headers and subject labels.",
+      "catalog": "i18n/reviewed-benchmark-observed-rules-01.psv",
+      "catalogSha256": "f2b317ada2d02e64ed37a81bf99c9c42bb84d63fb544fb19bfa5c3d5c6a53b0d",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-observed-rules-01.json",
+      "evidenceSha256": "4ef45c730d2dcf2f7da6a11e80b1c84e939c4d2bb514e00c070d3900ebbad512",
+      "references": [
+        "https://cran.r-project.org/web/packages/spOccupancy/refman/spOccupancy.html"
+      ],
+      "verification": "All seven quick fits completed for a controlled observed-input fixture with repeat visits and independent test sites. Live QA checked all five rules and the idle, missing file and unreadable file displays in 15 locales. Global search preserved two species names identical to ordinary catalog words and displayed the localized no-match prompt. Checked actual detection output, retained native read details, restored the test file, and verified four CSV/ZIP hashes. Model inference and remaining category translations are outside the batch."
+    },
+    {
+      "id": "benchmark-metric-headers-01",
+      "scope": "Fifteen reviewed quantitative summary and generating-structure headers across both simulated and observed runs.",
+      "catalog": "i18n/reviewed-benchmark-metric-headers-01.psv",
+      "catalogSha256": "c94adb8c6d9761a2feb0310390925438de5f50af009acd3e83abaa93c20c740d",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-metric-headers-01.json",
+      "evidenceSha256": "3d43f0eb51462c9ac86c4f716b7b7e633fd594c56e14552d6ab2b008fac68418",
+      "verification": "Exact header strings checked across all 15 locales in both live status and comparison tables after real simulated Hmsc/jSDM fits and all seven quick observed fits. Compared all displayed numeric summary cells with English values and rechecked ZIP/CSV hashes. The simulation eligibility notice appears only for the actual simulated run. This does not accept the descriptive text in result cells, chart labels or inference."
+    },
+    {
+      "id": "benchmark-prediction-categories-01",
+      "scope": "Ten reviewed display terms and the associated prediction context, prediction scale and effect category filters.",
+      "catalog": "i18n/reviewed-benchmark-prediction-categories-01.psv",
+      "catalogSha256": "9ebb804416155e6dbe2b78d24a32b043d7c6abd5688ed2cab84c5f16155e6bab",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-prediction-categories-01.json",
+      "evidenceSha256": "9b7e0fa91a540438715ade2d39b3d41176df57a6310aeb448111cc2056713f73",
+      "references": ["https://cran.r-project.org/web/packages/spOccupancy/refman/spOccupancy.html"],
+      "verification": "All seven engines completed quick observed fits both with and without independent responses at new sites; Hmsc/jSDM also completed a simulated run. Live browser checks clicked the localized factor filters in 15 locales, verified the row sets and the disabled single-category simulation filter, checked the detection term against actual fitted results, and verified source CSV and ZIP hashes. Fallback scales and narrow-screen dropdown layout are not accepted by this checkpoint."
+    },
+    {
+      "id": "benchmark-model-scales-01",
+      "scope": "Fourteen reviewed association type, association scale and model or link scale labels.",
+      "catalog": "i18n/reviewed-benchmark-model-scales-01.psv",
+      "catalogSha256": "dd5c147bde2818c700bb0f6eaf9d2883541ecf6a4c2c4fd7cedc2496d19ff918",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-model-scales-01.json",
+      "evidenceSha256": "9db70fb2d310dffbce5dee800e85a9484044f842fc457b3fa92c87e771d05e4e",
+      "references": [
+        "https://search.r-project.org/CRAN/refmans/sjSDM/html/getCov.html",
+        "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html#computeAssociations",
+        "https://cran.r-project.org/web/packages/spOccupancy/refman/spOccupancy.html"
+      ],
+      "verification": "After real quick observed fits of all seven engines and four simulated fits (GJAM, Hmsc, jSDM and spOccupancy), checked the translated type and scale of every displayed engine row in all 15 locales. Verified Omega, corMu and the Hmsc-HPC Lambda grouping ID sample, and that detection does not share the occupancy scale label. Rechecked CSV and ZIP hashes; raw code and artifact schemas unchanged. This batch does not approve other row prose, unexported outputs or the statistical adequacy of short-chain fits."
+    },
+    {
+      "id": "benchmark-result-unavailable-01",
+      "scope": "Eight reviewed messages for ineligible survey inputs, absent predictions, and failed fits with no standard estimates exported.",
+      "catalog": "i18n/reviewed-benchmark-result-unavailable-01.psv",
+      "catalogSha256": "88f428025a5d1439fd5ae96c5eb5340f9bceed42666bfec44c7c483527de518b",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-result-unavailable-01.json",
+      "evidenceSha256": "7b4a08904d2eccec895abf5efea9c01e7626548f0d79957d6ab830f6666ead40",
+      "verification": "Fitted actual benchmark inputs with no repeat surveys, first without newdata.csv and then with independent test sites. In a deliberately Python-free QA environment Hmsc-HPC and sjSDM failed, spOccupancy was inapplicable, and the four remaining engines fitted. A real Hmsc-HPC simulation also failed and created unavailable effect and association rows. All 15 locales displayed the correct text; a genuine raw engine diagnostic remained exact and CSV/ZIP hashes were unchanged. No real installation was modified, and this does not cover every engine failure."
+    },
+    {
+      "id": "benchmark-result-notes-01",
+      "scope": "Seven reviewed observed-result notes for effect provenance, noninterchangeable association summaries, the Hmsc-HPC Lambda boundary, and the separate detection and prediction targets.",
+      "catalog": "i18n/reviewed-benchmark-result-notes-01.psv",
+      "catalogSha256": "23173caa1a53225793907ffefe87a5b8a922ed0eadd22c6c9e16dcfacdceadf1",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-result-notes-01.json",
+      "evidenceSha256": "8adfae8801b1b0eb7071a0642db8910fc8c944b07fe5a9f30037038b824f97ab",
+      "verification": "Ran all seven observed workflows with repeated surveys and new-site covariates but no test responses. The live effects, association, detection, comparison and status tables show all seven exact notes in every locale. The lack of independent responses is distinguished from the estimand mismatch for spOccupancy. File names, Lambda, and CSV/ZIP hashes remain unchanged."
+    },
+    {
+      "id": "benchmark-alignment-01",
+      "scope": "Five reviewed display labels for two generating structures and three partial-match statuses.",
+      "catalog": "i18n/reviewed-benchmark-alignment-01.psv",
+      "catalogSha256": "28d765e76620604152dabc5cdfbd222b7516e804849998c7f5e485635779b1e0",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-alignment-01.json",
+      "evidenceSha256": "9a68584d5da10341a26dbd472c2c13978c66b3f45f288f959c86bc90483cefd6",
+      "references": [
+        "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html",
+        "https://cran.r-project.org/web/packages/spOccupancy/refman/spOccupancy.html"
+      ],
+      "verification": "Ran Hmsc, jSDM, GJAM and spOccupancy on both the latent probit and logit occupancy/repeated-detection simulations. Verified every status and comparison row in each of 15 locales: Hmsc/jSDM match by link in the first simulation, spOccupancy matches by observation process in the second, and other rows receive the distinct unmatched label. The UI labels do not imply native simulation, equivalent parameters or inferential convergence."
+    },
+    {
+      "id": "benchmark-detection-export-01",
+      "scope": "Separate a fitted detection workflow with no exported effect rows from an unfitted workflow.",
+      "catalog": "i18n/reviewed-benchmark-detection-export-01.psv",
+      "catalogSha256": "6236b030d0383c5cd3ea46bda47b4487bf43739401a46ecdf3c9a44c4a0dce4c",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-detection-export-01.json",
+      "evidenceSha256": "5caca6f3d3834bd3ac4a792bec38f2b3d9cfa14c640a9641dffc296f7cb7068f",
+      "verification": "All seven observed workflows fitted actual QA inputs. The live detection table first rendered real spOccupancy coefficients; a temporary header-only fixture then exercised the absent-effect export while the fitted state remained intact in all 15 locales. The real detection CSV was restored and rerendered; the source CSVs and master ZIP matched their original hashes."
+    },
+    {
+      "id": "benchmark-prediction-scales-02",
+      "scope": "Five fallback or secondary prediction scale labels.",
+      "catalog": "i18n/reviewed-benchmark-prediction-scales-02.psv",
+      "catalogSha256": "3c514c05185c8d13c24a9599b7dc7218c3b3e40d1015fdec66b889df3c0ef51a",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-prediction-scales-02.json",
+      "evidenceSha256": "67daa3cc59e478c17f80904187646deef5ddfc6ab6e58b981b087bb7873fe897",
+      "verification": "Actual GJAM predictions supplied the probability of observed presence in all 15 locale menus. A temporary schema-valid file displayed expected count, expected continuous response, response scale, and unverified scale in the running app. These four are fixture-only, not fitted count or continuous benchmarks. The actual predictions CSV was restored and its hash and the original archive hash match."
+    },
+    {
+      "id": "benchmark-archive-01",
+      "scope": "Benchmark download caption and honest unavailable state for the original ZIP.",
+      "catalog": "i18n/reviewed-benchmark-archive-01.psv",
+      "catalogSha256": "2209c83d089aaa1eb0665d4e9c4b72979a401ea4664692a736fde7774d6313c2",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-archive-01.json",
+      "evidenceSha256": "d1dc2ff8e102876516828f858cb7f18159feb088d941bc02d3fdc2e90c1677a2",
+      "verification": "In 15 live locale views, the initial control is disabled and has no download URL. After a real Hmsc/GJAM/spOccupancy simulation, every browser download kept the original suggested filename and matched the source ZIP byte for byte. The benchmark no longer manufactures a placeholder archive. This verifies the benchmark ZIP control, not all engine export surfaces or native installer dialogs."
+    },
+    {
+      "id": "comparison-categories-02",
+      "scope": "Sixteen comparison-interpretation category labels in the Engine Guide's dynamic table, including qualitative versus quantitative comparison and model-status meaning.",
+      "catalog": "i18n/reviewed-comparison-categories-02.psv",
+      "catalogSha256": "71ffa02682c7cb43b8101272efc6d5599425163c71087ef4defc90e3b16d7cd1",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/comparison-categories-02.json",
+      "evidenceSha256": "e97c655d3d3c67b225ed2987694e4495d8455adddb769eea3dd7f500f84de11f",
+      "verification": "Built all 14 non-English locale packs with zero missing or unchanged comparison-table source strings. A fresh Shiny instance rendered the Engine Guide's expanded comparison table in all 15 locales; Playwright verified all 16 category labels and no page errors. This is table-specific evidence, not full-page or full-release acceptance."
+    },
+    {
+      "id": "boral-fourth-corner-alignment-01",
+      "scope": "Boral fourth-corner trait/species and XData/Y site alignment instruction in the folded workflow guidance.",
+      "catalog": "i18n/reviewed-boral-fourth-corner-alignment-01.psv",
+      "catalogSha256": "1a17f557f7553601211c8ab333e99d2a895f42d4c6676ee88d70a663dae050ec",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/boral-fourth-corner-alignment-01.json",
+      "evidenceSha256": "3f356dfb962623025686b8b662f77229fecd9eca86367f48cf2c21fb1875df1e",
+      "source": "https://search.r-project.org/CRAN/refmans/boral/html/about.traits.html",
+      "verification": "The official boral traits reference confirms the fourth-corner trait/environment relationship. Built all 14 non-English packs; a live Shiny browser expanded the boral guidance and verified the translated sentence in all 15 locales, with XData and Y unchanged and no page errors. This verifies one instruction, not all boral workflow states."
+    },
+    {
+      "id": "hmsc-spatial-input-guidance-01",
+      "scope": "Hmsc workflow overview instruction distinguishing Full/NNGP/GPP spatial inputs, training coordinates, newcoords.csv and newdata.csv.",
+      "catalog": "i18n/reviewed-hmsc-spatial-input-guidance-01.psv",
+      "catalogSha256": "f1eac3447bc8bbc12f144541f693fab9767ea4148249320a0118ba64c40afb51",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmsc-spatial-input-guidance-01.json",
+      "evidenceSha256": "0a43e562da32bf1adf8623a15a0f3af951223793bef1a1d8ebfb6ac86b1f01db",
+      "source": "https://search.r-project.org/CRAN/refmans/Hmsc/html/HmscRandomLevel.html",
+      "verification": "HmscRandomLevel documents Full, NNGP and GPP as sMethod values. Built all 14 non-English packs; a live Shiny browser expanded the Hmsc workflow overview and verified the sentence in all 15 locales. Model codes and filenames remained unchanged; no page errors. This verifies one instruction, not all Hmsc states."
+    },
+    {
+      "id": "boral-grouping-interpretation-01",
+      "scope": "Boral workflow overview explanation of grouping IDs, shared random effects and reporting grouping with species-association results.",
+      "catalog": "i18n/reviewed-boral-grouping-interpretation-01.psv",
+      "catalogSha256": "4087d863cbdf02e316ef60b59e83bd952996869a74ec85b0feb57c3533cecf57",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/boral-grouping-interpretation-01.json",
+      "evidenceSha256": "c3319b824370a7cff69f2c6de4ca126da49aa1cbccf3314d9d823692565ba164",
+      "verification": "Built all 14 non-English packs. In a live Shiny instance, the boral workflow overview was expanded and the entire explanation was verified after each of 15 locale changes, with no page errors. This verifies one explanatory sentence, not all boral settings."
+    },
+    {
+      "id": "jsdm-prior-means-01",
+      "scope": "Three jSDM Normal prior means for species coefficients, trait-mediated coefficients and free latent-factor loadings.",
+      "catalog": "i18n/reviewed-jsdm-prior-means-01.psv",
+      "catalogSha256": "e4739e4bce9ce16524ffa366ba05382c112245cffc5e7140fa965a23413181a7",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/jsdm-prior-means-01.json",
+      "evidenceSha256": "92286c8c1ad7b87d5aea6917420aa7cf182d2d3fc1f159d07d09942a69ab6bd1",
+      "verification": "Built 14 non-English packs. A live Shiny browser expanded jSDM settings and verified all three translated prior descriptions across 15 locales, with mu_beta, mu_gamma and mu_lambda numeric inputs unchanged and no page errors. This verifies only the three prior-mean descriptions."
+    },
+    {
+      "id": "jsdm-prior-variances-01",
+      "scope": "Three jSDM Normal prior variances for regression coefficients, trait-mediated coefficients and free latent-factor loadings, including diagonal variance versus standard deviation.",
+      "catalog": "i18n/reviewed-jsdm-prior-variances-01.psv",
+      "catalogSha256": "df4073fc98085a4b573c67cc18ee43c4592c5c297e054baa5bd2e94b0c056a68",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/jsdm-prior-variances-01.json",
+      "evidenceSha256": "cab1faf14747e83246ecbdc3f6d4b66214a5fdd10b4d2b9761658c921a424e53",
+      "verification": "Built 14 non-English packs. A live Shiny browser expanded jSDM settings and verified all three translated variance descriptions across 15 locales, with V_beta, V_gamma and V_lambda numeric inputs unchanged and no page errors. This verifies only these three prior-variance descriptions."
+    },
+    {
+      "id": "jsdm-inverse-gamma-priors-01",
+      "scope": "jSDM inverse-Gamma shape/rate guidance for random site-effect and Gaussian residual variances.",
+      "catalog": "i18n/reviewed-jsdm-inverse-gamma-priors-01.psv",
+      "catalogSha256": "10ea18521b1dd454ba947b67b2c381ca6487bc1338cee5811c0781c14d4a2cb4",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/jsdm-inverse-gamma-priors-01.json",
+      "evidenceSha256": "1f75ce30f0fb3d6cd4f90293e9ba57c52d51cadccd02ee79ca8245a24ec3f10c",
+      "source": "https://search.r-project.org/CRAN/refmans/jSDM/html/jSDM_gaussian.html",
+      "verification": "The official jSDM documentation distinguishes shape and rate, with Valpha parameters active for random site effects and V parameters in the Gaussian branch. The catalog validator was narrowly changed so Gamma in inverse-Gamma is translatable while parameter tokens remain protected. Built 14 non-English packs; a live Shiny browser verified all four descriptions in 15 locales, four input values unchanged and no page errors. This is not full jSDM acceptance."
+    },
+    {
+      "id": "boral-jags-filename-01",
+      "scope": "Correct boral model.name help: adapter strips directory components and writes generated JAGS script beneath jags/ during fitting.",
+      "catalog": "i18n/reviewed-boral-jags-filename-01.psv",
+      "catalogSha256": "2cb07de84c3e37566390e021abe8202901dac761a08dbb344458d55ac745ee08",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/boral-jags-filename-01.json",
+      "evidenceSha256": "955237eafbd7e199d2f2d9ef4db6b478daad017b2a85f14b3b7b79332217bdc2",
+      "verification": "R/boral_adapter.R uses basename(model.name) and prefixes jags/ before fitting. Corrected the misleading English source help, built 14 non-English packs and parsed app.R. A fresh Shiny instance displayed the corrected text in all 15 locales; model.name input remained unchanged and no page errors occurred. No statistical code changed."
+    },
+    {
+      "id": "spocc-openmp-guidance-01",
+      "scope": "spOccupancy n.omp.threads explanation and Windows compatibility recommendation, distinct from MCMC chain count.",
+      "catalog": "i18n/reviewed-spocc-openmp-guidance-01.psv",
+      "catalogSha256": "0f2c0b0f90cb469045e338b925f1e964b444ce4ec1753fefd5349c8209ad567d",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/spocc-openmp-guidance-01.json",
+      "evidenceSha256": "941a4f4d54bde2c555d03eb5f86da5d541a1472a1b6ce392b73fc4ccd7d95a19",
+      "verification": "Built all 14 non-English packs. A live Shiny browser expanded spOccupancy settings and verified the OpenMP help in all 15 locales, with n.omp.threads unchanged and no page errors. This is one setting, not full spOccupancy acceptance."
+    },
+    {
+      "id": "gjam-one-sided-formula-01",
+      "scope": "GJAM one-sided formula guidance: response data in ydata and literal right-hand formula syntax.",
+      "catalog": "i18n/reviewed-gjam-one-sided-formula-01.psv",
+      "catalogSha256": "dde9a5f4501fe3760061cc79392f4c450251c4d20711e411a93d5f2085a57bb8",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/gjam-one-sided-formula-01.json",
+      "evidenceSha256": "1016977173598bb8e974b57d4e9943960f6ba9cca9179ebce79e54236022c280",
+      "source": "https://search.r-project.org/CRAN/refmans/gjam/help/gjamSimData.html",
+      "verification": "Official GJAM documentation confirms a one-sided formula and separate xdata/ydata. Built 14 non-English packs; a live Shiny browser verified the full explanation in 15 locales with gjam_formula unchanged and no page errors. This is one input, not full GJAM acceptance."
+    },
+    {
+      "id": "jsdm-constrained-chains-01",
+      "scope": "Correct outdated constrained-probit preliminary chains help to describe implemented jSDM MCMC nchains and reference-species selection.",
+      "catalog": "i18n/reviewed-jsdm-constrained-chains-01.psv",
+      "catalogSha256": "8eb5bf1690e596406a4bce05a0c4b49b5a3e0b8121b75664ec1a065f07e9bdce",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/jsdm-constrained-chains-01.json",
+      "evidenceSha256": "bf81c5d9e8dcd134bbec1c3726a2801e7b9d861c66586fe96bcb8dd7b823eef9",
+      "source": "https://rdrr.io/cran/jSDM/man/jSDM_binomial_probit_sp_constrained.html",
+      "verification": "The official jSDM function uses nchains for MCMC and a preliminary loading convergence assessment to select reference species before fitting the constrained model; the app adapter passes this control to common$nchains. Corrected outdated English help, built all non-English packs and verified its rendering in 15 live locales with the control value unchanged. Earlier one-axis fit evidence exists separately; this batch does not validate all species/axis dimensions."
+    },
+    {
+      "id": "sjsdm-boundary-fit-01",
+      "scope": "Translate sjSDM residual-association interpretation and backend-fit toggle guidance in 15 languages while preserving sjSDM, Hmsc and Omega identifiers.",
+      "catalog": "i18n/reviewed-sjsdm-boundary-fit-01.psv",
+      "catalogSha256": "e0bcaaec43ed68fff24dbec1c0327adcaf1ad11c8ddcd11e0168618893fb165e",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/sjsdm-boundary-fit-01.json",
+      "evidenceSha256": "6edceb6c35db109061a716c6f37a9be155265b141e90cd9d82c80eecf0d29430",
+      "verification": "Live s-jSDM Workflow showed both translated explanations in all 15 locales and retained the sjsdm_real_fit value. Fit-in-progress, fitted and failure states remain pending."
+    },
+    {
+      "id": "gjam-response-type-warning-01",
+      "scope": "Translate the GJAM response-type fit warning in 15 interface languages while preserving PA, CON, CA, DA, FC, CC, OC and CAT codes.",
+      "catalog": "i18n/reviewed-gjam-response-type-warning-01.psv",
+      "catalogSha256": "11cf37a4b28b45702206d62937c43c9b45650376f79e04f01e152d2f2c4a4a38",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/gjam-response-type-warning-01.json",
+      "evidenceSha256": "687fea7835eacf305cd61ebdb49c27f4b4baec5b5827ea662fbd8802fb2e123c",
+      "source": "https://cran.r-project.org/web/packages/gjam/vignettes/gjamVignette.html",
+      "verification": "Live GJAM Workflow showed the warning in all 15 locales and preserved gjam_type_single. The catalog builder now rejects translations missing any of the eight response type codes. Other GJAM states remain pending."
+    },
+    {
+      "id": "project-capability-boundaries-01",
+      "scope": "Translate and exercise Project mixed-response boral likelihood, sjSDM regularization versus posterior inclusion, and inverse-prediction input-source explanations in all 15 interface languages.",
+      "catalog": "i18n/reviewed-project-capability-boundaries-01.psv",
+      "catalogSha256": "f13fb8be4b1c97fb27a2626943ed26faa51c91112622d694283928adf708982c",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/project-capability-boundaries-01.json",
+      "evidenceSha256": "5fe8a1cf335486641b13e0e07c971ebc0c92ef0d8a1a8b225b47660b54eba802",
+      "testSha256": "a6bdfe6d07526268757c6a24cc7fd044a5a1bc1c9a29c7920b19caf92b7a828d",
+      "builderSha256": "2dda157494ec2f7456184b0a6871b6730161c526e2bd85e1aa119459a139b118",
+      "source": "https://search.r-project.org/CRAN/refmans/sjSDM/html/linear.html",
+      "verification": "Three distinct live Project recommendation states were triggered and checked in all 15 locales; raw question and structure values remained unchanged. Package/product names boral and Studio are protected by the catalog builder. Other recommendation states remain pending."
+    },
+    {
+      "id": "project-zero-model-guidance-01",
+      "scope": "Translate and exercise Project zero-heavy binary/count/continuous response branches, distinguishing zeros from zero inflation and extra mass at zero.",
+      "catalog": "i18n/reviewed-project-zero-model-guidance-01.psv",
+      "catalogSha256": "3fad6e9fece14d874f251f01c72e8ac48adf58d0e99569acace1f65388769d00",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/project-zero-model-guidance-01.json",
+      "evidenceSha256": "46584e3e19cb49f233e9e9bc144c8e7a61114abe7590bd6259ad9156ffadf10e",
+      "testSha256": "8189804ffcd3e1fcffb21ed75c278bf11ae0a9a4e259c26adf028f8da1f50cb6",
+      "verification": "Three live Project states (binary, count and continuous) displayed their specific guidance in 15 locales. The raw question and response-family values remained stable. Other recommendation branches remain pending."
+    },
+    {
+      "id": "project-design-warnings-01",
+      "scope": "Translate and exercise Project BACI design, excess-zero, and joint-composition warnings in all 15 interface languages.",
+      "catalog": "i18n/reviewed-project-design-warnings-01.psv",
+      "catalogSha256": "56fd08de6534816090734ff68b446c0fd0376dc07c56a38db1e7a21e01ef812c",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/project-design-warnings-01.json",
+      "evidenceSha256": "5aabd1c1112b2a8ab160de74f4ebc1ef953ba17bdbaccf479a83eab760ca1c41",
+      "testSha256": "2086fbe8e010ebbce96894290396875f5e6832ee92d6fdf6fd0ace3537a7f8b6",
+      "verification": "Three distinct Project recommendation states were triggered in the live app and their exact warning text was checked in all 15 locales; selected research question remained stable. Other recommendation branches remain pending."
+    },
+    {
+      "id": "project-detection-history-warning-01",
+      "scope": "Translate the Project recommendation warning that occupancy/detection inference requires genuinely repeated detection/non-detection surveys, not one site-level 0/1 record.",
+      "catalog": "i18n/reviewed-project-detection-history-warning-01.psv",
+      "catalogSha256": "b194ad09f5d3eeaf3ed10a8436600edf2703b69c3ccdcb3882167ad7f33e83b3",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/project-detection-history-warning-01.json",
+      "evidenceSha256": "a0ee3ef2621ed909b4b52de41ebcbcbf7208ece6dd1ae6c879ac4f974777f0fb",
+      "testSha256": "dfdb11dd1d26e6e4334c078602326eeebac8b5f735c6e2d63fc82f5217fac445",
+      "verification": "Live Project recommendation condition was triggered with the detection question and single-response structure, then the exact warning was checked in all 15 locales. Both raw selections remained stable. Other recommendation branches remain pending."
+    },
+    {
+      "id": "boral-row-effect-01",
+      "scope": "Translate boral row.eff guidance across 15 locales using the package's fixed-versus-random row-effect meaning; retain fixed, random, and X identifiers.",
+      "catalog": "i18n/reviewed-boral-row-effect-01.psv",
+      "catalogSha256": "d5e840b7908277de7b4c1f6f283ce8253f51a7325595f950020becafb297535a",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/boral-row-effect-01.json",
+      "evidenceSha256": "daa00ece3af71c5d622536710c08d1f36d2f45d87307fb971f4ada1d4c4e7b10",
+      "source": "https://search.r-project.org/CRAN/refmans/boral/html/boral.html",
+      "verification": "Live boral Workflow displayed the exact translated guidance in 15 locales and preserved the row.eff selection. Alternate fitted row-effect model combinations remain pending."
+    },
+    {
+      "id": "jsdm-correlation-coverage-01",
+      "scope": "Translate jSDM residual/environmental correlation interval posterior probability guidance across 15 locales without changing the 0.95 default.",
+      "catalog": "i18n/reviewed-jsdm-correlation-coverage-01.psv",
+      "catalogSha256": "524b257cd5dd3e0552dbf848f043fa57cd3da2a486a971ae30c2f08fc9845e4a",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/jsdm-correlation-coverage-01.json",
+      "evidenceSha256": "35370858c8758b15cd4d846657465b87c2b9e417c0994e539a4a62c19a36e37e",
+      "verification": "Live jSDM Workflow showed the exact translated explanation in 15 locales and retained jsdm_cor_prob across language redraws. Other correlation options and output states remain pending."
+    },
+    {
+      "id": "jsdm-site-residual-variance-01",
+      "scope": "Translate jSDM V_alpha and V_start variance guidance in 15 locales, distinguishing site-effect prior/starting variance from Gaussian residual variance.",
+      "catalog": "i18n/reviewed-jsdm-site-residual-variance-01.psv",
+      "catalogSha256": "a67dab5f625283a0685d8ef25469d7d284ffaeff2d0b7c2480446bedb29f925e",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/jsdm-site-residual-variance-01.json",
+      "evidenceSha256": "072d33554740750055731229b2cd155005f2c3810ad2ae4fd951c4d89137025d",
+      "verification": "Live jSDM Workflow displayed both translated descriptions in 15 locales and retained V_alpha and V_start input values across language redraws. Other initializer parameters and fitted states remain pending."
+    },
+    {
+      "id": "gjam-censor-columns-01",
+      "scope": "Translate GJAM censored-observation column guidance across 15 locales while preserving Y and censor.csv identifiers.",
+      "catalog": "i18n/reviewed-gjam-censor-columns-01.psv",
+      "catalogSha256": "78bb728ad0b7cd2b7d1ef617abe8ad290222303194f634a8bfcd62983a5d309e",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/gjam-censor-columns-01.json",
+      "evidenceSha256": "ea57897030d887ab7e5a9b7c0d5b2e2704d39efa630eeaba5a681a4069eb3bf7",
+      "verification": "Live GJAM Workflow rendered the exact guidance in all 15 locales. Censor values, intervals and fitted paths are not covered."
+    },
+    {
+      "id": "hmschpc-cpu-warning-01",
+      "scope": "Translate the Hmsc-HPC quick CPU sampler warning into all 15 interface languages, distinguishing software-test settings from publication analysis.",
+      "catalog": "i18n/reviewed-hmschpc-cpu-warning-01.psv",
+      "catalogSha256": "c4d5bb2373883ca5dae78de382009a88c681a2e651c68fdfa14c2c27e58705dc",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/hmschpc-cpu-warning-01.json",
+      "evidenceSha256": "cea59fc02af36cb7ac7c9b216f43c5a32808f6f5ee004b5dc8aa807b6556bdb1",
+      "verification": "Live Hmsc-HPC Workflow showed the exact warning translation in 15 locales. Other CPU settings, model choices, and fitted states are not covered by this batch."
+    },
+    {
+      "id": "benchmark-empirical-scope-01",
+      "scope": "Translate the observed-data Universal Benchmark scope guidance across all 15 interface languages; keep 0/1 and model identifiers unchanged.",
+      "catalog": "i18n/reviewed-benchmark-empirical-scope-01.psv",
+      "catalogSha256": "cd329ece3ee9d0144c7830746abb3de2bce1e8431d29c0cf61e1071215c734b7",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-empirical-scope-01.json",
+      "evidenceSha256": "6256457566898e3a0693db37b1a23feb480e1d53451cc40f500d11aaf9f9957a",
+      "verification": "Live Universal Benchmark page displayed the exact translated guidance in each of 15 locales after expanding conditional sections. Scope is this sentence only; other benchmark branches remain pending."
+    },
+    {
+      "id": "benchmark-filter-state-01",
+      "scope": "Retain the benchmark prediction-scale selection across language redraws by raw category code and position the translated dropdown inside the viewport.",
+      "evidence": "JSDMStudio_0.4.8_Localization_20261201/FullLanguageQA/benchmark-filter-state-01.json",
+      "evidenceSha256": "94be520aa495ebf8d10cfaf24f72249f7827bbfbbbcbe6dd2ed5c4ef8f0c5b68",
+      "verification": "Used actual synthetic predictions from Hmsc, GJAM, and spOccupancy. Selected latent occupancy probability in English, switched through all non-English locales and back, and matched both the translated selection and every visible filtered row. Measured the open 390 CSS px menus (including Arabic RTL) with no clipped options or page overflow. Confirmed a second real run discarded the previous filter and that original CSV and ZIP hashes were unchanged. Persistence of free-text search, sort, pagination and other controls is not claimed."
+    }
+  ],
+  "release": {
+    "ready": false,
+    "reason": "Known untranslated prose elsewhere; incomplete semantic review, conditional branch, live-state and platform coverage."
+  }
+}

@@ -1,0 +1,62 @@
+# Inno Setup 6.5 wizard messages absent from the five pinned translations.
+# keys separated by commas | Hindi | Bengali | optional Vietnamese | optional Simplified Chinese | optional Indonesian
+PrivilegesRequiredOverrideTitle|स्थापना का मोड चुनें|ইনস্টলেশনের ধরন নির্বাচন করুন
+PrivilegesRequiredOverrideInstruction|स्थापना का मोड चुनें|ইনস্টলেশনের ধরন নির্বাচন করুন
+PrivilegesRequiredOverrideText1|%1 को सभी उपयोगकर्ताओं के लिए (प्रशासकीय अधिकार आवश्यक) या केवल अपने लिए स्थापित कर सकते हैं।|%1 সব ব্যবহারকারীর জন্য (প্রশাসকের অনুমতি প্রয়োজন) অথবা শুধু নিজের জন্য ইনস্টল করতে পারেন।
+PrivilegesRequiredOverrideText2|%1 को केवल अपने लिए या सभी उपयोगकर्ताओं के लिए (प्रशासकीय अधिकार आवश्यक) स्थापित कर सकते हैं।|%1 শুধু নিজের জন্য অথবা সব ব্যবহারকারীর জন্য (প্রশাসকের অনুমতি প্রয়োজন) ইনস্টল করতে পারেন।
+PrivilegesRequiredOverrideAllUsers|सभी उपयोगकर्ताओं के लिए स्थापित करें|সব ব্যবহারকারীর জন্য ইনস্টল করুন
+PrivilegesRequiredOverrideAllUsersRecommended|सभी उपयोगकर्ताओं के लिए स्थापित करें (अनुशंसित)|সব ব্যবহারকারীর জন্য ইনস্টল করুন (প্রস্তাবিত)
+PrivilegesRequiredOverrideCurrentUser|केवल मेरे लिए स्थापित करें|শুধু আমার জন্য ইনস্টল করুন
+PrivilegesRequiredOverrideCurrentUserRecommended|केवल मेरे लिए स्थापित करें (अनुशंसित)|শুধু আমার জন্য ইনস্টল করুন (প্রস্তাবিত)
+DiskSpaceGBLabel|डिस्क पर कम से कम [gb] GB खाली स्थान आवश्यक है।|ডিস্কে অন্তত [gb] GB খালি জায়গা প্রয়োজন।
+ComponentsDiskSpaceGBLabel|वर्तमान चयन के लिए डिस्क पर कम से कम [gb] GB स्थान आवश्यक है।|বর্তমান নির্বাচনের জন্য ডিস্কে অন্তত [gb] GB জায়গা প্রয়োজন।
+DownloadingLabel2,StatusDownloadFiles|फ़ाइलें डाउनलोड हो रही हैं...|ফাইল ডাউনলোড হচ্ছে...|Đang tải xuống các tệp...|正在下载文件…|Mengunduh berkas...
+ButtonStopDownload|डाउनलोड रोकें|ডাউনলোড বন্ধ করুন
+StopDownload|क्या आप डाउनलोड रोकना चाहते हैं?|আপনি কি ডাউনলোড বন্ধ করতে চান?
+ErrorDownloadAborted|डाउनलोड रोक दिया गया|ডাউনলোড বন্ধ করা হয়েছে
+ErrorDownloadFailed|डाउनलोड विफल: %1 %2|ডাউনলোড ব্যর্থ: %1 %2
+ErrorDownloadSizeFailed|आकार प्राप्त नहीं हुआ: %1 %2|আকার নির্ণয় করা যায়নি: %1 %2
+ErrorProgress|अमान्य प्रगति: %2 में से %1|অবৈধ অগ্রগতি: %2-এর মধ্যে %1
+ErrorFileSize|फ़ाइल का आकार अमान्य है: अपेक्षित %1, मिला %2|ফাইলের আকার ভুল: প্রত্যাশিত %1, পাওয়া গেছে %2
+ExtractingLabel|फ़ाइलें निकाली जा रही हैं...|ফাইল নিষ্কাশন করা হচ্ছে...|Đang giải nén các tệp...|正在解压文件…|Mengekstrak berkas...
+ButtonStopExtraction|फ़ाइलें निकालना रोकें|ফাইল নিষ্কাশন বন্ধ করুন|Dừng giải nén
+StopExtraction|क्या आप फ़ाइलें निकालना रोकना चाहते हैं?|আপনি কি ফাইল নিষ্কাশন বন্ধ করতে চান?|Bạn có chắc muốn dừng giải nén không?
+ErrorExtractionAborted|फ़ाइलें निकालना रोक दिया गया|ফাইল নিষ্কাশন বন্ধ করা হয়েছে|Đã dừng giải nén
+ErrorExtractionFailed|फ़ाइलें निकालना विफल: %1|ফাইল নিষ্কাশন ব্যর্থ: %1|Không giải nén được: %1
+ArchiveIncorrectPassword|पासवर्ड ग़लत है|পাসওয়ার্ড ভুল|Mật khẩu không đúng|密码不正确|Kata sandi salah
+ArchiveIsCorrupted|संग्रह फ़ाइल क्षतिग्रस्त है|আর্কাইভ ফাইলটি ক্ষতিগ্রস্ত|Tệp nén bị hỏng|压缩文件已损坏|Arsip rusak
+ArchiveUnsupportedFormat|यह संग्रह प्रारूप समर्थित नहीं है|আর্কাইভের এই বিন্যাস সমর্থিত নয়|Định dạng tệp nén không được hỗ trợ|不支持此压缩格式|Format arsip tidak didukung
+PrepareToInstallNeedsRestart|स्थापना के लिए कंप्यूटर पुनः आरंभ करना आवश्यक है। पुनः आरंभ करने के बाद [name] की स्थापना पूरी करने के लिए इंस्टॉलर फिर चलाएँ।%n%nक्या अभी पुनः आरंभ करें?|ইনস্টলেশনের জন্য কম্পিউটার পুনরায় চালু করতে হবে। এরপর [name] ইনস্টল শেষ করতে ইনস্টলার আবার চালান।%n%nএখনই পুনরায় চালু করবেন?
+AbortRetryIgnoreSelectAction,FileExistsSelectAction,ExistingFileNewerSelectAction|कार्रवाई चुनें|করণীয় নির্বাচন করুন
+RetryCancelSelectAction|कार्रवाई चुनें|করণীয় নির্বাচন করুন|Chọn thao tác|选择操作|Pilih tindakan
+AbortRetryIgnoreRetry|फिर प्रयास करें|আবার চেষ্টা করুন
+RetryCancelRetry|फिर प्रयास करें|আবার চেষ্টা করুন|Thử lại|重试|Coba lagi
+AbortRetryIgnoreIgnore|त्रुटि अनदेखी करके जारी रखें|ত্রুটি উপেক্ষা করে চালিয়ে যান
+AbortRetryIgnoreCancel|स्थापना रद्द करें|ইনস্টলেশন বাতিল করুন
+RetryCancelCancel|रद्द करें|বাতিল করুন|Hủy|取消|Batal
+FileAbortRetryIgnoreSkipNotRecommended|यह फ़ाइल छोड़ें (अनुशंसित नहीं)|এই ফাইলটি এড়িয়ে যান (প্রস্তাবিত নয়)
+FileAbortRetryIgnoreIgnoreNotRecommended|त्रुटि अनदेखी करके जारी रखें (अनुशंसित नहीं)|ত্রুটি উপেক্ষা করে চালিয়ে যান (প্রস্তাবিত নয়)
+SourceVerificationFailed|स्रोत फ़ाइल का सत्यापन विफल: %1|উৎস ফাইল যাচাই ব্যর্থ: %1|Không xác minh được tệp nguồn: %1|源文件校验失败：%1|Verifikasi berkas sumber gagal: %1
+VerificationSignatureDoesntExist|हस्ताक्षर फ़ाइल "%1" मौजूद नहीं है|স্বাক্ষর ফাইল "%1" নেই|Không tìm thấy tệp chữ ký "%1"|签名文件“%1”不存在|Berkas tanda tangan "%1" tidak ada
+VerificationSignatureInvalid|हस्ताक्षर फ़ाइल "%1" अमान्य है|স্বাক্ষর ফাইল "%1" বৈধ নয়|Tệp chữ ký "%1" không hợp lệ|签名文件“%1”无效|Berkas tanda tangan "%1" tidak valid
+VerificationKeyNotFound|हस्ताक्षर फ़ाइल "%1" में अज्ञात कुंजी का उपयोग हुआ है|স্বাক্ষর ফাইল "%1" অজানা কী ব্যবহার করে|Tệp chữ ký "%1" sử dụng khóa không xác định|签名文件“%1”使用了未知密钥|Berkas tanda tangan "%1" menggunakan kunci yang tidak dikenal
+VerificationFileNameIncorrect|फ़ाइल का नाम ग़लत है|ফাইলের নাম ভুল|Tên tệp không đúng|文件名不正确|Nama berkas salah
+VerificationFileTagIncorrect|फ़ाइल का टैग ग़लत है|ফাইলের ট্যাগ ভুল|Thẻ của tệp không đúng|文件标签不正确|Tag berkas salah
+VerificationFileSizeIncorrect|फ़ाइल का आकार ग़लत है|ফাইলের আকার ভুল|Kích thước tệp không đúng|文件大小不正确|Ukuran berkas salah
+VerificationFileHashIncorrect|फ़ाइल का हैश ग़लत है|ফাইলের হ্যাশ সঠিক নয়|Giá trị băm của tệp không đúng|文件哈希值不正确|Nilai hash berkas salah
+ExistingFileReadOnly2|मौजूदा फ़ाइल को बदला नहीं जा सका क्योंकि वह केवल पढ़ने के लिए चिह्नित है।|বিদ্যমান ফাইলটি কেবল পঠনযোগ্য হিসেবে চিহ্নিত থাকায় প্রতিস্থাপন করা যায়নি।
+ExistingFileReadOnlyRetry|केवल-पठन विशेषता हटाकर फिर प्रयास करें|কেবল পঠনযোগ্য বৈশিষ্ট্যটি সরিয়ে আবার চেষ্টা করুন
+ExistingFileReadOnlyKeepExisting,FileExistsKeepExisting|मौजूदा फ़ाइल रखें|বিদ্যমান ফাইল রাখুন
+FileExists2|फ़ाइल पहले से मौजूद है।|ফাইলটি ইতিমধ্যে আছে।
+FileExistsOverwriteExisting,ExistingFileNewerOverwriteExisting|मौजूदा फ़ाइल को बदलें|বিদ্যমান ফাইল প্রতিস্থাপন করুন
+FileExistsOverwriteOrKeepAll,ExistingFileNewerOverwriteOrKeepAll|आगे के टकरावों पर भी यही कार्रवाई करें|পরের দ্বন্দ্বগুলিতেও একই কাজ করুন
+ExistingFileNewer2|मौजूदा फ़ाइल उस फ़ाइल से नई है जिसे इंस्टॉलर स्थापित करने वाला है।|ইনস্টলার যে ফাইলটি ইনস্টল করতে চাইছে তার চেয়ে বিদ্যমান ফাইলটি নতুন।
+ExistingFileNewerKeepExisting|मौजूदा फ़ाइल रखें (अनुशंसित)|বিদ্যমান ফাইল রাখুন (প্রস্তাবিত)
+ErrorDownloading|फ़ाइल डाउनलोड करते समय त्रुटि हुई:|ফাইল ডাউনলোড করার সময় ত্রুটি হয়েছে:|Đã xảy ra lỗi khi tải tệp xuống:|下载文件时发生错误：|Terjadi kesalahan saat mengunduh berkas:
+ErrorExtracting|संग्रह फ़ाइल से फ़ाइलें निकालते समय त्रुटि हुई:|আর্কাইভ থেকে ফাইল নিষ্কাশনের সময় ত্রুটি হয়েছে:|Đã xảy ra lỗi khi giải nén:|解压文件时发生错误：|Terjadi kesalahan saat mengekstrak arsip:
+UninstallDisplayNameMark|%1 (%2)|%1 (%2)
+UninstallDisplayNameMarks|%1 (%2, %3)|%1 (%2, %3)
+UninstallDisplayNameMark32Bit|32-बिट|৩২-বিট
+UninstallDisplayNameMark64Bit|64-बिट|৬৪-বিট
+UninstallDisplayNameMarkAllUsers|सभी उपयोगकर्ता|সব ব্যবহারকারী
+UninstallDisplayNameMarkCurrentUser|वर्तमान उपयोगकर्ता|বর্তমান ব্যবহারকারী

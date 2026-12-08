@@ -3,20 +3,30 @@ empirical_input_names <- c(
   new_x = "newdata.csv", test_y = "test_y.csv"
 )
 
+empirical_input_error <- function(diagnostic, key = diagnostic, fields = list()) {
+  stop(errorCondition(diagnostic, class = "studio_message_error", key = key, fields = fields))
+}
+
 empirical_read_csv <- function(path, key = "site_id", optional = FALSE, unique_key = TRUE) {
   if (!file.exists(path) && optional) return(NULL)
   label <- basename(path)
-  if (!file.exists(path)) stop(label, " is required.", call. = FALSE)
-  dat <- read.csv(path, row.names = NULL, check.names = FALSE, colClasses = "character",
-                  fileEncoding = "UTF-8-BOM", na.strings = c("", "NA"))
+  if (!file.exists(path)) empirical_input_error(paste0(label, " is required."), "{file} is required.", list(file = label))
+  dat <- tryCatch(read.csv(path, row.names = NULL, check.names = FALSE, colClasses = "character",
+                           fileEncoding = "UTF-8-BOM", na.strings = c("", "NA")),
+                  error = function(e) empirical_input_error(conditionMessage(e),
+                    "{file} could not be read as a CSV file.", list(file = label)))
   if (!nrow(dat) || any(!nzchar(names(dat))) || anyDuplicated(names(dat)) ||
       ncol(dat) < 2L || !identical(names(dat)[1], key)) {
-    stop(label, " needs a first column named ", key, " and distinct data columns.", call. = FALSE)
+    empirical_input_error(paste0(label, " needs a first column named ", key, " and distinct data columns."),
+      "Put {column} first in {file}. Include data rows and at least one data column. Column names must be nonempty and unique.",
+      list(file = label, column = key))
   }
   ids <- dat[[key]]
   if (anyNA(ids) || any(!nzchar(trimws(ids))) || any(ids != trimws(ids)) ||
       (unique_key && anyDuplicated(ids))) {
-    stop(label, " has missing, duplicate or whitespace-padded IDs.", call. = FALSE)
+    empirical_input_error(paste0(label, " has missing, duplicate or whitespace-padded IDs."),
+      if (unique_key) "{file} has missing, duplicate, or whitespace-padded {column} values."
+      else "{file} has missing or whitespace-padded {column} values.", list(file = label, column = key))
   }
   if (unique_key) rownames(dat) <- ids
   dat
@@ -24,7 +34,8 @@ empirical_read_csv <- function(path, key = "site_id", optional = FALSE, unique_k
 
 empirical_align <- function(dat, ids, columns, label) {
   if (!setequal(rownames(dat), ids) || !setequal(names(dat), columns)) {
-    stop(label, " site IDs or column names do not match its companion table.", call. = FALSE)
+    empirical_input_error(paste0(label, " site IDs or column names do not match its companion table."),
+      "The site IDs or column names in {file} do not match the corresponding data table.", list(file = label))
   }
   dat[ids, columns, drop = FALSE]
 }
@@ -32,7 +43,8 @@ empirical_align <- function(dat, ids, columns, label) {
 empirical_binary <- function(dat, label) {
   mat <- as.matrix(dat)
   if (anyNA(mat) || any(!mat %in% c("0", "1"))) {
-    stop(label, " must contain observed 0/1 records only (no missing values).", call. = FALSE)
+    empirical_input_error(paste0(label, " must contain observed 0/1 records only (no missing values)."),
+      "Use only observed 0/1 values in {file}; missing values are not allowed.", list(file = label))
   }
   storage.mode(mat) <- "integer"
   mat
@@ -46,7 +58,8 @@ empirical_design <- function(x, new_x) {
     v <- x[[nm]]
     vn <- if (is.null(new_x)) NULL else new_x[[nm]]
     if (anyNA(v) || anyNA(vn) || any(!nzchar(trimws(c(v, vn))))) {
-      stop("Missing covariate values in '", nm, "'.", call. = FALSE)
+      empirical_input_error(paste0("Missing covariate values in '", nm, "'."),
+        "Missing values in covariate {column}.", list(column = nm))
     }
     numeric_v <- suppressWarnings(as.numeric(v))
     if (all(!is.na(numeric_v))) {
@@ -54,7 +67,8 @@ empirical_design <- function(x, new_x) {
       center <- mean(numeric_v)
       scale <- stats::sd(numeric_v)
       if (!is.finite(center) || !is.finite(scale) || scale <= 0 || any(!is.finite(numeric_new))) {
-        stop("Covariate '", nm, "' needs finite numeric values and nonzero training variance.", call. = FALSE)
+        empirical_input_error(paste0("Covariate '", nm, "' needs finite numeric values and nonzero training variance."),
+          "Covariate {column} needs finite numeric values and nonzero variance in the training data.", list(column = nm))
       }
       a <- c(a, list((numeric_v - center) / scale))
       b <- c(b, list((numeric_new - center) / scale))
@@ -63,7 +77,9 @@ empirical_design <- function(x, new_x) {
     } else {
       levels <- sort(unique(v), method = "radix")
       if (length(levels) < 2L || any(!vn %in% levels)) {
-        stop("Factor '", nm, "' needs at least two training levels; newdata cannot introduce levels.", call. = FALSE)
+        empirical_input_error(paste0("Factor '", nm, "' needs at least two training levels; newdata cannot introduce levels."),
+          "Factor {column} needs at least two levels in the training data. newdata.csv cannot introduce new levels.",
+          list(column = nm))
       }
       for (level in levels[-1]) {
         a <- c(a, list(as.integer(v == level)))
@@ -77,7 +93,7 @@ empirical_design <- function(x, new_x) {
   map$engine_column <- sprintf("x%03d", seq_len(nrow(map)))
   X <- as.data.frame(setNames(a, map$engine_column))
   if (nrow(X) <= ncol(X) + 1L || qr(cbind(1, X))$rank < ncol(X) + 1L) {
-    stop("Predictors are collinear or too numerous for the training sites. Remove redundant columns.", call. = FALSE)
+    empirical_input_error("Predictors are collinear or too numerous for the training sites. Remove redundant columns.")
   }
   rownames(X) <- rownames(x)
   Xnew <- if (!is.null(new_x)) as.data.frame(setNames(b, map$engine_column), row.names = rownames(new_x))
@@ -93,18 +109,18 @@ load_empirical_benchmark <- function(dir) {
   species <- names(y)[-1]
   y <- empirical_binary(y[-1], "Y.csv")
   if (nrow(y) < 10L || ncol(y) < 2L || any(colSums(y) == 0 | colSums(y) == nrow(y))) {
-    stop("Use at least 10 training sites and 2 species, with both outcomes observed for every species.", call. = FALSE)
+    empirical_input_error("Use at least 10 training sites and 2 species, with both outcomes observed for every species.")
   }
   x <- empirical_align(x[-1], ids, names(x)[-1], "XData.csv")
   new_x <- empirical_read_csv(files[["new_x"]], optional = TRUE)
   test_y <- empirical_read_csv(files[["test_y"]], optional = TRUE)
   new_ids <- rownames(new_x)
   if (!is.null(new_x)) {
-    if (any(new_ids %in% ids)) stop("newdata.csv must contain site IDs absent from the training data.", call. = FALSE)
+    if (any(new_ids %in% ids)) empirical_input_error("newdata.csv must contain site IDs absent from the training data.")
     new_x <- empirical_align(new_x[-1], new_ids, names(x), "newdata.csv")
   }
   if (!is.null(test_y)) {
-    if (is.null(new_x)) stop("test_y.csv requires newdata.csv.", call. = FALSE)
+    if (is.null(new_x)) empirical_input_error("test_y.csv requires newdata.csv.")
     test_y <- empirical_binary(empirical_align(test_y[-1], new_ids, species, "test_y.csv"), "test_y.csv")
   }
   design <- empirical_design(x, new_x)
@@ -119,15 +135,15 @@ load_empirical_benchmark <- function(dir) {
         !setequal(names(visits)[-(1:2)], species) || !setequal(visits$site_id, ids) ||
         anyNA(visits$visit_id) || any(!nzchar(trimws(visits$visit_id))) ||
         anyDuplicated(visits[c("site_id", "visit_id")])) {
-      stop("visits.csv requires site_id, visit_id, and the same species as Y.csv; use unique site/visit pairs.", call. = FALSE)
+      empirical_input_error("visits.csv requires site_id, visit_id, and the same species as Y.csv; use unique site/visit pairs.")
     }
     visit_y <- empirical_binary(visits[species], "visits.csv")
     groups <- split(seq_len(nrow(visits)), factor(visits$site_id, levels = ids))
     visit_count <- lengths(groups)
-    if (min(visit_count) < 2L) stop("visits.csv must contain at least two actual surveys per training site.", call. = FALSE)
+    if (min(visit_count) < 2L) empirical_input_error("visits.csv must contain at least two actual surveys per training site.")
     pooled <- t(vapply(groups, function(i) as.integer(colSums(visit_y[i, , drop = FALSE]) > 0L),
       integer(length(species))))
-    if (any(pooled != y)) stop("Y.csv must equal whether each species was detected in any recorded visit.", call. = FALSE)
+    if (any(pooled != y)) empirical_input_error("Y.csv must equal whether each species was detected in any recorded visit.")
     reps <- seq_len(max(visit_count))
     det_names <- as.vector(outer(species_key, paste0("_rep", reps), paste0))
     det <- matrix(NA_integer_, length(ids), length(det_names), dimnames = list(site_key, det_names))
@@ -384,8 +400,10 @@ empirical_collect <- function(master, dat, statuses) {
   write_table(assoc, file.path(out, "associations_all_models_long.csv"), data.frame(engine = character()))
   write_table(predictions, file.path(out, "predictions_all_models_long.csv"), data.frame(engine = character()))
   write_table(detection, file.path(out, "detection_effects.csv"), data.frame(engine = character()))
-  write.csv(do.call(rbind, metrics), file.path(compare, "universal_benchmark_comparison.csv"), row.names = FALSE)
-  write.csv(do.call(rbind, availability), file.path(out, "engine_status_matrix.csv"), row.names = FALSE)
+  comparison_metrics <- do.call(rbind, metrics)
+  engine_status <- do.call(rbind, availability)
+  write.csv(comparison_metrics, file.path(compare, "universal_benchmark_comparison.csv"), row.names = FALSE)
+  write.csv(engine_status, file.path(out, "engine_status_matrix.csv"), row.names = FALSE)
   rules <- data.frame(
     output = c("Environmental effects", "Predictions", "Occupancy", "Associations", "Runtime"),
     comparison_rule = c(
@@ -395,6 +413,7 @@ empirical_collect <- function(master, dat, statuses) {
       "Species-association definitions differ across engines. No common residual-association ranking or recovery metric.",
       "Descriptive wall time for the recorded engine configurations and machine."))
   write.csv(rules, file.path(compare, "comparability_rules.csv"), row.names = FALSE)
+  invisible(list(status = engine_status, prediction = comparison_metrics, rules = rules))
 }
 
 run_empirical_benchmark <- function(args) {
@@ -423,15 +442,6 @@ run_empirical_benchmark <- function(args) {
     scope = "Nonspatial environmental baseline. No simulated truth or synthetic visits."),
     file.path(config, "universal_benchmark_config.yml"))
   writeLines(c(
-    "Empirical binary-incidence comparison", "",
-    "Original observations: 01_benchmark_inputs. The maps and fit settings are in 09_configs.",
-    "Complete per-engine artifacts and runnable engine scripts: 03_engine_outputs.",
-    "These runs do not estimate truth recovery. Interpret native diagnostics before ecological inference.",
-    "spOccupancy is not applicable without repeated observed visits; occupancy is not observed incidence.",
-    "Baseline: common site predictors, no phylogenetic, trait or spatial terms. Use the individual workflows for those terms.",
-    "Projection notes preserve engine-specific prediction scope. Empirical Brier/AUC require disjoint observed test sites."
-  ), file.path(master, "07_reports", "README.txt"))
-  writeLines(c(
     "# Run from the root of the extracted master ZIP with R and the engine dependencies installed.",
     "studio <- Sys.getenv('JSDM_STUDIO_DIR')",
     "stopifnot(nzchar(studio), file.exists(file.path(studio, 'app.R')), dir.exists('01_benchmark_inputs'))",
@@ -449,7 +459,8 @@ run_empirical_benchmark <- function(args) {
   statuses <- do.call(rbind, lapply(engines, run_engine, master_dir = master, dat = dat,
                                   app_env = app_env, log_fun = log, args = fits))
   write.csv(statuses, file.path(master, "07_reports", "engine_workflow_status.csv"), row.names = FALSE)
-  empirical_collect(master, dat, statuses)
+  tables <- empirical_collect(master, dat, statuses)
+  studio_write_observed_results(file.path(master, "07_reports"), app_dir, tables)
   archive <- make_zip_file(master, file.path(root, "JSDMStudio_Empirical_Benchmark.zip"))
   cat("MASTER_DIR=", normalizePath(master, winslash = "/"), "\n", sep = "")
   cat("MASTER_ZIP=", archive, "\n", sep = "")

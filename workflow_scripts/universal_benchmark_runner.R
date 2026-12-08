@@ -100,6 +100,11 @@ if (!file.exists(file.path(app_dir, "app.R"))) {
 }
 setwd(app_dir)
 source(file.path(app_dir, "R", "empirical_benchmark.R"), local = TRUE)
+source(file.path(app_dir, "R", "benchmark_input_contract.R"), local = TRUE)
+source(file.path(app_dir, "R", "studio_preferences.R"), local = TRUE, encoding = "UTF-8")
+source(file.path(app_dir, "R", "studio_localization.R"), local = TRUE, encoding = "UTF-8")
+source(file.path(app_dir, "R", "studio_benchmark_methods.R"), local = TRUE)
+source(file.path(app_dir, "R", "studio_benchmark_reports.R"), local = TRUE)
 
 safe_require <- function(pkg) requireNamespace(pkg, quietly = TRUE)
 
@@ -587,21 +592,6 @@ generate_benchmark_data <- function(target_dir = file.path(app_dir, "examples", 
        newdata = newdata, newcoords = newcoords, det = det, occ_covs = occ_covs, det_cov = det_cov,
        rowids = rowids, ranefids = ranefids, distmat = distmat, offset = offset, trial = trial,
        truth_effects = true_eff, truth_predictions = pred_truth, truth_associations = true_assoc)
-}
-
-benchmark_required_files <- function() {
-  c("Y_occurrence.csv", "Y_count.csv", "Y_normal.csv", "XData.csv", "traits.csv",
-    "studyDesign.csv", "coordinates.csv", "phylogeny.nwk", "taxonomy.csv",
-    "newdata.csv", "newcoords.csv", "folds.csv", "trial.size.csv", "offset.csv",
-    "row.ids.csv", "ranef.ids.csv", "distmat.csv", "spOccupancy_y_detection.csv",
-    "occ.covs.csv", "det.covs.csv", file.path("truth", "latent_occurrence.csv"),
-    file.path("truth", "occurrence_probability.csv"),
-    file.path("truth", "true_environment_effects.csv"),
-    file.path("truth", "true_species_associations.csv"),
-    file.path("truth", "true_predictions.csv"),
-    file.path("truth", "derived_phylogeny_correlation_reference.csv"),
-    file.path("truth", "data_generation_config.yml"),
-    file.path("truth", "data_generation_script.R"))
 }
 
 validate_benchmark_data_dir <- function(dir, allow_generate = FALSE) {
@@ -1703,59 +1693,12 @@ collect_master_results <- function(master_dir, engines, dat, statuses) {
   compare_summary <- merge(statuses, pred_metrics, by = "engine", all.x = TRUE)
   compare_summary <- merge(compare_summary, direction_summary, by = "engine", all.x = TRUE)
   write.csv(compare_summary, file.path(out6, "compare_models_summary.csv"), row.names = FALSE)
-  html_table <- function(x) paste(capture.output(print(utils::head(x, 20))), collapse = "\n")
-  compare_html <- c("<!doctype html><html><head><meta charset='utf-8'><title>Universal Benchmark Compare</title></head><body>",
-                    "<h1>JSDM Studio universal benchmark comparison</h1>",
-                    paste0("<p>Generating structure: ", generating_structure,
-                           ". These are Studio structural simulations, not native draws from each fitted package.</p>"),
-                    "<h2>Status matrix</h2><pre>", html_table(statuses), "</pre>",
-                    "<h2>Prediction metrics</h2><pre>", html_table(pred_metrics), "</pre>",
-                    "<h2>Effect direction agreement</h2><pre>", html_table(direction_summary), "</pre>",
-                    "<p>Raw association parameters are reported with notes and should not be treated as identical across engines.</p>",
-                    "</body></html>")
-  writeLines(compare_html, file.path(out6, "compare_models_report.html"), useBytes = TRUE)
+  studio_write_simulation_reports(out6, out7, app_dir, generating_structure, statuses,
+    pred_metrics, direction_summary, comparable)
 
-  methods <- c(
-    "# Universal Benchmark Methods",
-    "",
-    paste0("Generating structure: ", generating_structure, ". This is a JSDM Studio structural simulator, not the native simulate function of any included package."),
-    "The probit_latent option uses a correlated Gaussian latent term and Bernoulli observations with a probit inverse link. The logit_occupancy_detection option uses the same explicit linear predictor with a logistic occupancy inverse link and a separate logistic replicated-detection process.",
-    "The current truth_vs_predictions.csv table evaluates training-site probability recovery. Newdata prediction files are exported separately; they are not an independently simulated test set in this design.",
-    "The benchmark distinguishes link/observation-process-aligned templates from cross-structure fits in 04_unified_standard_results/generating_structure_alignment.csv. Alignment is partial, not a claim that the full package generative model is recovered.",
-    "JSDM Studio derives engine-specific input files with matched site, species and predictor identifiers. For a fairer methodological study, vary generating structures, replicate seeds, inspect convergence, and report within-structure and cross-structure results separately.",
-    "The default recovery profile uses lower-collinearity environmental predictors, stronger non-zero species-by-predictor effects, and a residual multivariate normal latent process whose correlation matrix is written to truth/true_species_associations.csv.",
-    "The phylogeny/taxonomy relatedness reference is generated separately from taxonomy ranks and is not reused as the residual association truth.",
-    "Occurrence responses are used for Hmsc, Hmsc-HPC, jSDM, GJAM, sjSDM and boral. spOccupancy receives replicated detection-nondetection data generated from the same latent occupancy state.",
-    "The benchmark is a software and reproducibility benchmark. Sampler settings are recorded in 09_configs/universal_benchmark_config.yml and should be increased, replicated and checked with convergence diagnostics before manuscript-scale statistical claims."
-  )
-  writeLines(methods, file.path(out7, "benchmark_methods_summary.md"), useBytes = TRUE)
-  master_md <- c(
-    "# JSDM Studio Universal Benchmark Report",
-    "",
-    paste0("Generated: ", Sys.time()),
-    paste0("Generating structure: ", generating_structure, " (Studio structural simulator; not native package simulation)"),
-    "",
-    "## Engine Status",
-    paste(capture.output(print(statuses[, c("engine", "status", "runtime_seconds", "zip_size_kb", "file_count")], row.names = FALSE)), collapse = "\n"),
-    "",
-    "## Comparable Results",
-    paste(capture.output(print(comparable, row.names = FALSE)), collapse = "\n"),
-    "",
-    "## Diagnostics",
-    "Each engine output folder contains diagnostics/engine_status.json, diagnostics/data_check_messages.csv and diagnostics/session_info.txt when the adapter reached the output-contract stage."
-  )
-  writeLines(master_md, file.path(out7, "master_report.md"), useBytes = TRUE)
-  master_html <- c("<!doctype html><html><head><meta charset='utf-8'><title>JSDM Studio Universal Benchmark</title>",
-                   "<style>body{font-family:Arial,sans-serif;margin:32px;line-height:1.5;color:#172033}pre{background:#f6f8fb;padding:14px;border-radius:8px;overflow:auto}</style></head><body>",
-                   "<h1>JSDM Studio Universal Benchmark Report</h1>",
-                   paste0("<p>Generated: ", Sys.time(), "</p>"),
-                   "<h2>Engine Status</h2><pre>", html_table(statuses), "</pre>",
-                   "<h2>Comparable Results</h2><pre>", html_table(comparable), "</pre>",
-                   "<h2>Prediction Metrics</h2><pre>", html_table(pred_metrics), "</pre>",
-                   "<h2>Effect Direction Agreement</h2><pre>", html_table(direction_summary), "</pre>",
-                   "<p>Association tables are included with association_type, scale, comparable and note columns. They are not treated as a single shared statistical parameter.</p>",
-                   "</body></html>")
-  writeLines(master_html, file.path(out7, "master_report.html"), useBytes = TRUE)
+  studio_write_benchmark_methods(out7, generating_structure, app_dir)
+  studio_write_simulation_markdown(file.path(out7, "master_report.md"), app_dir, generating_structure,
+    statuses, comparable)
   writeLines(capture.output(utils::sessionInfo()), file.path(out7, "session_info.txt"))
   write.csv(data.frame(file = list.files(master_dir, recursive = TRUE), stringsAsFactors = FALSE),
             file.path(out7, "master_output_manifest.csv"), row.names = FALSE)
@@ -1896,7 +1839,7 @@ run_universal_benchmark <- function(args) {
               truth_profile = args$truth_profile,
               truth_parameters = truth_params,
               input_dir = dat$dir,
-              runner_args = args,
+              runner_args = args[setdiff(names(args), "plot_locale")],
               sampler_overrides = list(
                 Hmsc = list(samples = arg_int(args, "hmsc_samples", 500L, min_value = 1L),
                             transient = arg_int(args, "hmsc_transient", 500L, min_value = 0L),
@@ -1930,7 +1873,8 @@ run_universal_benchmark <- function(args) {
   preflight <- dependency_preflight(master_dir)
   app_env <- source_app_env()
   if (safe_require("yaml")) yaml::write_yaml(hmschpc_cfg(app_env, args), file.path(master_dir, "09_configs", "Hmsc-HPC_config.yml"))
-  statuses <- do.call(rbind, lapply(args$engines, function(engine) run_engine(engine, master_dir, dat, app_env, log_fun, args = args)))
+  statuses <- do.call(rbind, lapply(args$engines, run_engine, master_dir = master_dir, dat = dat,
+    app_env = app_env, log_fun = log_fun, args = args))
   collect_master_results(master_dir, args$engines, dat, statuses)
   master_zip <- make_zip_file(master_dir, file.path(run_root, "JSDMStudio_universal_benchmark_ALL_MODELS.zip"))
   sha <- if (file.exists(master_zip)) digest::digest(master_zip, algo = "sha256", file = TRUE) else NA_character_
@@ -1983,10 +1927,11 @@ write_design_matrix_recovery <- function(matrix_dir) {
       "n_predictions")
   }
   status$evaluation_scope <- "one-seed in-sample technical check; not a model ranking"
-  write.csv(status[, c("generating_structure", "engine", "alignment", "status",
+  recovery <- status[, c("generating_structure", "engine", "alignment", "status",
                        "effect_direction_agreement", "in_sample_probability_rmse",
-                       "n_training_site_predictions", "runtime_seconds", "evaluation_scope")],
-            file.path(matrix_dir, "design_matrix_recovery.csv"), row.names = FALSE)
+                       "n_training_site_predictions", "runtime_seconds", "evaluation_scope")]
+  write.csv(recovery, file.path(matrix_dir, "design_matrix_recovery.csv"), row.names = FALSE)
+  studio_write_design_matrix_reports(matrix_dir, app_dir, status, recovery)
   invisible(status)
 }
 
@@ -2011,14 +1956,6 @@ run_design_matrix <- function(args) {
   matrix_status <- do.call(rbind, rows)
   write.csv(matrix_status, file.path(matrix_dir, "design_matrix_status.csv"), row.names = FALSE)
   write_design_matrix_recovery(matrix_dir)
-  writeLines(c(
-    "# Generating-structure design matrix",
-    "",
-    "The same random seed, site/species counts, signal settings and engine settings were applied to each generating structure.",
-    "Rows marked link_aligned_template or observation_process_aligned_template share only stated parts of the generating mechanism with the fitted engine. They are not draws from that package's native simulator.",
-    "Cross-structure results are sensitivity checks. Do not rank engines from a single seed, short chains, or non-equivalent association estimands.",
-    "For a publication study, repeat seeds, check convergence and add true native-package simulation where supported."
-  ), file.path(matrix_dir, "DESIGN_AND_LIMITATIONS.md"), useBytes = TRUE)
   cat("DESIGN_MATRIX_DIR=", normalizePath(matrix_dir, winslash = "/", mustWork = FALSE), "\n", sep = "")
   invisible(matrix_status)
 }

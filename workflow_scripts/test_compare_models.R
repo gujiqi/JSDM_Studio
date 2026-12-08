@@ -39,6 +39,7 @@ make_html_report(example_dir, "Hmsc", list(engine = "Hmsc"), "fitted")
 ensure_output_contract(example_dir, "Hmsc", status, Y, X)
 zip_path <- make_zip(example_dir)
 stopifnot(file.exists(zip_path), file.info(zip_path)$size > 0)
+original <- tools::md5sum(list.files(example_dir, recursive = TRUE, full.names = TRUE))
 
 shiny::testServer(server, {
   session$setInputs(compare_engines = c("Hmsc"))
@@ -58,13 +59,21 @@ shiny::testServer(server, {
   stopifnot("Non_comparable_outputs" %in% names(rv$compare))
   stopifnot("Primary_diagnostics" %in% names(rv$compare))
   stopifnot(identical(rv$compare$Engine_status[1], "fitted"))
-  stopifnot(isTRUE(rv$compare$Fitted_for_metric_comparison[1]))
+  stopifnot(isTRUE(rv$compare$Has_finite_effects[1]),
+            isTRUE(rv$compare$Has_finite_predictions[1]),
+            !isTRUE(rv$compare$Has_finite_fit_metrics[1]),
+            !isTRUE(rv$compare$Fitted_for_metric_comparison[1]))
   stopifnot(identical(rv$compare$Association_numeric_comparison_allowed[1], FALSE))
   invisible(output$compare_table)
   invisible(output$compare_outputs_matrix)
   invisible(output$compare_notes)
   invisible(output$comparison_meaning_table)
+  session$setInputs(compare_engines = "GJAM", compare_gjam_dir = example_dir, compare_run = 2)
+  stopifnot(identical(rv$compare$Engine_status[1], "engine_mismatch"))
+  session$setInputs(compare_gjam_dir = file.path(example_dir, "non-existent"), compare_run = 3)
+  stopifnot(identical(rv$compare$Engine_status[1], "missing_folder"))
 })
+stopifnot(identical(original, tools::md5sum(list.files(example_dir, recursive = TRUE, full.names = TRUE))))
 
 cat("COMPARE_TEST_OK\n")
 cat("COMPARE_TEST_FIXTURE=", normalizePath(example_dir, winslash = "/", mustWork = TRUE), "\n", sep = "")

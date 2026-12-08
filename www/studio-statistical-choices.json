@@ -1,0 +1,159 @@
+{
+  "hmsc_distr": {
+    "probit": "Bernoulli response with probit link",
+    "poisson": "Poisson distribution",
+    "normal": "Normal distribution"
+  },
+  "hmschpc_distribution": {
+    "probit": "Bernoulli response with probit link",
+    "poisson": "Poisson distribution",
+    "normal": "Normal distribution",
+    "gaussian": "Normal distribution"
+  },
+  "jsdm_model_type": {
+    "binomial_probit": "Binomial response with probit link",
+    "binomial_logit": "Binomial response with logit link",
+    "poisson_log": "Poisson response with log link",
+    "gaussian": "Normal distribution",
+    "binomial_probit_long_format": "Binomial probit, long format",
+    "binomial_probit_sp_constrained": "Binomial probit with constrained loadings"
+  },
+  "jsdm_predict_type": {
+    "mean": "Posterior predictive mean",
+    "quantile": "Posterior predictive quantiles",
+    "posterior": "Posterior predictive draws"
+  },
+  "jsdm_cor_type": {
+    "mean": "Posterior mean",
+    "median": "Posterior median"
+  },
+  "gjam_type_single": {
+    "PA": "Binary occurrence (0/1)",
+    "CON": "Unbounded continuous response",
+    "CA": "Continuous abundance censored at zero",
+    "DA": "Discrete abundance",
+    "FC": "Fractional composition",
+    "CC": "Count composition",
+    "OC": "Ordinal response",
+    "CAT": "Nominal categories"
+  },
+  "spocc_cov_model": {
+    "exponential": "Exponential covariance",
+    "spherical": "Spherical covariance",
+    "matern": "Matern covariance",
+    "gaussian": "Gaussian covariance"
+  },
+  "spocc_model_type": {
+    "PGOcc": "Single-species occupancy",
+    "spPGOcc": "Spatial single-species occupancy",
+    "msPGOcc": "Multi-species occupancy",
+    "spMsPGOcc": "Spatial multi-species occupancy",
+    "lfMsPGOcc": "Multi-species occupancy with latent factors",
+    "intPGOcc": "Single-species occupancy with integrated surveys",
+    "svcPGOcc": "Single-species occupancy with spatially varying coefficients"
+  },
+  "spocc_search_type": {
+    "cb": "Coordinate-based search",
+    "brute": "Brute-force search"
+  },
+  "hmsc_spatial_method": {
+    "Full": "Full spatial covariance",
+    "NNGP": "Nearest-neighbor Gaussian process",
+    "GPP": "Gaussian predictive process"
+  },
+  "hmsc_sMethod": {
+    "Full": "Full spatial covariance",
+    "NNGP": "Nearest-neighbor Gaussian process",
+    "GPP": "Gaussian predictive process"
+  },
+  "hmsc_random_level_type": {
+    "none": "No random effects",
+    "unstructured units": "Unstructured random-effect units",
+    "spatial sData": "spatial sData",
+    "distance matrix distMat": "Distance matrix",
+    "covariate-dependent xData": "covariate-dependent xData",
+    "N only": "Specify number of units only"
+  },
+  "hmsc_omega_order": {
+    "original": "Original species order",
+    "AOE": "Eigenvector angle",
+    "FPC": "First principal component",
+    "hclust": "Hierarchical clustering",
+    "alphabet": "Alphabetical by species name"
+  },
+  "hmschpc_phylogeny_mode": {
+    "none": "No phylogenetic structure",
+    "newick": "Phylogenetic tree in Newick format",
+    "taxonomy": "Taxonomy-based proxy tree"
+  },
+  "hmschpc_random_mode": {
+    "none": "No random effects",
+    "iid": "Independent, identically distributed random intercepts",
+    "spatial_full": "Random intercepts with full spatial covariance",
+    "random_slope_iid": "Independent, identically distributed random slopes"
+  },
+  "jsdm_site_effect": {
+    "none": "No site effect",
+    "fixed": "Fixed site effect",
+    "random": "Random site effect"
+  },
+  "jsdm_response_argument": {
+    "auto from model_type": "Infer the response argument from model_type",
+    "presence_data": "Presence–absence data",
+    "count_data": "Count data",
+    "response_data": "Continuous response data",
+    "long_format_data": "Response data in long format"
+  },
+  "sjsdm_env_model": {
+    "linear": "Linear predictor",
+    "DNN": "Deep neural network",
+    "intercept-only": "Intercept-only model"
+  },
+  "sjsdm_spatial_model": {
+    "none": "No spatial term",
+    "linear": "Linear predictor",
+    "DNN": "Deep neural network",
+    "eigenvectors": "Spatial eigenvectors"
+  },
+  "sjsdm_family": {
+    "binomial_probit": "Binomial response with probit link",
+    "binomial_logit": "Binomial response with logit link",
+    "poisson_log": "Poisson response with log link",
+    "gaussian_identity": "Normal response with identity link",
+    "nbinom": "Negative binomial, log link (experimental)"
+  },
+  "boral_family": {
+    "binomial": "Binomial response with probit link",
+    "poisson": "Poisson distribution",
+    "negative.binomial": "Negative binomial distribution",
+    "normal": "Normal distribution",
+    "tweedie": "Tweedie distribution",
+    "exponential": "Exponential distribution",
+    "gamma": "Gamma distribution",
+    "lnormal": "Log-normal distribution",
+    "beta": "Beta distribution",
+    "ordinal": "Ordinal response",
+    "ztpoisson": "Zero-truncated Poisson distribution",
+    "ztnegative.binomial": "Zero-truncated negative binomial distribution"
+  },
+  "boral_lv_type": {
+    "independent": "Spatially independent latent variables",
+    "exponential": "Exponential covariance",
+    "spherical": "Spherical covariance",
+    "squared.exponential": "Squared exponential covariance",
+    "powered.exponential": "Powered exponential covariance"
+  },
+  "boral_row_eff": {
+    "none": "No row effect",
+    "fixed": "Fixed row effect",
+    "random": "Random row effect"
+  },
+  "boral_model_mode": {
+    "pure latent-variable ordination": "pure latent-variable ordination",
+    "independent response GLMs": "Generalized linear models for independent responses",
+    "correlated response GLMs": "Generalized linear models for correlated responses",
+    "trait/fourth-corner model": "Trait-based fourth-corner model",
+    "random-effects model": "Random-effects model",
+    "SSVS variable-selection model": "Stochastic search variable selection"
+  }
+}

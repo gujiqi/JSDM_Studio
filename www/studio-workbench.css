@@ -320,6 +320,14 @@
   border-radius: 8px;
   box-shadow: none;
 }
+.file-preview-shell :is(.selectize-input .item, .selectize-dropdown [data-selectable]) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.file-preview-meta pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 
 .studio-workbench .studio-disclosure, .studio-guide .studio-disclosure {
   border-top: 1px solid var(--workbench-line);
@@ -494,4 +502,21 @@
   }
 
   .studio-setting .input-group .btn-file { justify-content: flex-start; }
+}
+.studio-benchmark-summary, #univ_run_summary, #univ_matrix_summary {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.studio-benchmark-category-menu .option {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.studio-benchmark-category-positioned {
+  position: fixed !important;
+  inset: var(--studio-filter-top) auto auto var(--studio-filter-left) !important;
+  width: var(--studio-filter-width) !important;
+}
+.studio-benchmark-category-positioned .selectize-dropdown-content {
+  max-height: min(214px, var(--studio-filter-height));
 }

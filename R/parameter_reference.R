@@ -2,6 +2,8 @@
 studio_parameter_reference <- function(ui) {
   panes <- htmltools::tagQuery(ui)$find(".tab-pane")$selectedTags()
   rows <- list()
+  upload_captions <- list()
+  identifier_labels <- character()
 
   has_class <- function(tag, value) {
     inherits(tag, "shiny.tag") && value %in% strsplit(tag$attribs$class %||% "", " +")[[1L]]
@@ -32,7 +34,15 @@ studio_parameter_reference <- function(ui) {
         next_tag <- if (i < length(children)) children[[i + 1L]] else NULL
         explanation <- if (length(helps)) text_of(helps[[1L]]) else if (has_class(next_tag, "param-help")) text_of(next_tag) else ""
         label <- if (length(labels)) text_of(labels[[1L]]) else ""
+        caption <- q$find(".studio-upload-caption")$selectedTags()
+        if (length(id) && length(caption)) {
+          spec <- caption[[1L]]$attribs
+          upload_captions[[id]] <<- spec
+          label <- studio_upload_caption_text(spec)
+        }
         if (length(id) && nzchar(id) && nzchar(label) && nzchar(explanation)) {
+          identifiers <- htmltools::tagQuery(labels[[1L]])$find(".notranslate")$selectedTags()
+          if (length(identifiers) && identical(text_of(identifiers), label)) identifier_labels <<- c(identifier_labels, id)
           rows[[length(rows) + 1L]] <<- data.frame(workflow = workflow, input_id = id,
                                                   label = label, explanation = explanation)
         }
@@ -53,5 +63,7 @@ studio_parameter_reference <- function(ui) {
   out <- do.call(rbind, rows)
   out <- out[!duplicated(out$input_id), , drop = FALSE]
   rownames(out) <- NULL
+  attr(out, "studio_upload_captions") <- upload_captions
+  attr(out, "studio_identifier_labels") <- identifier_labels
   out
 }

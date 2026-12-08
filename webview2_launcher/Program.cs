@@ -5,11 +5,13 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Net.Http;
 using System.Net.Sockets;
 using System.Text;
+using System.Text.Json;
 using System.Text.RegularExpressions;
-using System.Runtime.InteropServices;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
@@ -17,29 +19,6 @@ using Microsoft.Web.WebView2.WinForms;
 namespace JSDMStudioLauncher
 {
 
-
-internal static class NativeDpi
-{
-    // Fallback for Windows 8.1+ when Application.SetHighDpiMode is not enough under older runtimes.
-    [DllImport("shcore.dll")]
-    private static extern int SetProcessDpiAwareness(int value);
-
-    [DllImport("user32.dll")]
-    private static extern bool SetProcessDPIAware();
-
-    public static void Enable()
-    {
-        try
-        {
-            // 2 = PROCESS_PER_MONITOR_DPI_AWARE
-            SetProcessDpiAwareness(2);
-        }
-        catch
-        {
-            try { SetProcessDPIAware(); } catch { }
-        }
-    }
-}
 
 internal static class Program
 {
@@ -49,12 +28,17 @@ internal static class Program
     private static string? globalLogFile;
 
     [STAThread]
-    static void Main()
+    static void Main(string[] args)
     {
+        if (args.Length == 1 && args[0] == "--runtime-check")
+        {
+            Environment.ExitCode = Environment.Version.Major == 10 &&
+                typeof(Form).Assembly.GetName().Version?.Major == 10 ? 0 : 1;
+            return;
+        }
         // High-DPI clarity fix: prevent Windows from bitmap-scaling the whole app.
         // This makes text and the embedded WebView2 much sharper on 125%/150%/175% displays.
-        NativeDpi.Enable();
-        try { Application.SetHighDpiMode(HighDpiMode.PerMonitorV2); } catch { }
+        Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
 
@@ -74,22 +58,41 @@ internal static class Program
             string appDir = FindAppDirectory();
             Directory.SetCurrentDirectory(appDir);
 
-            globalLogFile = Path.Combine(appDir, "startup_log.txt");
+            string diagnosticsDir = Path.Combine(appDir, "diagnostics");
+            Directory.CreateDirectory(diagnosticsDir);
+            globalLogFile = Path.Combine(diagnosticsDir, "startup_log.txt");
             WriteLog("Launcher started");
             WriteLog("App directory: " + appDir);
+
+            if (UsesPrivateR(appDir) && !PrivateSetupPassed(appDir))
+            {
+                MessageBox.Show("Offline setup has not passed preflight. Run the full installer again and check the diagnostics folder.",
+                    "Installation incomplete", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            try
+            {
+                CoreWebView2Environment.GetAvailableBrowserVersionString();
+            }
+            catch (Exception ex)
+            {
+                WriteLog("WebView2 unavailable: " + ex.Message);
+                StartBrowserMode(appDir);
+                return;
+            }
 
             Port = FindFreePort();
             WriteLog("Selected free port: " + Port);
 
-            string? rscript = FindRscript();
+            string? rscript = FindRscript(appDir);
             if (rscript == null)
             {
                 MessageBox.Show(
-                    "JSDM Studio needs R for Windows.\n\nPlease install R first:\nhttps://cran.r-project.org/bin/windows/base/\n\nAfter installing R, restart JSDM Studio.",
+                    "A usable R runtime could not be found. Run the full offline installer, or check diagnostics\\startup_log.txt.",
                     "R was not found",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
-                OpenUrl("https://cran.r-project.org/bin/windows/base/");
                 return;
             }
 
@@ -104,15 +107,12 @@ internal static class Program
 
             StartRBackend(rscript, backendScript, appDir);
 
-            bool ready = WaitForPort(Host, Port, TimeSpan.FromMinutes(15));
+            bool ready = WaitForPort(Host, Port, TimeSpan.FromMinutes(2));
             if (!ready)
             {
                 string msg =
-                    "R/Shiny backend did not start in time.\n\nFirst launch can take several minutes if R packages are being installed.\n\n" +
-                    "Please try these steps:\n" +
-                    "1. Wait a few minutes and try again if this was the first launch\n2. Run install_packages.bat\n" +
-                    "2. Check startup_log.txt in the installation folder\n" +
-                    "3. Try Launch_in_default_browser.bat as fallback\n\n" +
+                    "R/Shiny did not start. Check the startup log, or launch Browser Mode to see the backend error directly. " +
+                    "If dependencies are missing, use the full offline installer.\n\n" +
                     $"Log file:\n{globalLogFile}";
                 MessageBox.Show(msg, "Shiny backend did not start", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 TryKillR();
@@ -120,7 +120,7 @@ internal static class Program
             }
 
             WriteLog("Shiny backend is ready. Opening WebView2 window.");
-            Application.Run(new MainWindow($"http://{Host}:{Port}", globalLogFile));
+            Application.Run(new MainWindow($"http://{Host}:{Port}", appDir, globalLogFile));
         }
         catch (Exception ex)
         {
@@ -145,7 +145,8 @@ internal static class Program
     {
         try
         {
-            string log = globalLogFile ?? Path.Combine(AppContext.BaseDirectory, "startup_log.txt");
+            string log = globalLogFile ?? Path.Combine(AppContext.BaseDirectory, "diagnostics", "startup_log.txt");
+            Directory.CreateDirectory(Path.GetDirectoryName(log)!);
             File.AppendAllText(log, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} - {text}\n", Encoding.UTF8);
         }
         catch { }
@@ -165,8 +166,32 @@ internal static class Program
         return baseDir;
     }
 
-    private static string? FindRscript()
+    private static bool UsesPrivateR(string appDir) =>
+        Directory.Exists(Path.Combine(appDir, "runtimes", "R-4.5.3"));
+
+    private static bool PrivateSetupPassed(string appDir)
     {
+        var marker = Path.Combine(appDir, "diagnostics", "OFFLINE_PREREQUISITES_COMPLETE.txt");
+        if (!File.Exists(marker)) return false;
+        var status = File.ReadAllLines(marker);
+        return status.Contains("preflight=passed") && status.Contains("runtime_layout=app_local_044");
+    }
+
+    private static string? FindRscript(string appDir)
+    {
+        if (UsesPrivateR(appDir))
+        {
+            var path = Path.Combine(appDir, "runtimes", "R-4.5.3", "bin", "x64", "Rscript.exe");
+            return IsUsableRscript(path) ? path : null;
+        }
+        if (File.Exists(Path.Combine(appDir, "runtimes", "python310", "python.exe")) ||
+            File.Exists(Path.Combine(appDir, "runtimes", "hmschpc-python310", "Scripts", "python.exe")))
+        {
+            var configured = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+                "R", "R-4.5.3", "bin", "x64", "Rscript.exe");
+            if (File.Exists(configured) && IsUsableRscript(configured)) return configured;
+        }
+
         var candidates = new List<(string Path, Version Version, int Priority)>();
 
         foreach (var root in new[]
@@ -226,6 +251,15 @@ internal static class Program
         return new Version(major, minor, patch);
     }
 
+    private static void NeutralizeUnixLocale(ProcessStartInfo psi)
+    {
+        string[] keys = { "LC_ALL", "LC_COLLATE", "LC_CTYPE", "LC_MONETARY", "LC_TIME", "LANG", "LANGUAGE" };
+        foreach (string key in keys)
+        {
+            psi.EnvironmentVariables[key] = "";
+        }
+    }
+
     private static bool IsUsableRscript(string path)
     {
         try
@@ -239,12 +273,15 @@ internal static class Program
                 RedirectStandardError = true,
                 RedirectStandardOutput = true
             };
+            NeutralizeUnixLocale(psi);
             using var p = Process.Start(psi);
             if (p == null) return false;
-            p.WaitForExit(8000);
-            string outText = p.StandardOutput.ReadToEnd();
-            string errText = p.StandardError.ReadToEnd();
-            return p.ExitCode == 0 || errText.Contains("R scripting front-end", StringComparison.OrdinalIgnoreCase) || outText.Contains("R scripting front-end", StringComparison.OrdinalIgnoreCase);
+            if (!p.WaitForExit(8000))
+            {
+                p.Kill();
+                return false;
+            }
+            return p.ExitCode == 0;
         }
         catch
         {
@@ -257,13 +294,24 @@ internal static class Program
         var psi = new ProcessStartInfo
         {
             FileName = rscript,
-            Arguments = $"\"{backendScript}\" {Port}",
             WorkingDirectory = appDir,
             UseShellExecute = false,
             CreateNoWindow = true,
             RedirectStandardOutput = true,
             RedirectStandardError = true
         };
+        NeutralizeUnixLocale(psi);
+        psi.ArgumentList.Add("--vanilla");
+        psi.ArgumentList.Add(backendScript);
+        psi.ArgumentList.Add(Port.ToString());
+        psi.Environment.Remove("R_HOME");
+        if (UsesPrivateR(appDir))
+        {
+            psi.Environment.Remove("R_LIBS");
+            psi.Environment["R_LIBS_USER"] = "NULL";
+            psi.Environment["R_LIBS_SITE"] = "NULL";
+            psi.Environment["JAGS_HOME"] = Path.Combine(appDir, "runtimes", "JAGS-4.3.2");
+        }
 
         rProcess = new Process { StartInfo = psi, EnableRaisingEvents = true };
 
@@ -340,49 +388,110 @@ internal static class Program
         catch { }
     }
 
-    private static void OpenUrl(string url)
+    internal static void StartBrowserMode(string appDir)
     {
         try
         {
-            Process.Start(new ProcessStartInfo { FileName = url, UseShellExecute = true });
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = Path.Combine(appDir, "Launch_in_default_browser.bat"),
+                WorkingDirectory = appDir,
+                UseShellExecute = true
+            });
         }
-        catch { }
+        catch (Exception ex)
+        {
+            WriteLog("Browser fallback failed: " + ex.Message);
+            MessageBox.Show("Could not start Browser Mode. Check diagnostics\\startup_log.txt.",
+                "JSDM Studio", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
     }
 }
 
 public class MainWindow : Form
 {
+    private const string Repository = "https://github.com/gujiqi/JSDM_Studio";
+    private static readonly HttpClient ReleaseClient = new() { Timeout = TimeSpan.FromSeconds(10) };
+    private static readonly Version InstalledVersion = typeof(MainWindow).Assembly.GetName().Version!;
+    private readonly CancellationTokenSource windowLifetime = new();
     private readonly WebView2 webView = new();
     private readonly string url;
+    private readonly string appDirectory;
     private readonly string logFile;
     private readonly System.Windows.Forms.Timer backendTimer = new();
+    private readonly Dictionary<ToolStripItem, string> nativeMenuLabels = new();
 
-    public MainWindow(string url, string logFile)
+    public MainWindow(string url, string appDirectory, string logFile)
     {
         this.url = url;
+        this.appDirectory = appDirectory;
         this.logFile = logFile;
 
         Text = "JSDM Studio";
+        Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         Width = 1500;
         Height = 950;
-        MinimumSize = new Size(1100, 720);
+        MinimumSize = new Size(760, 520);
         StartPosition = FormStartPosition.CenterScreen;
         AutoScaleMode = AutoScaleMode.Dpi;
         Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
 
         var menu = new MenuStrip();
-        var file = new ToolStripMenuItem("File");
-        file.DropDownItems.Add(new ToolStripMenuItem("Reload", null, (_, _) => SafeReload()));
-        file.DropDownItems.Add(new ToolStripMenuItem("Open startup log", null, (_, _) => OpenLog()));
+        var file = new ToolStripMenuItem("&File");
+        file.DropDownItems.Add(NavigationItem("Project", "Project"));
+        file.DropDownItems.Add(new ToolStripMenuItem("Open example files", null, (_, _) => OpenFolder("examples")));
+        file.DropDownItems.Add(new ToolStripMenuItem("Open results folder", null, (_, _) => OpenFolder("output")));
+        file.DropDownItems.Add(new ToolStripSeparator());
+        file.DropDownItems.Add(new ToolStripMenuItem("Open separate browser session", null, (_, _) => OpenLocation(url)));
         file.DropDownItems.Add(new ToolStripSeparator());
         file.DropDownItems.Add(new ToolStripMenuItem("Exit", null, (_, _) => Close()));
 
-        var help = new ToolStripMenuItem("Help");
-        help.DropDownItems.Add(new ToolStripMenuItem("About", null, (_, _) =>
-            MessageBox.Show("JSDM Studio\nWebView2 window + R/Shiny/Hmsc backend", "About", MessageBoxButtons.OK, MessageBoxIcon.Information)));
+        var analysis = new ToolStripMenuItem("&Analysis");
+        analysis.DropDownItems.Add(NavigationItem("Engine Guide", "Engine Guide"));
+        var workflows = new ToolStripMenuItem("Model workflows");
+        foreach (var engine in new[] { "Hmsc", "Hmsc-HPC", "jSDM", "GJAM", "spOccupancy", "sjSDM", "boral" })
+        {
+            workflows.DropDownItems.Add(NavigationItem(engine, engine == "sjSDM" ? "s-jSDM Workflow" : engine + " Workflow"));
+        }
+        analysis.DropDownItems.Add(workflows);
+        analysis.DropDownItems.Add(NavigationItem("Universal Benchmark", "Universal Benchmark"));
+        analysis.DropDownItems.Add(NavigationItem("Compare Models", "Compare Models"));
+
+        var view = new ToolStripMenuItem("&View");
+        view.DropDownItems.Add(NavigationItem("Home", "Home"));
+        view.DropDownItems.Add(new ToolStripMenuItem("Reload workspace...", null, (_, _) => SafeReload()));
+        view.DropDownItems.Add(new ToolStripMenuItem("Zoom in", null, (_, _) => SetZoom(webView.ZoomFactor + .1)));
+        view.DropDownItems.Add(new ToolStripMenuItem("Zoom out", null, (_, _) => SetZoom(webView.ZoomFactor - .1)));
+        view.DropDownItems.Add(new ToolStripMenuItem("Reset zoom", null, (_, _) => SetZoom(1)));
+        view.DropDownItems.Add(new ToolStripMenuItem("Settings", null, async (_, _) =>
+        {
+            if (webView.CoreWebView2 != null)
+                await webView.ExecuteScriptAsync("window.studioOpenSettings?.()");
+        }));
+
+        var help = new ToolStripMenuItem("&Help");
+        help.DropDownItems.Add(NavigationItem("Manuals and examples", "Guides"));
+        help.DropDownItems.Add(new ToolStripMenuItem("Open startup log", null, (_, _) => OpenLog()));
+        var update = new ToolStripMenuItem("Check for updates...");
+        update.Click += async (_, _) => await CheckForUpdates(update);
+        help.DropDownItems.Add(update);
+        help.DropDownItems.Add(new ToolStripMenuItem("Release notes", null, (_, _) => OpenLocation(Repository + "/releases")));
+        help.DropDownItems.Add(new ToolStripMenuItem("Send feedback...", null, (_, _) =>
+        {
+            if (MessageBox.Show(this, "The GitHub feedback form is public. Do not include private data or logs.\n\nOpen the form?",
+                "Feedback", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+                OpenLocation(Repository + "/issues/new");
+        }));
+        help.DropDownItems.Add(new ToolStripSeparator());
+        help.DropDownItems.Add(new ToolStripMenuItem("About JSDM Studio", null, (_, _) =>
+            MessageBox.Show(this, $"JSDM Studio {InstalledVersion.ToString(3)}\nLocal modelling workbench for Windows", "About",
+                MessageBoxButtons.OK, MessageBoxIcon.Information)));
 
         menu.Items.Add(file);
+        menu.Items.Add(analysis);
+        menu.Items.Add(view);
         menu.Items.Add(help);
+        RecordMenuLabels(menu.Items);
         MainMenuStrip = menu;
         Controls.Add(menu);
         menu.Dock = DockStyle.Top;
@@ -407,13 +516,73 @@ public class MainWindow : Form
         };
     }
 
+    private void RecordMenuLabels(ToolStripItemCollection items)
+    {
+        foreach (ToolStripItem item in items)
+        {
+            if (item is not ToolStripMenuItem entry) continue;
+            nativeMenuLabels.Add(entry, entry.Text ?? string.Empty);
+            RecordMenuLabels(entry.DropDownItems);
+        }
+    }
+
+    private void ApplyInterfaceLanguage(object? sender, CoreWebView2WebMessageReceivedEventArgs message)
+    {
+        if (!Uri.TryCreate(message.Source, UriKind.Absolute, out var source) ||
+            source.GetLeftPart(UriPartial.Authority) != url) return;
+        try
+        {
+            var json = message.WebMessageAsJson;
+            if (json.Length > 16_384) return;
+            using var doc = JsonDocument.Parse(json);
+            var root = doc.RootElement;
+            if (root.ValueKind != JsonValueKind.Object ||
+                !root.TryGetProperty("type", out var type) || type.ValueKind != JsonValueKind.String ||
+                type.GetString() != "studio.locale" ||
+                !root.TryGetProperty("labels", out var labels) || labels.ValueKind != JsonValueKind.Object) return;
+
+            foreach (var pair in nativeMenuLabels)
+            {
+                var key = pair.Value.Replace("&", "");
+                if (labels.TryGetProperty(key, out var label) && label.ValueKind == JsonValueKind.String)
+                {
+                    var text = label.GetString();
+                    if (text != null && text.Length > 0 && text.Length <= 160 && !text.Any(char.IsControl))
+                        pair.Key.Text = text == key ? pair.Value : text.Replace("&", "&&");
+                }
+            }
+            if (root.TryGetProperty("locale", out var locale) && locale.ValueKind == JsonValueKind.String)
+                MainMenuStrip!.RightToLeft = locale.GetString() == "ar" ? RightToLeft.Yes : RightToLeft.No;
+        }
+        catch (JsonException)
+        {
+            // Ignore messages not belonging to the Studio UI.
+        }
+    }
+
     protected override async void OnLoad(EventArgs e)
     {
         base.OnLoad(e);
 
         try
         {
-            await webView.EnsureCoreWebView2Async();
+            var profile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "JSDMStudio", "WebView2");
+            var environment = await CoreWebView2Environment.CreateAsync(userDataFolder: profile);
+            await webView.EnsureCoreWebView2Async(environment);
+            webView.CoreWebView2.WebMessageReceived += ApplyInterfaceLanguage;
+            webView.CoreWebView2.NewWindowRequested += (_, ev) =>
+            {
+                ev.Handled = true;
+                if (Uri.TryCreate(ev.Uri, UriKind.Absolute, out var link) && link.Scheme == Uri.UriSchemeHttps)
+                    OpenLocation(link.AbsoluteUri);
+            };
+            webView.CoreWebView2.NavigationStarting += (_, ev) =>
+            {
+                if (!Uri.TryCreate(ev.Uri, UriKind.Absolute, out var link) ||
+                    link.GetLeftPart(UriPartial.Authority) != url)
+                    ev.Cancel = true;
+            };
             webView.ZoomFactor = 1.0;
 
             webView.CoreWebView2.ProcessFailed += (_, ev) =>
@@ -441,20 +610,9 @@ public class MainWindow : Form
         catch (Exception ex)
         {
             Program.WriteLog("WebView2 startup error: " + ex.ToString());
-            MessageBox.Show(
-                "WebView2 failed to start.\n\nPlease install Microsoft Edge WebView2 Runtime.\n\n" + ex.Message,
-                "WebView2 Error",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Error);
-            try
-            {
-                Process.Start(new ProcessStartInfo
-                {
-                    FileName = "https://developer.microsoft.com/microsoft-edge/webview2/",
-                    UseShellExecute = true
-                });
-            }
-            catch { }
+            Program.TryKillR();
+            Program.StartBrowserMode(appDirectory);
+            Close();
         }
     }
 
@@ -462,7 +620,10 @@ public class MainWindow : Form
     {
         try
         {
-            if (webView.CoreWebView2 != null) webView.Reload();
+            if (webView.CoreWebView2 != null &&
+                MessageBox.Show(this, "Reloading clears the current session's unsaved uploads and settings.\n\nReload?",
+                    "Reload workspace", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+                webView.Reload();
         }
         catch (Exception ex)
         {
@@ -470,8 +631,80 @@ public class MainWindow : Form
         }
     }
 
+    private ToolStripMenuItem NavigationItem(string label, string target)
+    {
+        return new ToolStripMenuItem(label, null, async (_, _) =>
+        {
+            if (webView.CoreWebView2 != null)
+                await webView.CoreWebView2.ExecuteScriptAsync($"window.studioNavigate?.({JsonSerializer.Serialize(target)})");
+        });
+    }
+
+    private void SetZoom(double scale)
+    {
+        if (webView.CoreWebView2 != null) webView.ZoomFactor = Math.Clamp(scale, .6, 2);
+    }
+
+    private void OpenFolder(string name)
+    {
+        var folder = Path.Combine(appDirectory, name);
+        if (Directory.Exists(folder)) OpenLocation(folder);
+        else MessageBox.Show(this, $"The {name} folder is not available yet.", "JSDM Studio", MessageBoxButtons.OK, MessageBoxIcon.Information);
+    }
+
+    private void OpenLocation(string location)
+    {
+        try { Process.Start(new ProcessStartInfo { FileName = location, UseShellExecute = true }); }
+        catch (Exception ex) { MessageBox.Show(this, ex.Message, "Could not open location", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+    }
+
+    private async Task CheckForUpdates(ToolStripMenuItem item)
+    {
+        item.Enabled = false;
+        var cancellation = windowLifetime.Token;
+        try
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, "https://api.github.com/repos/gujiqi/JSDM_Studio/releases/latest");
+            request.Headers.UserAgent.ParseAdd($"JSDMStudio/{InstalledVersion.ToString(3)}");
+            request.Headers.Accept.ParseAdd("application/vnd.github+json");
+            using var response = await ReleaseClient.SendAsync(request, cancellation);
+            response.EnsureSuccessStatusCode();
+            using var release = JsonDocument.Parse(await response.Content.ReadAsStringAsync(cancellation));
+            if (cancellation.IsCancellationRequested) return;
+            var tag = release.RootElement.GetProperty("tag_name").GetString() ?? "";
+            // Published edition tags can append "-full-offline" to the application version.
+            var match = Regex.Match(tag, @"^v?(\d+\.\d+\.\d+)(?:-full-offline)?$");
+            var installed = new Version(InstalledVersion.ToString(3));
+            if (!match.Success || !Version.TryParse(match.Groups[1].Value, out var latest))
+            {
+                if (MessageBox.Show(this, $"Published release: {tag}.\n\nOpen the release list to verify its version?",
+                    "Updates", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+                    OpenLocation(Repository + "/releases");
+            }
+            else if (latest > installed)
+            {
+                if (MessageBox.Show(this, $"Installed: {installed}\nAvailable: {latest}\n\nOpen the release page?",
+                    "Update available", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+                    OpenLocation(Repository + "/releases/tag/" + Uri.EscapeDataString(tag));
+            }
+            else
+                MessageBox.Show(this, $"Installed: {installed}\nLatest published: {latest}\n\nNo newer published release.",
+                    "Updates", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        catch (Exception) when (cancellation.IsCancellationRequested) { }
+        catch (Exception ex)
+        {
+            Program.WriteLog("Update check failed: " + ex.Message);
+            MessageBox.Show(this, "GitHub could not be reached or did not return a published release. Try Release notes when online.",
+                "Update check unavailable", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        finally { if (!IsDisposed) item.Enabled = true; }
+    }
+
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
+        windowLifetime.Cancel();
+        windowLifetime.Dispose();
         backendTimer.Stop();
         base.OnFormClosed(e);
         Program.TryKillR();

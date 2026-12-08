@@ -126,16 +126,12 @@ hmschpc_formula_vars <- function(formula_text) {
   unique(vars)
 }
 
-hmschpc_parse_chain_ids <- function(text = "", chains = NULL) {
+hmschpc_parse_chain_ids <- function(text = "") {
   text <- trimws(as.character(text %||% ""))
   if (!nzchar(text)) return(integer())
-  ids <- suppressWarnings(as.integer(trimws(unlist(strsplit(text, ",")))))
-  ids <- ids[is.finite(ids)]
-  if (!is.null(chains) && is.finite(as.numeric(chains))) {
-    ids <- ids[ids >= 0 & ids < as.integer(chains)]
-  } else {
-    ids <- ids[ids >= 0]
-  }
+  # Keep invalid tokens visible to validation, including empty tokens at the end.
+  tokens <- trimws(strsplit(paste0(text, ","), ",", fixed = TRUE)[[1L]])
+  ids <- suppressWarnings(as.integer(ifelse(grepl("^[0-9]+$", tokens), tokens, NA_character_)))
   unique(ids)
 }
 
@@ -154,11 +150,13 @@ hmschpc_make_positive_definite_correlation <- function(C, eps = 1e-6) {
   diag(C) <- 1
   ev <- eigen(C, symmetric = TRUE)
   if (min(ev$values, na.rm = TRUE) <= eps) {
+    labels <- dimnames(C)
     C <- ev$vectors %*% diag(pmax(ev$values, eps), nrow = length(ev$values)) %*% t(ev$vectors)
     C <- (C + t(C)) / 2
     d <- sqrt(pmax(diag(C), eps))
     C <- C / outer(d, d)
     diag(C) <- 1
+    dimnames(C) <- labels
   }
   C
 }
@@ -380,8 +378,11 @@ validate_hmschpc_full <- function(Y = NULL, X = NULL, Tr = NULL, study = NULL, c
     add(!is.null(phylo_tree_file) && file.exists(phylo_tree_file), "Newick tree file must exist when phylogeny mode is Newick.")
     if (!is.null(phylo_tree_file) && file.exists(phylo_tree_file) && !is.null(Y)) {
       ok_tree <- tryCatch({
-        hmschpc_newick_to_correlation(phylo_tree_file, colnames(Y))
-        TRUE
+        correlation <- hmschpc_newick_to_correlation(phylo_tree_file, colnames(Y))
+        if (is.null(correlation)) {
+          add(FALSE, "Could not derive a correlation matrix from the Newick tree. Check the tree format and branch lengths.")
+        }
+        !is.null(correlation)
       }, error = function(e) {
         add(FALSE, conditionMessage(e))
         FALSE
@@ -427,8 +428,9 @@ validate_hmschpc_full <- function(Y = NULL, X = NULL, Tr = NULL, study = NULL, c
   add(is.finite(as.numeric(nf)) && nf >= 1, "nf must be >= 1.")
   add(is.finite(as.numeric(nfMin)) && is.finite(as.numeric(nfMax)) && nfMin <= nfMax && nf >= nfMin && nf <= nfMax, "nfMin <= nf <= nfMax must hold.")
   add(samples >= 1 && transient >= 0 && thin >= 1 && chains >= 1, "Sampler counts are valid.")
-  if (length(chains_to_run) > 0) {
-    add(all(chains_to_run >= 0 & chains_to_run < chains), "chains to run must be zero-based ids smaller than chains.")
+  if (length(chains_to_run) > 0 &&
+      (anyNA(chains_to_run) || any(chains_to_run < 0 | chains_to_run >= chains))) {
+    add(FALSE, "Chain IDs must be integers from 0 up to, but not including, the number of initialized chains.")
   }
   add(verbose >= 1, "verbose must be >= 1 for the current Hmsc-HPC sampler; verbose=0 causes a TensorFlow modulo error.")
   add(is.finite(as.numeric(seed)) && seed >= 0, "rngseed must be a finite non-negative integer.")

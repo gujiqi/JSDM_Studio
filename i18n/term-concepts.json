@@ -1,0 +1,322 @@
+{
+  "references": {
+    "binary-units": "https://physics.nist.gov/cuu/Units/binary.html",
+    "coda": "https://cran.r-project.org/web/packages/coda/refman/coda.html",
+    "corrplot": "https://cran.r-project.org/web/packages/corrplot/refman/corrplot.html",
+    "hmsc": "https://cran.r-project.org/web/packages/Hmsc/refman/Hmsc.html",
+    "jsdm": "https://cran.r-project.org/web/packages/jSDM/refman/jSDM.html",
+    "occupancy": "https://cran.r-project.org/web/packages/spOccupancy/refman/spOccupancy.html",
+    "boral": "https://cran.r-project.org/web/packages/boral/refman/boral.html",
+    "gjam": "https://cran.r-project.org/web/packages/gjam/refman/gjam.html",
+    "sjsdm": "https://cran.r-project.org/web/packages/sjSDM/refman/sjSDM.html",
+    "zeroInflation": "https://doi.org/10.1002/env.702",
+    "normalQq": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/qqnorm.html"
+  },
+  "concepts": {
+    "plot.training-fit": {
+      "key": "In-sample model fit",
+      "context": "Hmsc goodness-of-fit metrics computed on the observations used in fitting. Do not describe them as independent predictive validation.",
+      "reference": "hmsc"
+    },
+    "plot.cross-validated-prediction": {
+      "key": "Cross-validated predictive performance",
+      "context": "Hmsc predictive performance computed from held-out folds. This term does not imply a particular metric or an external test dataset.",
+      "reference": "hmsc"
+    },
+    "plot.dunn-smyth-residuals": {
+      "key": "Dunn-Smyth residuals",
+      "context": "The randomized quantile residuals computed by boral::ds.residuals. Keep the authors' names unchanged.",
+      "reference": "boral"
+    },
+    "plot.theoretical-quantiles": {
+      "key": "Theoretical quantiles",
+      "context": "Expected quantile positions from the reference distribution in a Q-Q plot. The normal Q-Q plot uses the standard normal reference.",
+      "reference": "normalQq"
+    },
+    "plot.sample-quantiles": {
+      "key": "Sample quantiles",
+      "context": "Ordered sample values in the Q-Q comparison. Do not translate the generic term as quartiles or percentiles.",
+      "reference": "normalQq"
+    },
+    "plot.biotic-association-importance": {
+      "key": "Biotic importance",
+      "context": "The importance values of the biotic association component returned by sjSDM. Not causal evidence of an ecological interaction.",
+      "reference": "sjsdm"
+    },
+    "benchmark.generator-probit": {
+      "key": "Latent probit structure",
+      "context": "Studio's probit_latent generator uses the standard normal inverse link for site-level occurrence probability. It also simulates repeated detection/non-detection conditional on occupancy with a logit detection link; do not use its caption to imply no repeat surveys.",
+      "reference": "hmsc"
+    },
+    "benchmark.generator-logit": {
+      "key": "Logit occupancy with repeated detection surveys",
+      "context": "Studio's logit_occupancy_detection generator uses the inverse logit for site-level occupancy probabilities. Distinguish those probabilities from the per-visit detection probabilities conditional on occupancy. The generator approximates the observation structure, not the full spOccupancy model.",
+      "reference": "occupancy"
+    },
+    "benchmark.latent-occupancy-probability": {
+      "key": "Latent occupancy probability",
+      "context": "The fitted probability of a site's latent occupancy state in spOccupancy (psi), not the probability of detecting an occupied site or of observing at least one detection across survey visits.",
+      "reference": "occupancy"
+    },
+    "benchmark.observed-response-probability": {
+      "key": "Probability of an observed response of 1",
+      "context": "In the observed benchmark, positive site-level binary response probability for other workflows. The spOccupancy latent occupancy probability is a different estimand.",
+      "reference": "occupancy"
+    },
+    "benchmark.detection-logit-link": {
+      "key": "Detection logit link scale",
+      "context": "Link scale for detection conditional on occupancy. Do not describe detection coefficients as occupancy effects or as probabilities.",
+      "reference": "occupancy"
+    },
+    "benchmark.partial-link-alignment": {
+      "key": "Partial match by link function",
+      "context": "For affected engines the Studio latent probit template approximates the configured binary link. It is not a native package simulator or a claim of equivalence across likelihood, latent structure, priors, or fitted parameters.",
+      "reference": "hmsc"
+    },
+    "benchmark.partial-observation-alignment": {
+      "key": "Partial match by observation process",
+      "context": "The Studio logit occupancy template approximates the separation of latent occupancy and detection during repeated surveys. It is not a claim that all aspects of the spOccupancy model are reproduced.",
+      "reference": "occupancy"
+    },
+    "benchmark.sjsdm-covariance": {
+      "key": "Covariance",
+      "context": "The sjSDM association row tagged covariance uses its getCov result, not the separate getCor correlation export.",
+      "reference": "sjsdm"
+    },
+    "benchmark.lambda-association": {
+      "key": "Association derived from Lambda ({level})",
+      "context": "Studio's Hmsc-HPC exporter reports a species association summary derived from random-level loadings. Preserve the Lambda symbol name and the actual level identifier. The displayed association is not a raw loading.",
+      "reference": "hmsc"
+    },
+    "observation.site-species-incidence": {
+      "key": "Observed species incidence",
+      "context": "Binary observed records by sampling site and species. Non-detection is not proof of absence and observed incidence is not the latent occupancy state.",
+      "reference": "occupancy"
+    },
+    "validation.independent-test-records": {
+      "key": "Independent test observations",
+      "context": "Observed outcomes for sites not used in model fitting, distinct from training predictions or unlabeled projections. A disjoint set of site identifiers alone does not establish statistical independence.",
+      "reference": "hmsc"
+    },
+    "benchmark.recorded-visits-per-site": {
+      "key": "Observed visits per site",
+      "context": "Count only survey visits actually conducted. The displayed limits are the minimum and maximum visit counts across training sites, not a detection probability or simulated repeat count.",
+      "reference": "occupancy"
+    },
+    "benchmark.derived-phylogenetic-reference": {
+      "key": "Derived phylogenetic correlation reference",
+      "context": "The simulated benchmark stores a derived relation matrix as a reference in truth/derived_phylogeny_correlation_reference.csv. It is distinct from an observed tree and from residual species association truth.",
+      "reference": "hmsc"
+    },
+    "data.binomial-trial-count": {
+      "key": "Number of binomial trials",
+      "context": "The n in a binomial response, not the observed success count. In Studio jSDM binomial_logit a site's trial count is shared by all species. In boral, trial.size is shared by binomial responses or specified per response column, not per site; trial.size.csv overrides the slider.",
+      "reference": "boral"
+    },
+    "validation.held-out-row-index": {
+      "key": "Held-out row indices",
+      "context": "GJAM holdoutIndex uses positions starting at 1 in Y.csv, not site identifiers. holdoutN denotes the requested number of held-out observations when explicit indices are absent.",
+      "reference": "gjam"
+    },
+    "prior.coefficient-template": {
+      "key": "Coefficient prior template",
+      "context": "The gjamPriorTemplate function can specify bounds for coefficient priors. Studio uses it for the built-in sign constraint; an uploaded priorTemplate.csv is archived and not applied by the current adapter.",
+      "reference": "gjam"
+    },
+    "data.censoring-interval": {
+      "key": "Censoring intervals",
+      "context": "Bounds describing partial observation of a response. Distinguish censoring from truncation and from ordinary missing values.",
+      "reference": "gjam"
+    },
+    "data.sampling-effort": {
+      "key": "Sampling effort",
+      "context": "Exposure or effort associated with observations, such as surveyed area, time or sequencing depth. It is not simply the number of rows in the dataset.",
+      "reference": "gjam"
+    },
+    "covariate.occupancy-process": {
+      "key": "Occupancy covariates",
+      "context": "Site-level predictors of latent occupancy in spOccupancy; preserve occ.covs as an identifier. Distinguish the occupancy and observation processes.",
+      "reference": "occupancy"
+    },
+    "covariate.detection-process": {
+      "key": "Detection covariates",
+      "context": "Predictors of detection conditional on occupancy, possibly varying by survey visit. Preserve det.covs as an identifier.",
+      "reference": "occupancy"
+    },
+    "data.external-validation-folds": {
+      "key": "External validation fold assignments",
+      "context": "Studio archives this uploaded record of external validation groups. It is not an input controlling the folds generated by the sjSDM_cv function.",
+      "reference": "sjsdm"
+    },
+    "model.pretrained-weights": {
+      "key": "Pretrained model weights",
+      "context": "Model or network parameters from previous training, not observation or sampling weights. Studio applies compatible uploaded values with setWeights after sjSDM fitting, not to initialize fitting. Preserve weights.rds as the example upload name.",
+      "reference": "sjsdm"
+    },
+    "data.response-specific-random-intercept-groups": {
+      "key": "Grouping identifiers for response-specific random intercepts",
+      "context": "For boral ranef.ids, input entries identify clusters; they are not the estimated intercepts. Responses have their own random intercepts, even when grouping factors are shared.",
+      "reference": "boral"
+    },
+    "offset.matrix": {
+      "key": "Offset matrix",
+      "context": "Known additive values on the link scale with coefficient fixed at one, not estimated effects. The offset matrix in the boral workflow matches the response matrix in dimensions and row and column order.",
+      "reference": "boral"
+    },
+    "units.file-size-kibi": {
+      "key": "File size (KiB)",
+      "context": "Displayed value is the byte count divided by 1024. Preserve the international symbol KiB and machine-readable fields Size_KB and zip_size_kb.",
+      "reference": "binary-units"
+    },
+    "distribution.normal": {
+      "key": "Normal distribution",
+      "context": "A univariate continuous response distribution. Do not reuse for a spatial kernel.",
+      "reference": "hmsc"
+    },
+    "distribution.bernoulli.probit": {
+      "key": "Bernoulli response with probit link",
+      "context": "A binary response using the inverse standard normal cumulative distribution function as its link. Preserve the option code probit.",
+      "reference": "hmsc"
+    },
+    "distribution.poisson": {
+      "key": "Poisson distribution",
+      "context": "Distribution on nonnegative integer counts. Not a synonym for an arbitrary count distribution.",
+      "reference": "hmsc"
+    },
+    "distribution.zero-truncated-poisson": {
+      "key": "Zero-truncated Poisson distribution",
+      "context": "Poisson conditional on a strictly positive count. Not a zero-inflated model.",
+      "reference": "boral"
+    },
+    "covariance.gaussian": {
+      "key": "Gaussian covariance",
+      "context": "Spatial covariance function, distinct from a Gaussian response distribution.",
+      "reference": "occupancy"
+    },
+    "covariance.nearest-neighbor-gp": {
+      "key": "Nearest-neighbor Gaussian process",
+      "context": "Spatial approximation; preserve NNGP.",
+      "reference": "hmsc"
+    },
+    "covariance.gaussian-predictive-process": {
+      "key": "Gaussian predictive process",
+      "context": "Knot-based spatial approximation; preserve GPP.",
+      "reference": "hmsc"
+    },
+    "posterior.median": {
+      "key": "Posterior median",
+      "context": "The posterior 0.5 quantile. Not the mean or instrument medium.",
+      "reference": "jsdm"
+    },
+    "data.fractional-composition": {
+      "key": "Fractional composition",
+      "context": "The GJAM typeName FC for parts of a composition measured as fractions.",
+      "reference": "gjam"
+    },
+    "data.count-composition": {
+      "key": "Count composition",
+      "context": "The GJAM typeName CC for composition data measured as counts.",
+      "reference": "gjam"
+    },
+    "observation.spatial-occupancy": {
+      "key": "Spatial multi-species occupancy",
+      "context": "Latent occupancy for multiple species, allowing imperfect detection. Not the detection frequency; preserve spMsPGOcc.",
+      "reference": "occupancy"
+    },
+    "predictor.spatial-eigenvector": {
+      "key": "Spatial eigenvectors",
+      "context": "Spatial basis functions derived from a matrix eigenproblem.",
+      "reference": "sjsdm"
+    },
+    "regression.reduced-rank": {
+      "key": "Reduced-rank regression (XRRR)",
+      "context": "Effects of selected covariates are represented using fewer linear combinations. Preserve XRRR, XRRRData, XRRRFormula, ncRRR and XRRRScale as identifiers.",
+      "reference": "hmsc"
+    },
+    "offset.linear-predictor": {
+      "key": "Loff offset file name",
+      "context": "A known additive term on the linear predictor scale, not an estimated intercept. Hmsc expects an offset matrix with the dimensions of Y.",
+      "reference": "hmsc"
+    },
+    "sampling.mcmc-preset": {
+      "key": "MCMC preset",
+      "context": "A predefined set of sampler settings; not evidence that a chain converged. Preserve existing preset value codes in configuration and analysis logic.",
+      "reference": "hmsc"
+    },
+    "sampling.fixed-effect-initialization": {
+      "key": "Fixed-effect initialization",
+      "context": "Starts all chains from common parameter values estimated under a fixed-effect model. Preserve the initPar option code fixed effects.",
+      "reference": "hmsc"
+    },
+    "prior.random-level-defaults": {
+      "key": "Defaults for unspecified random-level priors",
+      "context": "Applies Hmsc random-level defaults only where no prior override was provided.",
+      "reference": "hmsc"
+    },
+    "validation.cross-validation": {
+      "key": "Cross-validation",
+      "context": "Assess predictions for held-out portions of the available data. Distinguish from in-sample fit and validation on independent external data.",
+      "reference": "hmsc"
+    },
+    "validation.grouped-folds": {
+      "key": "Cross-validation grouping column",
+      "context": "Rows sharing the same group are kept in one fold. This does not automatically define geographically independent folds.",
+      "reference": "hmsc"
+    },
+    "plot.corrplot-eigenvector-angle": {
+      "key": "Eigenvector angle",
+      "context": "Angular ordering based on the first two eigenvectors of the correlation matrix. Preserve AOE as the corrplot order code.",
+      "reference": "corrplot"
+    },
+    "plot.corrplot-first-principal-component": {
+      "key": "First principal component",
+      "context": "Ordination used to reorder the correlation heatmap by its first principal component. Not a change to data or model estimates.",
+      "reference": "corrplot"
+    },
+    "plot.corrplot-hierarchical-clustering": {
+      "key": "Hierarchical clustering",
+      "context": "Reorders a correlation heatmap by hierarchical clustering. Preserve hclust as the option code.",
+      "reference": "corrplot"
+    },
+    "diagnostics.mcmc": {
+      "key": "MCMC diagnostics",
+      "context": "Diagnostic checks for Markov chain Monte Carlo output, including effective sample size and between-chain agreement. Not a test of model adequacy.",
+      "reference": "hmsc"
+    },
+    "diagnostics.convergence": {
+      "key": "Convergence diagnostics",
+      "context": "Assess the behavior of MCMC chains and consistency of draws. Not a guarantee of convergence and not a check of predictive performance.",
+      "reference": "coda"
+    },
+    "inference.parameter-estimates": {
+      "key": "Parameter estimates",
+      "context": "Estimated values of model parameters. For Hmsc this setting controls the export of available posterior summaries.",
+      "reference": "hmsc"
+    },
+    "inference.variance-partitioning": {
+      "key": "Variance partitioning",
+      "context": "Allocation of explained variation among model components. In Hmsc this may include both fixed and random components.",
+      "reference": "hmsc"
+    },
+    "association.hmsc-omega": {
+      "key": "Associations / Omega",
+      "context": "This control exports residual species correlations obtained from each random level using computeAssociations. The label is not evidence of direct species interaction or a claim that Omega always denotes a correlation.",
+      "reference": "hmsc"
+    },
+    "predictor.environmental-gradients": {
+      "key": "Environmental gradients",
+      "context": "Changes in a focal environmental covariate used to summarize predicted responses; not a numerical derivative.",
+      "reference": "hmsc"
+    },
+    "posterior.support-positive-hmsc-beta": {
+      "key": "Posterior support for Beta",
+      "context": "In the Hmsc support table, the proportion of posterior draws in which the coefficient is strictly positive. Distinguish from a credible interval, a p-value, or the larger of positive and negative support.",
+      "reference": "hmsc"
+    },
+    "interpretation.many-zeros": {
+      "key": "Many zeros are not, by themselves, evidence of zero inflation.",
+      "context": "Observed zeros are not evidence of extra zero mass without a reference model.",
+      "reference": "zeroInflation"
+    }
+  }
+}

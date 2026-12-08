@@ -12,6 +12,13 @@ from pathlib import Path
 from typing import Any
 
 
+REPLAY_NOTE = (
+    "The exported scripts rerun the saved settings in a compatible environment. "
+    "When using the bundled sampler, --rngseed is recorded but is not applied to individual chains. "
+    "Identical posterior draws are not guaranteed."
+)
+
+
 def _ensure_packages(source_dir: str | None) -> None:
     if source_dir:
         src = Path(source_dir)
@@ -771,7 +778,8 @@ def _write_outputs(
         "S4 model fit: results/S4_model_fit_summary.csv\n"
         "S5 model-fit display tables/plots: results/S5_model_fit_prediction_summary.csv and plots/\n"
         "S6 parameter estimates: Beta/Gamma/sigma/rho and random-level Eta/Lambda tables\n"
-        "S7 predictions: predictions/ and standard/predictions_long.csv\n",
+        "S7 predictions: predictions/ and standard/predictions_long.csv\n"
+        f"\n{REPLAY_NOTE}\n",
         encoding="utf-8",
     )
     _write_session_info(diagnostics / "session_info.txt", warnings)
@@ -784,7 +792,8 @@ def _write_outputs(
         "<body><h1>Hmsc-HPC CPU workflow report</h1>"
         "<p>Status: fitted.</p>"
         "<p>The workflow compiled raw CSV inputs to pyhmsc JSON/HDF5, sampled with TensorFlow on CPU, "
-        "and exported reproducible summaries.</p>"
+        "and exported result summaries.</p>"
+        f"<p>{REPLAY_NOTE}</p>"
         "<h2>Hmsc-style result chain</h2>"
         "<table><tr><th>Step</th><th>Primary output</th></tr>"
         "<tr><td>S1 define models</td><td>results/S1_model_definition.csv</td></tr>"
@@ -875,6 +884,7 @@ def main() -> int:
             status = "model_defined"
             warnings.append("Sampler was intentionally skipped; compiled Hmsc-HPC model artifacts were produced.")
         else:
+            posterior.parent.mkdir(parents=True, exist_ok=True)
             save_eta = bool(sampler.get("save_eta", True))
             if not save_eta:
                 warnings.append(

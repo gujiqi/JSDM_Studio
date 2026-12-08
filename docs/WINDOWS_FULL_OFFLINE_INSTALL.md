@@ -1,26 +1,41 @@
 # JSDM Studio Full Offline Installation for Windows
 
-Use this edition when JSDM Studio must run on a Windows x64 computer without downloading R packages or Python packages from the internet.
+Use the 0.4.8 Full Offline Edition on Windows x64. Use a maintained
+Windows 11 installation where possible. The installer requires Windows
+build 19045 or later; Windows 10 was not tested for this release. The
+bundled Hmsc-HPC CPU backend requires an AVX-capable processor.
 
-## Install
+1. Select the 0.4.8 **Full Offline** EXE, not the smaller app-only installer.
+2. Right-click the Full Offline EXE and choose **Run as
+   administrator**.
+3. Follow the wizard and keep it open. It can take several minutes while R
+   packages, the Hmsc-HPC Python environment and the sjSDM CPU PyTorch backend
+   are installed and validated.
+4. Start JSDM Studio from the Start menu or the optional desktop shortcut.
+   **Window Mode** needs WebView2; **Browser Mode** does not.
 
-1. Open the [latest release](https://github.com/gujiqi/JSDM_Studio/releases/latest).
-2. Download `JSDMStudio_Full_Offline_Setup.exe` and every file named `JSDMStudio_Full_Offline_Setup-*.bin`.
-3. Keep all of those files in the same folder. Do not rename the `.bin` files.
-4. Right-click `JSDMStudio_Full_Offline_Setup.exe` and choose **Run as administrator**.
-5. Follow the wizard. It can take several minutes while R packages, the CPU torch runtime and the Hmsc-HPC Python environment are installed.
-6. Start JSDM Studio from the Start menu or the optional desktop shortcut.
+The installer is self-contained: no `.bin` companion files are required. It
+only reports a successful installation after the final dependency preflight passes.
+If a runtime requests a restart, the wizard prompts for one before first use.
 
-The Full Offline Edition installs runtime requirements only: R 4.5.3, JAGS, Microsoft Visual C++ Redistributable, Python 3.10, WebView2, .NET Desktop Runtime 5, bundled R packages, CPU torch/libtorch and the Hmsc-HPC CPU Python environment. It does not install Rtools, the .NET SDK or Inno Setup.
+R 4.5.3, JAGS 4.3.2, Python 3.10.11 and .NET Desktop 10 live in the
+application directory. Setup does not run their system installers and
+does not change global PATH. It installs the included Microsoft Visual C++
+Redistributable only if the compatible version is missing. It attempts to
+install the included WebView2 runtime when needed; if that is blocked,
+Browser Mode remains available. Setup installs the prebuilt
+pyhmsc wheel locally; no source build or CRAN/PyPI access takes place.
+Users do not need RStudio, Rtools, Anaconda, CUDA, the .NET SDK or Inno Setup.
+Allow at least 8 GB free on the installation drive and 3 GB on the drive
+containing the Windows temporary directory. The drives may be different.
 
-Allow at least 8 GB of free disk space. The final validation report is written under:
+To recover from the old Python installer error 1603, close the earlier
+setup and Studio, and run the current Full Offline installer. It does not
+call Python MSI. Back up important inputs and results before an upgrade;
+Setup preserves existing `config.yml`, `input` and `output`. There is
+no need to uninstall the system runtimes first.
 
-```text
-%LOCALAPPDATA%\JSDMStudio\diagnostics
-```
-
-A failed prerequisite step is reported as a failed setup rather than a completed installation.
-
-## Integrity checks
-
-The release page and its accompanying `JSDMStudio_Full_Offline_Setup_RELEASE.txt` provide SHA256 values for every required file. Verify them before installation when your institutional policy requires integrity checks.
+The final validation report is saved in `diagnostics` under the JSDM Studio
+installation folder (normally `C:\Program Files\JSDMStudio\diagnostics`). A
+failed prerequisite step is reported as a failed setup, not as a completed
+installation.

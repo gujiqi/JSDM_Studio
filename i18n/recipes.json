@@ -1,0 +1,294 @@
+{
+  "1. GJAM data upload": [
+    "=1. GJAM · ",
+    "Data upload"
+  ],
+  "1. HMSC data upload": [
+    "=1. HMSC · ",
+    "Data upload"
+  ],
+  "1. Hmsc-HPC data upload": [
+    "=1. Hmsc-HPC · ",
+    "Data upload"
+  ],
+  "1. Run settings": [
+    "=1. ",
+    "Run settings"
+  ],
+  "1. boral data upload": [
+    "=1. boral · ",
+    "Data upload"
+  ],
+  "1. jSDM data upload": [
+    "=1. jSDM · ",
+    "Data upload"
+  ],
+  "1. sjSDM data upload": [
+    "=1. sjSDM · ",
+    "Data upload"
+  ],
+  "1. spOccupancy data upload": [
+    "=1. spOccupancy · ",
+    "Data upload"
+  ],
+  "2. Data": [
+    "=2. ",
+    "Data"
+  ],
+  "2. GJAM data check": [
+    "=2. GJAM · ",
+    "Data check"
+  ],
+  "2. HMSC data check": [
+    "=2. HMSC · ",
+    "Data check"
+  ],
+  "2. Hmsc-HPC data check": [
+    "=2. Hmsc-HPC · ",
+    "Data check"
+  ],
+  "2. boral data check": [
+    "=2. boral · ",
+    "Data check"
+  ],
+  "2. jSDM data check": [
+    "=2. jSDM · ",
+    "Data check"
+  ],
+  "2. sjSDM data check": [
+    "=2. sjSDM · ",
+    "Data check"
+  ],
+  "2. spOccupancy data check": [
+    "=2. spOccupancy · ",
+    "Data check"
+  ],
+  "3. Engine mapping and dependency preflight": [
+    "=3. ",
+    "Engine mapping and dependency preflight"
+  ],
+  "3. GJAM model settings": [
+    "=3. GJAM · ",
+    "Model settings"
+  ],
+  "3. HMSC core model settings": [
+    "=3. HMSC · ",
+    "Core model settings"
+  ],
+  "3. Hmsc-HPC model settings": [
+    "=3. Hmsc-HPC · ",
+    "Model settings"
+  ],
+  "3. boral model settings": [
+    "=3. boral · ",
+    "Model settings"
+  ],
+  "3. jSDM model settings": [
+    "=3. jSDM · ",
+    "Model settings"
+  ],
+  "3. sjSDM model settings": [
+    "=3. sjSDM · ",
+    "Model settings"
+  ],
+  "3. spOccupancy model settings": [
+    "=3. spOccupancy · ",
+    "Model settings"
+  ],
+  "4. GJAM response type and composition settings": [
+    "=4. GJAM · ",
+    "Response type",
+    "= · ",
+    "Composition"
+  ],
+  "4. HMSC random effects and spatial settings": [
+    "=4. HMSC · ",
+    "Random effects",
+    "= · ",
+    "Spatial settings"
+  ],
+  "4. Hmsc-HPC CPU sampler settings": [
+    "=4. Hmsc-HPC · ",
+    "CPU sampler settings"
+  ],
+  "4. Run benchmark": [
+    "=4. ",
+    "Run benchmark"
+  ],
+  "4. boral traits, random effects and variable selection": [
+    "=4. boral · ",
+    "Species traits",
+    "= · ",
+    "Random effects",
+    "= · ",
+    "Variable selection"
+  ],
+  "4. jSDM function-specific settings": [
+    "=4. jSDM · ",
+    "Function-specific settings"
+  ],
+  "4. sjSDM regularization and biotic structure": [
+    "=4. sjSDM · ",
+    "Regularization",
+    "= · ",
+    "Biotic structure"
+  ],
+  "4. spOccupancy spatial / latent-factor / SVC settings": [
+    "=4. spOccupancy · ",
+    "Spatial settings",
+    "= · ",
+    "Latent factors",
+    "= · ",
+    "=SVC"
+  ],
+  "5. GJAM prior and censoring settings": [
+    "=5. GJAM · ",
+    "Priors",
+    "= · ",
+    "Censoring"
+  ],
+  "5. HMSC constructor advanced options": [
+    "=5. HMSC · ",
+    "Constructor advanced options"
+  ],
+  "5. Hmsc-HPC outputs and download": [
+    "=5. Hmsc-HPC · ",
+    "Outputs",
+    "= · ",
+    "Download"
+  ],
+  "5. Unified standard results": [
+    "=5. ",
+    "Unified standard results"
+  ],
+  "5. boral MCMC and prior settings": [
+    "=5. boral · ",
+    "MCMC settings",
+    "= · ",
+    "Priors"
+  ],
+  "5. jSDM prediction settings": [
+    "=5. jSDM · ",
+    "Prediction settings"
+  ],
+  "5. sjSDM DNN and optimizer settings": [
+    "=5. sjSDM · ",
+    "=DNN",
+    "= · ",
+    "Optimizer settings"
+  ],
+  "5. spOccupancy MCMC settings": [
+    "=5. spOccupancy · ",
+    "MCMC settings"
+  ],
+  "6. Benchmark comparison": [
+    "=6. ",
+    "Benchmark comparison"
+  ],
+  "6. GJAM prediction, sensitivity and ordination settings": [
+    "=6. GJAM · ",
+    "Prediction",
+    "= · ",
+    "Sensitivity",
+    "= · ",
+    "Ordination"
+  ],
+  "6. HMSC MCMC and priors": [
+    "=6. HMSC · ",
+    "MCMC settings",
+    "= · ",
+    "Priors"
+  ],
+  "6. boral diagnostics, ordination and prediction settings": [
+    "=6. boral · ",
+    "Diagnostics",
+    "= · ",
+    "Ordination",
+    "= · ",
+    "Prediction"
+  ],
+  "6. jSDM correlation and diagnostic settings": [
+    "=6. jSDM · ",
+    "Correlation",
+    "= · ",
+    "Diagnostics"
+  ],
+  "6. sjSDM spatial, ANOVA and metacommunity settings": [
+    "=6. sjSDM · ",
+    "Spatial settings",
+    "= · ",
+    "=ANOVA",
+    "= · ",
+    "Metacommunity"
+  ],
+  "6. spOccupancy assessment, prediction and outputs": [
+    "=6. spOccupancy · ",
+    "Assessment",
+    "= · ",
+    "Prediction",
+    "= · ",
+    "Outputs"
+  ],
+  "7. Download": [
+    "=7. ",
+    "Download"
+  ],
+  "7. GJAM output settings": [
+    "=7. GJAM · ",
+    "Output settings"
+  ],
+  "7. HMSC results, diagnostics and plots": [
+    "=7. HMSC · ",
+    "Results",
+    "= · ",
+    "Diagnostics",
+    "= · ",
+    "Plots"
+  ],
+  "7. boral output settings": [
+    "=7. boral · ",
+    "Output settings"
+  ],
+  "7. jSDM output table settings": [
+    "=7. jSDM · ",
+    "Output table settings"
+  ],
+  "7. sjSDM prediction, importance and outputs": [
+    "=7. sjSDM · ",
+    "Prediction",
+    "= · ",
+    "Variable importance",
+    "= · ",
+    "Outputs"
+  ],
+  "7. spOccupancy run and results": [
+    "=7. spOccupancy · ",
+    "Run and results"
+  ],
+  "8. GJAM run and results": [
+    "=8. GJAM · ",
+    "Run and results"
+  ],
+  "8. HMSC output workflow and download": [
+    "=8. HMSC · ",
+    "Output workflow",
+    "= · ",
+    "Download"
+  ],
+  "8. boral run and results": [
+    "=8. boral · ",
+    "Run and results"
+  ],
+  "8. jSDM output settings": [
+    "=8. jSDM · ",
+    "Output settings"
+  ],
+  "8. sjSDM run and results": [
+    "=8. sjSDM · ",
+    "Run and results"
+  ],
+  "9. jSDM run and results": [
+    "=9. jSDM · ",
+    "Run and results"
+  ]
+}

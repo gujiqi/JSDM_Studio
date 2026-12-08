@@ -1,6 +1,26 @@
 # Real jSDM adapter for JSDM Studio.
 # This file is sourced by app.R and is also used by automated examples.
 
+studio_jsdm_constrained_function <- function() {
+  fit <- jSDM::jSDM_binomial_probit_sp_constrained
+  if (as.character(utils::packageVersion("jSDM")) != "0.2.7") return(fit)
+  original <- quote(cbind(Y[, sp_constrained], Y[, -which(species %in% sp_constrained)]))
+  corrected <- quote(cbind(Y[, sp_constrained, drop = FALSE],
+                           Y[, -which(species %in% sp_constrained), drop = FALSE]))
+  count <- 0L
+  repair <- function(node) {
+    if (identical(node, original)) {
+      count <<- count + 1L
+      return(corrected)
+    }
+    if (is.call(node)) for (i in seq_along(node)) node[[i]] <- repair(node[[i]])
+    node
+  }
+  body(fit) <- repair(body(fit))
+  if (count != 1L) stop("Unsupported jSDM 0.2.7 constrained-probit implementation.", call. = FALSE)
+  fit
+}
+
 validate_jsdm_full <- function(Y = NULL, X = NULL, Tr = NULL, long = NULL, trials = NULL,
                                newdata = NULL, prediction_ids = NULL,
                                model_type = "binomial_probit", site_formula = "~ .",
@@ -8,7 +28,8 @@ validate_jsdm_full <- function(Y = NULL, X = NULL, Tr = NULL, long = NULL, trial
                                burnin = 50, mcmc = 50, thin = 1, trials_scalar = 1,
                                allow_traits = TRUE, do_predict = TRUE,
                                long_site_col = "site", long_species_col = "species",
-                               long_response_col = "presence", constrained_nchains = 2) {
+                               long_response_col = "presence", constrained_nchains = 2,
+                               include_intercept = TRUE, scale_predictors = TRUE) {
   ok <- TRUE
   msg <- character()
   model_type <- as.character(model_type %||% "binomial_probit")
@@ -142,6 +163,30 @@ validate_jsdm_full <- function(Y = NULL, X = NULL, Tr = NULL, long = NULL, trial
       fcheck <- validate_one_sided_formula(site_formula, x_clean, "jSDM site_formula")
       ok <- ok && isTRUE(fcheck$ok)
       msg <- c(msg, fcheck$messages)
+      if (isTRUE(fcheck$ok) && model_type %in% c("binomial_probit", "binomial_probit_sp_constrained")) {
+        design <- tryCatch({
+          f <- stats::as.formula(site_formula)
+          rhs <- trimws(as.character(f)[2])
+          if (!isTRUE(include_intercept) && !grepl("(^|[+ ])0([+ ]|$)|- *1", rhs)) {
+            f <- stats::as.formula(paste("~ 0 +", rhs))
+          }
+          if (isTRUE(scale_predictors)) {
+            for (nm in names(x_clean)) {
+              x <- x_clean[[nm]]
+              if (is.numeric(x) && length(unique(x[is.finite(x)])) > 2 && stats::sd(x, na.rm = TRUE) > 0) {
+                x_clean[[nm]] <- as.numeric(scale(x))
+              }
+            }
+          }
+          frame <- stats::model.frame(f, data = x_clean, na.action = stats::na.pass)
+          stats::model.matrix(attr(frame, "terms"), data = frame)
+        }, error = function(e) NULL)
+        if (!is.null(design) && nrow(design) &&
+            sum(vapply(seq_len(ncol(design)), function(i) isTRUE(all(design[, i] == 1)), logical(1))) != 1L) {
+          ok <- FALSE
+          msg <- c(msg, "jSDM binomial_probit and its constrained variant require exactly one intercept column in the design matrix. Check site_formula and the intercept setting.")
+        }
+      }
       if (!is.null(Tr) && isTRUE(allow_traits)) {
         if (!is.null(Y) && nrow(Tr) != ncol(Y)) {
           ok <- FALSE
@@ -187,6 +232,7 @@ write_jsdm_reproducible_script <- function(outdir) {
     "as_bool <- function(x, default = FALSE) { if (is.null(x) || length(x) == 0 || is.na(x)) return(default); if (is.logical(x)) return(isTRUE(x)); tolower(as.character(x)) %in% c('true','t','1','yes','y') }",
     "as_num <- function(x, default) { z <- suppressWarnings(as.numeric(x)); if (!length(z) || !is.finite(z[1])) default else z[1] }",
     "as_int <- function(x, default) as.integer(round(as_num(x, default)))",
+    paste0("studio_jsdm_constrained_function <- ", paste(deparse(studio_jsdm_constrained_function), collapse = "\n")),
     "append_warning <- function(msg) step_warnings <<- unique(c(step_warnings, as.character(msg)))",
     "write_status <- function(status, errors = character()) {",
     "  payload <- list(engine='jSDM', status=status, warnings=as.character(step_warnings), errors=as.character(errors), time=as.character(Sys.time()))",
@@ -327,7 +373,7 @@ write_jsdm_reproducible_script <- function(outdir) {
     "    binomial_logit = { common$presence_data <- Y; common$site_data <- site_data; common$trials <- make_trials_vector(trials_raw, Y, as_num(cfg$model$trials,1)); common$ropt <- as_num(cfg$mcmc$ropt,0.44); quote(do.call(jSDM::jSDM_binomial_logit, common)) },",
     "    poisson_log = { common$count_data <- Y; common$site_data <- site_data; common$ropt <- as_num(cfg$mcmc$ropt,0.44); quote(do.call(jSDM::jSDM_poisson_log, common)) },",
     "    gaussian = { common$response_data <- Y; common$site_data <- site_data; common$V_start <- as_num(cfg$starts$V_start,1); common$shape_V <- as_num(cfg$priors$shape_V,0.5); common$rate_V <- as_num(cfg$priors$rate_V,0.0005); quote(do.call(jSDM::jSDM_gaussian, common)) },",
-    "    binomial_probit_sp_constrained = { common$presence_data <- Y; common$site_data <- site_data; common$nchains <- as_int(cfg$model$constrained_nchains,2); common$ncores <- 1L; common$seed <- as.integer(seed + seq_len(common$nchains) - 1L); quote(do.call(jSDM::jSDM_binomial_probit_sp_constrained, common)) },",
+    "    binomial_probit_sp_constrained = { common$presence_data <- Y; common$site_data <- site_data; common$nchains <- as_int(cfg$model$constrained_nchains,2); common$ncores <- 1L; common$seed <- as.integer(seed + seq_len(common$nchains) - 1L); quote(do.call(studio_jsdm_constrained_function(), common)) },",
     "    binomial_probit_long_format = { long_dat <- clean_df(long_raw); names(long_dat)[names(long_dat) == (cfg$model$long_site_col %||% 'site')] <- 'site'; names(long_dat)[names(long_dat) == (cfg$model$long_species_col %||% 'species')] <- 'species'; names(long_dat)[names(long_dat) == (cfg$model$long_response_col %||% 'presence')] <- 'Y'; long_covars <- setdiff(names(long_dat), c('site','species','Y')); sf_txt <- paste(deparse(common$site_formula), collapse=' '); needs_species_interactions <- !grepl('species', sf_txt, fixed=TRUE) || !grepl('species:', sf_txt, fixed=TRUE); if (needs_species_interactions) { rhs <- if (length(long_covars)) paste(c('species', paste0('species:', long_covars)), collapse=' + ') else 'species'; common$site_formula <- as.formula(paste('~', rhs)); append_warning(paste('long-format site_formula was rewritten for jSDM 0.2.7:', deparse(common$site_formula))) }; common$data <- long_dat; common$trait_data <- NULL; common$trait_formula <- NULL; quote(do.call(jSDM::jSDM_binomial_probit_long_format, common)) },",
     "    stop('Unsupported jSDM model_type: ', model_type, call. = FALSE)",
     "  )",
@@ -347,7 +393,8 @@ write_jsdm_reproducible_script <- function(outdir) {
     "  write.csv(mcmc_summary(model_primary$mcmc.V %||% NULL, 'mcmc.V'), file.path('tables','V_summary.csv'), row.names=FALSE)",
     "  write.csv(mcmc_summary(model_primary$mcmc.Deviance %||% NULL, 'mcmc.Deviance'), file.path('tables','Deviance_summary.csv'), row.names=FALSE)",
     "  pred_mat <- prediction_slot(model_primary); write_matrix_if(pred_mat, file.path('predictions','fitted_values.csv')); saveRDS(pred_mat, file.path('predictions','fitted_values.rds'))",
-    "  if (as_bool(cfg$prediction$do_predict, TRUE)) { predict_note <- data.frame(status='not_attempted', reason='', fallback='', stringsAsFactors=FALSE); tryCatch({ sites <- rownames(pred_mat %||% model_primary$model_spec$presence_data %||% model_primary$model_spec$count_data %||% model_primary$model_spec$response_data); species <- colnames(pred_mat %||% model_primary$model_spec$presence_data %||% model_primary$model_spec$count_data %||% model_primary$model_spec$response_data); max_sites <- as_int(cfg$prediction$max_prediction_sites, 500); site_req <- prediction_id_value(prediction_ids_raw, c('Id_sites','site','site_id','sites'), cfg$prediction$Id_sites); sp_req <- prediction_id_value(prediction_ids_raw, c('Id_species','species','species_id','responses'), cfg$prediction$Id_species); Id_sites <- parse_ids(site_req, sites, max_sites); Id_species <- parse_ids(sp_req, species, length(species)); nd <- clean_df(new_raw); if (!is.null(nd)) { if (as_bool(cfg$model$scale_site_data, TRUE)) nd <- scale_site_data(nd); if (!is.null(rownames(nd)) && any(rownames(nd) %in% sites)) Id_sites <- intersect(rownames(nd), sites); nd <- nd[seq_len(min(nrow(nd), length(Id_sites))),,drop=FALSE] }; pobj <- predict(model_primary, newdata=nd, Id_species=Id_species, Id_sites=Id_sites, type=cfg$prediction$predict_type %||% 'mean', probs=parse_probs(cfg$prediction$predict_probs)); saveRDS(pobj, file.path('predictions','predict_jSDM.rds')); if (is.matrix(pobj) || is.data.frame(pobj)) write.csv(pobj, file.path('predictions','predict_jSDM.csv')) else if (is.list(pobj)) write.csv(data.frame(object=names(pobj), rows=vapply(pobj, NROW, integer(1)), cols=vapply(pobj, NCOL, integer(1))), file.path('predictions','predict_jSDM_objects.csv'), row.names=FALSE); predict_note <- data.frame(status='saved', reason='', fallback='', stringsAsFactors=FALSE) }, error=function(e) { msg <- conditionMessage(e); writeLines(msg, file.path('diagnostics','jSDM_predict_note.txt')); predict_note <<- data.frame(status='skipped_fallback_to_fitted_values', reason=msg, fallback='predictions/fitted_values.csv', stringsAsFactors=FALSE) }); write.csv(predict_note, file.path('predictions','predict_jSDM_manifest.csv'), row.names=FALSE) }",
+    # jSDM 0.2.7 drops the column name when subsetting one predictor itself.
+    "  if (as_bool(cfg$prediction$do_predict, TRUE)) { predict_note <- data.frame(status='not_attempted', reason='', fallback='', stringsAsFactors=FALSE); tryCatch({ sites <- rownames(pred_mat %||% model_primary$model_spec$presence_data %||% model_primary$model_spec$count_data %||% model_primary$model_spec$response_data); species <- colnames(pred_mat %||% model_primary$model_spec$presence_data %||% model_primary$model_spec$count_data %||% model_primary$model_spec$response_data); max_sites <- as_int(cfg$prediction$max_prediction_sites, 500); site_req <- prediction_id_value(prediction_ids_raw, c('Id_sites','site','site_id','sites'), cfg$prediction$Id_sites); sp_req <- prediction_id_value(prediction_ids_raw, c('Id_species','species','species_id','responses'), cfg$prediction$Id_species); Id_sites <- parse_ids(site_req, sites, max_sites); Id_species <- parse_ids(sp_req, species, length(species)); nd <- clean_df(new_raw); if (!is.null(nd)) { if (as_bool(cfg$model$scale_site_data, TRUE)) nd <- scale_site_data(nd); if (!is.null(rownames(nd)) && any(rownames(nd) %in% sites)) Id_sites <- intersect(rownames(nd), sites); nd <- nd[seq_len(min(nrow(nd), length(Id_sites))),,drop=FALSE] } else if (is.data.frame(model_primary$model_spec$site_data) && ncol(model_primary$model_spec$site_data) == 1L) { nd <- model_primary$model_spec$site_data[Id_sites,,drop=FALSE] }; pobj <- predict(model_primary, newdata=nd, Id_species=Id_species, Id_sites=Id_sites, type=cfg$prediction$predict_type %||% 'mean', probs=parse_probs(cfg$prediction$predict_probs)); saveRDS(pobj, file.path('predictions','predict_jSDM.rds')); if (is.matrix(pobj) || is.data.frame(pobj)) write.csv(pobj, file.path('predictions','predict_jSDM.csv')) else if (is.list(pobj)) write.csv(data.frame(object=names(pobj), rows=vapply(pobj, NROW, integer(1)), cols=vapply(pobj, NCOL, integer(1))), file.path('predictions','predict_jSDM_objects.csv'), row.names=FALSE); predict_note <- data.frame(status='saved', reason='', fallback='', stringsAsFactors=FALSE) }, error=function(e) { msg <- conditionMessage(e); writeLines(msg, file.path('diagnostics','jSDM_predict_note.txt')); predict_note <<- data.frame(status='skipped_fallback_to_fitted_values', reason=msg, fallback='predictions/fitted_values.csv', stringsAsFactors=FALSE) }); write.csv(predict_note, file.path('predictions','predict_jSDM_manifest.csv'), row.names=FALSE) }",
     "  obs <- Y; if (is.null(obs) && !is.null(model_primary$model_spec$presence_data)) obs <- model_primary$model_spec$presence_data; if (is.null(obs) && !is.null(model_primary$model_spec$count_data)) obs <- model_primary$model_spec$count_data; if (is.null(obs) && !is.null(model_primary$model_spec$response_data)) obs <- model_primary$model_spec$response_data",
     "  write.csv(standard_predictions(pred_mat, obs), file.path('standard','predictions_long.csv'), row.names=FALSE)",
     "  write.csv(fit_metrics(obs, pred_mat, paste(model_primary$model_spec$family, model_primary$model_spec$link, sep='_')), file.path('standard','fit_metrics.csv'), row.names=FALSE)",

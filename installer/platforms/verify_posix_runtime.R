@@ -2,7 +2,7 @@ required <- c(
   "shiny", "httpuv", "bslib", "DT", "yaml", "htmltools", "jsonlite", "ggplot2", "zip", "digest",
   "Hmsc", "coda", "ape", "corrplot", "colorspace", "writexl", "vioplot",
   "jSDM", "gjam", "spOccupancy", "sjSDM", "boral", "rjags", "R2jags", "reticulate",
-  "sf", "terra", "ragg", "svglite", "rmarkdown", "patchwork"
+  "sf", "terra", "png", "ragg", "svglite", "rmarkdown", "patchwork"
 )
 failed <- vapply(required, function(p) {
   tryCatch({

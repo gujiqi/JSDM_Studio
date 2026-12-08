@@ -66,7 +66,8 @@
       label.classList.add("studio-setting-label");
       if (isEngineWorkflow && control.classList.contains("sync-pair")) {
         control.querySelector(".sync-number label")?.classList.add("visually-hidden");
-        field.setAttribute("aria-label", label.textContent.trim() + " value");
+        field.dataset.studioValueLabel = label.textContent.trim();
+        field.setAttribute("aria-label", field.dataset.studioValueLabel + " value");
       }
       alignIcon?.observe(label);
       if (help) {
